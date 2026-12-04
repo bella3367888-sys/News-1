@@ -1,0 +1,20 @@
+[
+  {"name": "목포시청", "home": "https://www.mokpo.go.kr"},
+  {"name": "무안군청", "home": "https://www.muan.go.kr"},
+  {"name": "신안군청", "home": "https://www.shinan.go.kr"},
+  {"name": "전남광주통합특별시(통합 누리집)", "home": "https://jeonnam-gwangju.go.kr"},
+  {"name": "전남광주통합특별시(전남청사)", "home": "https://www.jeonnam.go.kr"},
+  {"name": "전남광주통합특별시(광주청사)", "home": "https://www.gwangju.go.kr"},
+  {"name": "전남광주교육청(전남)", "home": "https://www.jne.go.kr"},
+  {"name": "전남광주교육청(광주)", "home": "https://www.gen.go.kr"},
+  {"name": "전남경찰청", "home": "https://www.jnpolice.go.kr"},
+  {"name": "목포경찰서", "home": "https://www.jnpolice.go.kr/mokpo"},
+  {"name": "목포해양경찰서", "home": "https://www.kcg.go.kr/mokpocgs/main.do"},
+  {"name": "서해지방해양경찰청", "home": "https://www.kcg.go.kr/westrhq/main.do"},
+  {"name": "해양경찰청", "home": "https://www.kcg.go.kr/kcg/main.do"},
+  {"name": "고용노동부", "home": "https://www.moel.go.kr", "board": "https://www.moel.go.kr/news/enews/report/enewsList.do"},
+  {"name": "광주고용노동청 목포지청", "home": "https://www.moel.go.kr/local/mokpo/main.do", "board": "https://www.moel.go.kr/local/mokpo/news/reportexplan/list.do"},
+  {"name": "광주지검 목포지청(공소청)", "home": "https://www.spo.go.kr/site/mokpo/main.do"},
+  {"name": "법무부 교정본부(목포교도소)", "home": "https://www.corrections.go.kr"},
+  {"name": "광주지법 목포지원", "home": "https://gwangju.scourt.go.kr/mokpo/index.jsp"}
+]
