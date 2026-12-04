@@ -1,0 +1,23 @@
+name: 게시판 원본 덤프
+
+on:
+  push:
+    paths:
+      - "collector/dump*"
+      - ".github/workflows/dump.yml"
+  workflow_dispatch:
+
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests beautifulsoup4
+      - run: python collector/dump.py collector/dump_targets.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dump
+          path: dump/
