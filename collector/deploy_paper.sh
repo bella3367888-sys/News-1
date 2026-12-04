@@ -3,6 +3,8 @@
 set -e
 tmp=$(mktemp -d)
 cp -r paper/. "$tmp/"
+# 출입처 보도자료 데스크(site/)는 같은 사이트의 /desk/ 하위 경로로 함께 올린다
+if [ -d site ]; then mkdir -p "$tmp/desk"; cp -r site/. "$tmp/desk/"; fi
 touch "$tmp/.nojekyll"
 cd "$tmp"
 git init -q -b gh-pages
