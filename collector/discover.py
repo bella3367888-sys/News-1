@@ -58,10 +58,13 @@ def main():
     targets = json.load(open(sys.argv[1], encoding="utf-8"))
     out = []
     for t in targets:
-        row = {"org": t["org"], "home": t["home"], "candidates": []}
+        row = {"org": t["org"], "home": t.get("home"), "candidates": []}
+        cands = [("지정", u) for u in t.get("boards", [])]
         try:
+            if not t.get("home"):
+                raise StopIteration
             h = collect.get(t["home"])
-            cands = links(h.text, h.url, KEY)
+            cands += links(h.text, h.url, KEY)
             if len(cands) < 2:
                 for _, mu in links(h.text, h.url, MENU)[:8]:
                     try:
@@ -70,9 +73,10 @@ def main():
                     except Exception:  # noqa: BLE001
                         pass
             row["home_status"] = h.status_code
+        except StopIteration:
+            pass
         except Exception as e:  # noqa: BLE001
             row["home_error"] = f"{type(e).__name__}: {str(e)[:100]}"
-            cands = []
         seen = set()
         for txt, u in cands:
             if u in seen or len(seen) >= 8:
