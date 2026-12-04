@@ -71,6 +71,19 @@ main{padding-block:28px 48px;display:flex;flex-direction:column;gap:44px}
 .useful>h2{margin:0 0 16px;font-size:20px;font-weight:900}
 .useful .card{background:#fff;border:1px solid #f0dfae;padding:16px}
 .empty{color:var(--mute);font-size:14px;padding:12px 0}
+/* 배너 광고 — 값은 data/ads.json에서 관리한다(비어 있으면 안내 배너) */
+.ads{display:flex;flex-direction:column;gap:14px;min-width:0}
+.ad-banner,.ad-slot{display:block;position:relative;width:100%;max-width:100%;background:#f8fafc;border:1px solid var(--line);overflow:hidden}
+.ad-banner>img{display:block;width:100%;height:auto}
+.ad-slot{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:24px 16px;text-align:center;color:var(--sub);transition:background .15s,border-color .15s}
+.ad-slot:hover{background:#f2f6fa;border-color:#c6d3e0;text-decoration:none}
+.ad-slot b{font-size:14px;font-weight:700;color:var(--sub);line-height:1.45}
+.ad-slot:hover b{color:var(--accent)}
+.ad-slot .ad-sub{font-size:12px;line-height:1.6;color:var(--mute);word-break:break-all}
+.ad-tag{position:absolute;top:0;left:0;padding:2px 6px;font:700 10px/1.6 "Noto Sans KR",sans-serif;letter-spacing:.1em;color:#6b7784;background:rgba(255,255,255,.92);border-right:1px solid var(--line);border-bottom:1px solid var(--line);pointer-events:none}
+.ads-side .ad-slot{min-height:130px}
+.ads-wide .ad-slot{min-height:104px;padding-inline:20px}
+.ads-article .ad-slot{min-height:96px}
 /* 지면 목록 */
 .slist{margin:0;padding:0;list-style:none}
 .slist li{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--hair)}
@@ -122,6 +135,7 @@ footer p{margin:0}
 @media (max-width:640px){.pg h1{font-size:26px}.pg table,.pg th,.pg td{font-size:14px}.pg th{width:34%;white-space:normal}}
 @media (max-width:760px){.lead-story.pic{display:block}.lead-story.pic .txt{margin-top:16px}}
 @media (max-width:640px){.logo{font-size:38px}.search{width:100%}.search input{width:100%}.lead-story h2,.article h1{font-size:27px}.body p{font-size:17px}.slist .th,.slist .th img{width:110px;height:72px}.slist h3{font-size:16px}}
+@media (max-width:420px){.ads-side .ad-slot{min-height:108px;padding:18px 12px}.ads-wide .ad-slot{min-height:92px}.ads-article .ad-slot{min-height:88px}.ad-slot b{font-size:13px}.ad-slot .ad-sub{font-size:11.5px}}
 </style>
 </head>
 <body>
@@ -146,7 +160,7 @@ const REGIONS=['서부권','동부권','중부권'], DESKS=['사회','경제','�
 const $=s=>document.querySelector(s);
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dot=d=>d.replaceAll('-','.');
-let P=null;
+let P=null, ADS={slots:{}};   // ADS: data/ads.json — 없거나 비면 안내 배너로 대체
 const by=()=>esc(P.byline||'전남포스트');
 const wd=d=>{const x=new Date(d+'T00:00:00+09:00');return `${x.getFullYear()}년 ${x.getMonth()+1}월 ${x.getDate()}일 ${'일월화수목금토'[x.getDay()]}요일`};
 const L=a=>`#/a/${a.id}`;
@@ -159,6 +173,30 @@ const of=s=>P.articles.filter(a=>s==='종합'||a.region===s||a.desk===s);
 const TEL='010-3635-6777', TELHREF='tel:01036356777', MAIL='champ8@naver.com';
 const ADDR='전남 목포시 평화로 110, 4층';
 const mailto=(sub,body)=>'mailto:'+MAIL+'?subject='+encodeURIComponent(sub)+(body?'&body='+encodeURIComponent(body):'');
+
+/* ── 배너 광고 ──────────────────────────────────────────
+   data/ads.json 의 slots.side/wide/article 에 {img,href,alt} 를 넣으면
+   HTML을 고치지 않고 실제 배너로 바뀐다. img가 비어 있으면 광고문의 안내 배너. */
+const AD_SPOTS={side:2,wide:1,article:1};   // 자리별 기본 칸 수
+const AD_FALLBACK='#/p/ad';
+const adHref=h=>{const s=String(h||'').trim();return /^(https?:\/\/|mailto:|tel:|\/|#)/i.test(s)?s:AD_FALLBACK};
+const adOne=a=>{
+  const img=a&&typeof a.img==='string'?a.img.trim():'';
+  const alt=a&&a.alt?String(a.alt):'광고';
+  if(img){
+    const href=adHref(a.href), ext=/^https?:\/\//i.test(href);
+    return `<a class="ad-banner" href="${esc(href)}"${ext?' target="_blank" rel="noopener sponsored"':''} aria-label="${esc(alt)}"><span class="ad-tag">AD</span><img src="${esc(img)}" alt="${esc(alt)}" loading="lazy" onerror="this.parentNode.remove()"></a>`;
+  }
+  return `<a class="ad-slot" href="${AD_FALLBACK}" aria-label="배너 광고 문의"><span class="ad-tag">AD</span><b>전남포스트 배너 광고 문의</b><span class="ad-sub">${TEL} · ${MAIL}</span></a>`;
+};
+const adItems=key=>{
+  const raw=ADS&&ADS.slots?ADS.slots[key]:null;
+  const list=Array.isArray(raw)?raw:(raw?[raw]:[]);
+  const n=AD_SPOTS[key]||1, out=list.filter(Boolean).slice(0,n);
+  while(out.length<n) out.push(null);
+  return out;
+};
+const ads=key=>`<div class="ads ads-${key}">${adItems(key).map(adOne).join('')}</div>`;
 
 const PAGES={
 about:{title:'회사소개',html:`
@@ -359,9 +397,10 @@ function home(){
       ${subs.length?`<div class="grid3">${subs.map(a=>`<article class="card">${phw(a)}<span class="kicker">${esc(kick(a))}</span><h3><a href="${L(a)}">${esc(a.title)}</a></h3><p>${esc(a.subtitles[0]||'')}</p></article>`).join('')}</div>`:''}
     </div>
     <aside class="col-side"><section><div class="box-h"><h2>편집국 주요 기사</h2></div>
-      <ol class="list">${side.map((a,i)=>`<li><span class="n">${i+1}</span><a href="${L(a)}">${esc(a.title)}</a></li>`).join('')}</ol></section></aside>
+      <ol class="list">${side.map((a,i)=>`<li><span class="n">${i+1}</span><a href="${L(a)}">${esc(a.title)}</a></li>`).join('')}</ol></section>${ads('side')}</aside>
   </div>
   <div class="grid3">${REGIONS.map(s=>block(s)).join('')}</div>
+  ${ads('wide')}
   ${useful.length?`<section class="useful"><h2>알아두면 쓸모 있는 소식</h2><div class="grid3">${useful.map(a=>`<article class="card">${phw(a)}<span class="kicker" style="color:#9a5b00">${esc(kick(a))}</span><h3><a href="${L(a)}">${esc(a.title)}</a></h3><p>${esc(a.subtitles.join(' · '))}</p></article>`).join('')}</div></section>`:''}
   <div class="grid3">${DESKS.map(s=>block(s,5,false)).join('')}</div>`;
 }
@@ -380,6 +419,7 @@ function article(id){
     ${imgs[0]?`<figure><img src="${esc(imgs[0])}" alt="${esc(a.title)} 관련 사진" onerror="this.parentNode.remove()"></figure>`:''}
     <div class="body">${[a.lead,...a.paragraphs,a.quote].filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join('')}</div>
     ${imgs.slice(1).map(u=>`<figure><img src="${esc(u)}" alt="${esc(a.title)} 관련 사진" loading="lazy" onerror="this.parentNode.remove()"></figure>`).join('')}
+    ${ads('article')}
   </article>
   <aside class="col-side">${rel.length?`<section><div class="box-h"><h2>${esc(a.desk)} 다른 기사</h2></div><ul class="list">${rel.map(item).join('')}</ul></section>`:''}</aside></div>`;
   scrollTo(0,0);
@@ -464,8 +504,13 @@ $('#gnb').innerHTML=navA('종합')+REGIONS.map(navA).join('')+'<span class="sep"
 $('#sf').addEventListener('submit',e=>{e.preventDefault();const q=$('#q').value.trim();if(q)location.hash='#/q/'+encodeURIComponent(q)});
 addEventListener('hashchange',route);
 (async()=>{
-  try{P=window.PAPER_DATA||await (await fetch('data/paper.json',{cache:'no-store'})).json()}
-  catch(e){$('#app').innerHTML='<p class="empty">기사 데이터를 불러오지 못했습니다.</p>';return}
+  const load=(f,bad)=>(async()=>{try{return await (await fetch(f,{cache:'no-store'})).json()}catch(e){return bad}})();
+  const [pd,ad]=await Promise.all([
+    window.PAPER_DATA?Promise.resolve(window.PAPER_DATA):load('data/paper.json',null),
+    load('data/ads.json',{slots:{}})     // 광고 파일이 없거나 깨져도 안내 배너로 동작
+  ]);
+  if(!pd){$('#app').innerHTML='<p class="empty">기사 데이터를 불러오지 못했습니다.</p>';return}
+  P=pd; ADS=(ad&&typeof ad==='object')?ad:{slots:{}};
   $('#today').textContent=wd((P.briefing&&P.briefing.date)||P.built_at.slice(0,10));
   const t=P.articles[0]; if(t){$('#tick').textContent=t.title;$('#tick').href=L(t)}
   route();
