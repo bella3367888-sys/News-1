@@ -1,0 +1,32 @@
+name: 새 출입처 게시판 찾기
+
+on:
+  push:
+    branches: [main]
+    paths: ["collector/discover_targets.json", "collector/discover.py"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests beautifulsoup4 olefile pdfminer.six trafilatura
+      - run: python collector/discover.py collector/discover_targets.json
+      - name: discover-out 브랜치에 결과 저장
+        run: |
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          mkdir -p /tmp/out && cp discover_result.json /tmp/out/
+          git checkout --orphan discover-out
+          git rm -rq --cached . || true
+          cp /tmp/out/discover_result.json .
+          git add -f discover_result.json
+          git commit -qm "discover $(date -u +%FT%TZ)"
+          git push -fq origin discover-out
