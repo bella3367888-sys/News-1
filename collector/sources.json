@@ -1,20 +1,231 @@
 [
-  {"name": "목포시청", "home": "https://www.mokpo.go.kr"},
-  {"name": "무안군청", "home": "https://www.muan.go.kr"},
-  {"name": "신안군청", "home": "https://www.shinan.go.kr"},
-  {"name": "전남광주통합특별시(통합 누리집)", "home": "https://jeonnam-gwangju.go.kr"},
-  {"name": "전남광주통합특별시(전남청사)", "home": "https://www.jeonnam.go.kr"},
-  {"name": "전남광주통합특별시(광주청사)", "home": "https://www.gwangju.go.kr"},
-  {"name": "전남광주교육청(전남)", "home": "https://www.jne.go.kr"},
-  {"name": "전남광주교육청(광주)", "home": "https://www.gen.go.kr"},
-  {"name": "전남경찰청", "home": "https://www.jnpolice.go.kr"},
-  {"name": "목포경찰서", "home": "https://www.jnpolice.go.kr/mokpo"},
-  {"name": "목포해양경찰서", "home": "https://www.kcg.go.kr/mokpocgs/main.do"},
-  {"name": "서해지방해양경찰청", "home": "https://www.kcg.go.kr/westrhq/main.do"},
-  {"name": "해양경찰청", "home": "https://www.kcg.go.kr/kcg/main.do"},
-  {"name": "고용노동부", "home": "https://www.moel.go.kr", "board": "https://www.moel.go.kr/news/enews/report/enewsList.do"},
-  {"name": "광주고용노동청 목포지청", "home": "https://www.moel.go.kr/local/mokpo/main.do", "board": "https://www.moel.go.kr/local/mokpo/news/reportexplan/list.do"},
-  {"name": "광주지검 목포지청(공소청)", "home": "https://www.spo.go.kr/site/mokpo/main.do"},
-  {"name": "법무부 교정본부(목포교도소)", "home": "https://www.corrections.go.kr"},
-  {"name": "광주지법 목포지원", "home": "https://gwangju.scourt.go.kr/mokpo/index.jsp"}
+ {
+  "org": "목포시청",
+  "boards": [
+   {
+    "name": "보도자료",
+    "url": "https://www.mokpo.go.kr/www/mokpo_news/press_release/report_material",
+    "parser": "mokpo"
+   }
+  ]
+ },
+ {
+  "org": "무안군청",
+  "boards": [
+   {
+    "name": "보도자료",
+    "url": "https://www.muan.go.kr/www/openmuan/new/report/report"
+   }
+  ]
+ },
+ {
+  "org": "신안군청",
+  "boards": [
+   {
+    "name": "보도자료/해명",
+    "url": "https://www.shinan.go.kr/home/www/openinfo/participation_07/participation_07_03"
+   }
+  ]
+ },
+ {
+  "org": "전남광주특별시청",
+  "boards": [
+   {
+    "name": "보도자료",
+    "url": "https://www.jeonnam-gwangju.go.kr/boardList.do?pageId=jngj22&boardId=JG_0000000003",
+    "exclude_title": "소방"
+   }
+  ]
+ },
+ {
+  "org": "전남소방본부",
+  "boards": [
+   {
+    "name": "보도자료(통합시 게시판)",
+    "url": "https://www.jeonnam-gwangju.go.kr/boardList.do?pageId=jngj22&boardId=JG_0000000003",
+    "include_title": "소방"
+   }
+  ]
+ },
+ {
+  "org": "전남광주교육청(교육통)",
+  "boards": [
+   {
+    "name": "기사목록",
+    "url": "https://www.jngjedu.kr/news/articleList.html?view_type=sm",
+    "parser": "edu"
+   },
+   {
+    "name": "기사목록 2쪽",
+    "url": "https://www.jngjedu.kr/news/articleList.html?page=2&view_type=sm",
+    "parser": "edu"
+   },
+   {
+    "name": "기사목록 3쪽",
+    "url": "https://www.jngjedu.kr/news/articleList.html?page=3&view_type=sm",
+    "parser": "edu"
+   }
+  ]
+ },
+ {
+  "org": "목포경찰서",
+  "boards": [
+   {
+    "name": "보도자료",
+    "url": "https://www.jnpolice.go.kr/?pid=MKP0302"
+   },
+   {
+    "name": "공지(치안브리핑)",
+    "url": "https://www.jnpolice.go.kr/?pid=MKP0301"
+   }
+  ]
+ },
+ {
+  "org": "무안경찰서",
+  "boards": [
+   {
+    "name": "보도자료",
+    "url": "https://www.jnpolice.go.kr/?pid=MAP0302"
+   },
+   {
+    "name": "공지",
+    "url": "https://www.jnpolice.go.kr/?pid=MAP0301"
+   }
+  ]
+ },
+ {
+  "org": "신안경찰서",
+  "boards": [
+   {
+    "name": "보도자료",
+    "url": "https://www.jnpolice.go.kr/?pid=SAP0302"
+   },
+   {
+    "name": "공지",
+    "url": "https://www.jnpolice.go.kr/?pid=SAP0301"
+   }
+  ]
+ },
+ {
+  "org": "전남경찰청",
+  "boards": [
+   {
+    "name": "보도자료",
+    "url": "https://www.jnpolice.go.kr/?pid=AP0302"
+   },
+   {
+    "name": "공지",
+    "url": "https://www.jnpolice.go.kr/?pid=AP0301"
+   }
+  ]
+ },
+ {
+  "org": "목포해양경찰서",
+  "boards": [
+   {
+    "name": "보도자료",
+    "url": "https://kcg.go.kr/mokpocgs/na/ntt/selectNttList.do?mi=2162&bbsId=195"
+   },
+   {
+    "name": "알림사항",
+    "url": "https://kcg.go.kr/mokpocgs/na/ntt/selectNttList.do?mi=2159&bbsId=192"
+   }
+  ]
+ },
+ {
+  "org": "서해지방해양경찰청",
+  "boards": [
+   {
+    "name": "보도자료",
+    "url": "https://www.kcg.go.kr/seohaecgh/na/ntt/selectNttList.do?mi=2766&bbsId=304"
+   },
+   {
+    "name": "공지사항",
+    "url": "https://www.kcg.go.kr/seohaecgh/na/ntt/selectNttList.do?mi=2763&bbsId=301"
+   }
+  ]
+ },
+ {
+  "org": "서해정비창(해경정비창)",
+  "boards": [
+   {
+    "name": "보도자료",
+    "url": "https://www.kcg.go.kr/mcmkcg/na/ntt/selectNttList.do?mi=5246&bbsId=1107"
+   },
+   {
+    "name": "알림사항",
+    "url": "https://www.kcg.go.kr/mcmkcg/na/ntt/selectNttList.do?mi=2544&bbsId=205"
+   }
+  ]
+ },
+ {
+  "org": "목포지청(공소청)",
+  "boards": [
+   {
+    "name": "목포지청 알림소식",
+    "url": "https://www.spo.go.kr/site/mokpo/ex/board/List.do?cbIdx=1401",
+    "parser": "spo",
+    "view": "https://www.spo.go.kr/site/mokpo/ex/board/View.do?cbIdx=1401&bcIdx={id}"
+   }
+  ]
+ },
+ {
+  "org": "광주지법 목포지원",
+  "boards": [
+   {
+    "name": "새소식",
+    "url": "https://gwangju.scourt.go.kr/dcboard/new/DcNewsListAction.work?gubun=41"
+   },
+   {
+    "name": "주요판결",
+    "url": "https://gwangju.scourt.go.kr/dcboard/new/DcNewsListAction.work?gubun=44"
+   }
+  ]
+ },
+ {
+  "org": "목포교도소",
+  "boards": [
+   {
+    "name": "교정본부 공지(목포 필터)",
+    "url": "https://www.moj.go.kr/bbs/corrections/39/artclList.do",
+    "include_title": "목포"
+   }
+  ]
+ },
+ {
+  "org": "선관위(전남광주·목포·무안·신안)",
+  "boards": [
+   {
+    "name": "전남광주선관위 보도자료",
+    "url": "https://jg.nec.go.kr/jg/bbs/B0000268/list.do?menuNo=2000642"
+   },
+   {
+    "name": "알림(전남광주·목포·무안·신안)",
+    "url": "https://jg.nec.go.kr/jg/bbs/B0000265/list.do?menuNo=2000641",
+    "include_title": "전남광주통합특별시\\]|목포|무안|신안"
+   }
+  ]
+ },
+ {
+  "org": "고용노동부 목포지청",
+  "boards": [
+   {
+    "name": "공지사항",
+    "url": "https://moel.go.kr/local/mokpo/news/notice/noticeList.do"
+   },
+   {
+    "name": "보도·해명자료",
+    "url": "https://moel.go.kr/local/mokpo/news/reportexplan/list.do"
+   }
+  ]
+ },
+ {
+  "org": "목포지방해양수산청",
+  "boards": [
+   {
+    "name": "보도자료",
+    "url": "https://mokpo.mof.go.kr/ko/board.do?menuIdx=1316"
+   }
+  ]
+ }
 ]

@@ -1,10 +1,6 @@
 name: 출입처 접속 시험
 
 on:
-  push:
-    paths:
-      - "collector/**"
-      - ".github/workflows/probe.yml"
   workflow_dispatch:
 
 jobs:
