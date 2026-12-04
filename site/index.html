@@ -15,7 +15,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--paper:light-dark(#f4f4f2,#1c1c1c);--ink:light-dark(#141414,#ececec);--mute:light-dark(#6b6b6b,#9a9a9a);--rule:light-dark(#141414,#d8d8d8);--hair:light-dark(#dcdcd8,#333);--red:light-dark(#d1271c,#ff5a4a);--redbg:light-dark(#fdecea,#3a1714)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;word-break:keep-all;overflow-wrap:anywhere;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 button,input,select{font:inherit;color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
@@ -150,7 +150,7 @@ async function load(d){
 function render(){
   const o=data.orgs,n=o.filter(x=>x.items.length),tot=n.reduce((a,x)=>a+x.items.length,0);
   const wd='일월화수목금토'[new Date(data.date+'T00:00:00').getDay()];
-  $('#hd').textContent=`${data.date.slice(5).replace('-','월 ')}일(${wd}) 출입처 보도자료`;
+  $('#hd').textContent=`${+data.date.slice(5,7)}월 ${+data.date.slice(8)}일(${wd}) 출입처 보도자료`;
   $('#meta').textContent=`${data.generated_at} 수집 · 19개 기관 공식 게시판 직접 확인`;
   const cnt=s=>o.filter(x=>x.status===s).length;
   $('#sum').innerHTML=`<span class="r"><b>${tot}</b>건 신규</span><span><b>${n.length}</b>곳 새 글</span><span><b>${cnt('없음')}</b>곳 신규 없음</span>${cnt('접속 실패')?`<span class="r"><b>${cnt('접속 실패')}</b>곳 접속 실패</span>`:''}<span><b>${(data.drafts||[]).length}</b>건 기사 초안</span>`;
