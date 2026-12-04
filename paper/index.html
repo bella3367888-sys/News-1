@@ -95,7 +95,7 @@ footer p{margin:0}
   <nav><a href="#/">회사소개</a><a href="#/">기사제보</a><a href="#/">광고문의</a><a href="#/">개인정보처리방침</a><a href="#/">청소년보호정책</a><a href="#/">윤리강령</a></nav>
   <span class="fl">전남서부타임즈</span>
   <p>제호 전남서부타임즈 · 등록번호 [등록 예정] · 발행·편집인 [이름] · 청소년보호책임자 [이름]<br>주소 [전남 목포시] · 대표전화 [061-000-0000] · 이메일 [이메일]</p>
-  <p style="color:#9aa7b4">이 신문의 모든 콘텐츠는 저작권법의 보호를 받으며, 무단 전재·복사·배포를 금합니다. 공공기관 보도자료 원문은 각 기관에 저작권이 있습니다.</p>
+  <p style="color:#9aa7b4">이 신문의 모든 콘텐츠는 저작권법의 보호를 받으며, 무단 전재·복사·배포를 금합니다.</p>
 </div></footer>
 <script>
 const SECTIONS=['종합','목포','무안','신안','전남광주','사건·안전','법원·검찰','교육','경제','정치'];
@@ -106,14 +106,9 @@ let P=null;
 
 function wd(d){const x=new Date(d+'T00:00:00+09:00');return `${x.getFullYear()}년 ${x.getMonth()+1}월 ${x.getDate()}일 ${'일월화수목금토'[x.getDay()]}요일`}
 function aLink(a){return `#/a/${a.id}`}
-function item(x){ // 기사 또는 단신 한 줄
-  if(x.lead!==undefined) return `<li><span class="art">기사</span><a href="${aLink(x)}">${esc(x.title)}</a></li>`;
-  return `<li><span class="src">${esc(x.org)}</span><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a></li>`;
-}
+function item(x){return `<li><a href="${aLink(x)}">${esc(x.title)}</a></li>`}
 function inSection(s){
-  const arts=P.articles.filter(a=>s==='종합'||a.section===s);
-  const brs=P.briefs.filter(b=>(s==='종합'||b.section===s)&&!b.drafted);
-  return [...arts,...brs].sort((a,b)=>b.date.localeCompare(a.date));
+  return P.articles.filter(a=>s==='종합'||a.section===s).sort((a,b)=>b.date.localeCompare(a.date));
 }
 function block(s,n=5){
   const xs=inSection(s).slice(0,n);
@@ -123,13 +118,13 @@ function block(s,n=5){
 
 function home(){
   const arts=P.articles, lead=arts[0], subs=arts.slice(1,4), b=P.briefing;
-  const latest=P.briefs.filter(x=>!x.drafted).slice(0,6);
-  const more=P.briefs.filter(x=>!x.drafted).slice(6,16);
+  const latest=arts.slice(4,10);
+  const more=arts.slice(10,22);
   const leadHtml=lead?`<article class="lead-story">
-      <span class="kicker">${esc(lead.section)} · ${esc(lead.org)}</span>
+      <span class="kicker">${esc(lead.section)}</span>
       <h2><a href="${aLink(lead)}">${esc(lead.title)}</a></h2>
       <ul class="subs">${lead.subtitles.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
-      <p>${esc(lead.lead)}</p><span class="meta">${dot(lead.date)} · 전남서부타임즈</span></article>`
+      <p>${esc(lead.lead)}</p><span class="meta">${dot(lead.date)} · ${esc(P.byline||'전남서부타임즈')}</span></article>`
     :`<p class="empty">오늘 기사를 준비하고 있습니다.</p>`;
   const subHtml=subs.length?`<div class="grid3">${subs.map(a=>`<article class="card"><span class="kicker">${esc(a.section)}</span><h3><a href="${aLink(a)}">${esc(a.title)}</a></h3><p>${esc(a.subtitles[0]||'')}</p></article>`).join('')}</div>`:'';
   const brief=b?`<div class="brief"><div style="display:flex;justify-content:space-between;align-items:baseline"><h2>오늘의 출입처 브리핑</h2><span class="meta">${esc(b.generated_at.slice(5))} 기준</span></div>
@@ -140,13 +135,12 @@ function home(){
   <section class="row">
     <div class="col-main">${leadHtml}${subHtml}${more.length?`<div><div class="box-h"><h2>주요 소식</h2><a href="#/s/종합">전체 보기 +</a></div><ul class="list">${more.map(item).join('')}</ul></div>`:''}</div>
     <aside class="col-side">
-      <div><div class="box-h"><h2>최신 소식</h2></div><ol class="list">${latest.map((x,i)=>`<li><span class="n">${i+1}</span><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a></li>`).join('')}</ol></div>
-      ${brief}
+      <div><div class="box-h"><h2>많이 읽을 기사</h2></div><ol class="list">${latest.map((x,i)=>`<li><span class="n">${i+1}</span><a href="${aLink(x)}">${esc(x.title)}</a></li>`).join('')}</ol></div>
     </aside>
   </section>
   <section class="grid3">${['목포','무안','신안'].map(s=>block(s)).join('')}</section>
-  ${arts.length?`<section class="useful"><div style="display:flex;gap:12px;align-items:baseline;flex-wrap:wrap"><h2>알아두면 쓸모 있는 소식</h2><span class="meta" style="color:#6b5a2a">신청 기한·혜택·안전 정보만 골라 기사로 씁니다</span></div>
-    <div class="grid3">${arts.slice(0,6).map(a=>`<article class="card"><span class="kicker" style="color:#9a5b00">${esc(a.org)}</span><h3><a href="${aLink(a)}">${esc(a.title)}</a></h3><p>${esc(a.subtitles.join(' · '))}</p></article>`).join('')}</div></section>`:''}
+  ${arts.some(a=>a.useful)?`<section class="useful"><div style="display:flex;gap:12px;align-items:baseline;flex-wrap:wrap"><h2>알아두면 쓸모 있는 소식</h2><span class="meta" style="color:#6b5a2a">신청 기한·혜택·안전 정보</span></div>
+    <div class="grid3">${arts.filter(a=>a.useful).slice(0,6).map(a=>`<article class="card"><span class="kicker" style="color:#9a5b00">${esc(a.section)}</span><h3><a href="${aLink(a)}">${esc(a.title)}</a></h3><p>${esc(a.subtitles.join(' · '))}</p></article>`).join('')}</div></section>`:''}
   <section class="grid3">${['전남광주','사건·안전','교육'].map(s=>block(s)).join('')}</section>`;
 }
 
@@ -159,16 +153,15 @@ function article(id){
     <a class="back" href="#/s/${encodeURIComponent(a.section)}">${esc(a.section)} ›</a>
     <h1>${esc(a.title)}</h1>
     <ul class="subs">${a.subtitles.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
-    <div class="byline"><span>전남서부타임즈</span><span>입력 ${dot(a.date)}</span></div>
+    <div class="byline"><span>${esc(P.byline||'전남서부타임즈')}</span><span>입력 ${dot(a.date)}</span></div>
     <div class="body">${[a.lead,...a.paragraphs,a.quote].filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join('')}</div>
-    <div class="source">출처: ${esc(a.org)} 보도자료 「${esc(a.source_title)}」<br><a href="${esc(a.source_url)}" target="_blank" rel="noopener">원문 보기 ›</a></div>
   </article>
   <aside class="col-side">${rel.length?`<div><div class="box-h"><h2>${esc(a.section)} 다른 소식</h2></div><ul class="list">${rel.map(item).join('')}</ul></div>`:''}</aside></div>`;
   scrollTo(0,0);
 }
 
 function sectionPage(s,q){
-  const xs=q?[...P.articles,...P.briefs.filter(b=>!b.drafted)].filter(x=>x.title.includes(q)):inSection(s);
+  const xs=q?P.articles.filter(x=>(x.title+x.lead+x.paragraphs.join('')).includes(q)):inSection(s);
   $('#app').innerHTML=`<div class="box-h"><h2>${q?`‘${esc(q)}’ 검색 결과`:esc(s)}</h2><span class="meta">${xs.length}건</span></div>
   ${xs.length?`<ul class="list">${xs.map(x=>item(x).replace('</li>',`<span class="meta" style="margin-left:auto;flex-shrink:0">${dot(x.date).slice(5)}</span></li>`)).join('')}</ul>`:'<p class="empty">해당하는 소식이 없습니다.</p>'}`;
   scrollTo(0,0);
@@ -190,8 +183,8 @@ addEventListener('hashchange',route);
   try{P=window.PAPER_DATA||await (await fetch('data/paper.json',{cache:'no-store'})).json()}
   catch(e){$('#app').innerHTML='<p class="empty">기사 데이터를 불러오지 못했습니다.</p>';return}
   $('#today').textContent=wd((P.briefing&&P.briefing.date)||P.built_at.slice(0,10));
-  const t=P.articles[0]||P.briefs[0];
-  if(t){$('#tick').textContent=t.title;$('#tick').href=t.lead!==undefined?aLink(t):t.url;if(t.lead===undefined)$('#tick').target='_blank'}
+  const t=P.articles[0];
+  if(t){$('#tick').textContent=t.title;$('#tick').href=aLink(t)}
   route();
 })();
 </script>

@@ -15,7 +15,9 @@ from datetime import datetime, timedelta, timezone
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KST = timezone(timedelta(hours=9))
 OUT = os.path.join(ROOT, "paper", "data")
-KEEP_DAYS = 30  # 단신은 최근 30일만 싣는다
+KEEP_DAYS = 30
+_cfg = os.path.join(ROOT, "paper", "config.json")
+CONFIG = json.load(open(_cfg, encoding="utf-8")) if os.path.exists(_cfg) else {}  # 단신은 최근 30일만 싣는다
 
 # 기관 → 지면(섹션). 위에서부터 먼저 맞는 것.
 SECTIONS = [
@@ -27,7 +29,7 @@ SECTIONS = [
     ("특별시", "전남광주"),
 ]
 # 기관명이 아니라 제목으로 먼저 가르는 경우(통합시 게시판에 소방 글이 섞여 옴)
-TITLE_HINTS = [("소방", "사건·안전"), ("자치경찰", "사건·안전")]
+TITLE_HINTS = [("소방", "사건·안전"), ("자치경찰", "사건·안전"), ("범죄피해", "사건·안전")]
 
 
 def section(org, title=""):
@@ -60,19 +62,26 @@ def main():
     keep = {x[0] for x in days[:KEEP_DAYS]}
     articles, briefs = [], []
     for date, d, drafts in days:
+        if date not in keep:
+            continue
         ymd = date.replace("-", "")
-        draft_urls = set()
-        for i, a in enumerate((drafts or {}).get("articles") or [], 1):
-            draft_urls.add(a.get("source_url"))
+        pp = os.path.join(ROOT, "data", f"{date}.paper.json")
+        written = json.load(open(pp, encoding="utf-8")).get("articles", []) if os.path.exists(pp) else []
+        draft_list = (drafts or {}).get("articles") or []
+        useful = {a.get("source_url") for a in draft_list}
+        # 게재 순서: 전체 기사(paper.json) 순서를 따르고, 거기 없는 1부 초안은 5번째 자리에 끼운다
+        urls = {a.get("source_url") for a in written}
+        extra = [a for a in draft_list if a.get("source_url") not in urls]
+        ordered = written[:4] + extra + written[4:]
+        for i, a in enumerate(ordered, 1):
             articles.append({
                 "id": f"{ymd}-{i:02d}", "date": date, "org": short_org(a.get("org", "")),
                 "section": section(a.get("org", ""), a.get("title", "")),
-                "title": a.get("title", ""), "subtitles": a.get("subtitles", []), "lead": a.get("lead", ""),
-                "paragraphs": a.get("paragraphs", []), "quote": a.get("quote", ""),
+                "title": a.get("title", ""), "subtitles": [x for x in a.get("subtitles", []) if x],
+                "lead": a.get("lead", ""), "paragraphs": a.get("paragraphs", []), "quote": a.get("quote", ""),
+                "useful": a.get("source_url") in useful,
                 "source_title": a.get("source_title", ""), "source_url": a.get("source_url", ""),
             })
-        if date not in keep:
-            continue
         n = 0
         for o in d["orgs"]:
             for it in o["items"]:
@@ -80,7 +89,7 @@ def main():
                 briefs.append({
                     "id": f"{ymd}-b{n:03d}", "date": date, "org": short_org(o["name"]),
                     "section": section(o["name"], it["title"]), "title": it["title"].strip(),
-                    "dept": it.get("dept", ""), "url": it["url"], "drafted": it["url"] in draft_urls,
+                    "url": it["url"], "written": it["url"] in urls or it["url"] in useful,
                 })
 
     # 같은 날 안에서는 기부·나눔·동정성 글을 뒤로 보낸다(지면 우선순위)
@@ -103,11 +112,13 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     out = {
         "paper": "전남서부타임즈",
+        "byline": CONFIG.get("byline", "전남서부타임즈"),
         "built_at": datetime.now(KST).strftime("%Y-%m-%d %H:%M"),
-        "articles": articles, "briefs": briefs, "briefing": briefing,
+        "articles": articles, "briefing": briefing,
+        "pending": len([b for b in briefs if not b["written"]]),
     }
     json.dump(out, open(os.path.join(OUT, "paper.json"), "w", encoding="utf-8"), ensure_ascii=False)
-    print(f"paper: 기사 {len(articles)}건 · 단신 {len(briefs)}건")
+    print(f"paper: 기사 {len(articles)}건 · 기사화 대기 {out['pending']}건")
 
 
 if __name__ == "__main__":
