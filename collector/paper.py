@@ -68,6 +68,8 @@ def main():
         pp = os.path.join(ROOT, "data", f"{date}.paper.json")
         written = json.load(open(pp, encoding="utf-8")).get("articles", []) if os.path.exists(pp) else []
         draft_list = (drafts or {}).get("articles") or []
+        ip = os.path.join(ROOT, "data", f"{date}.images.json")
+        imgs = json.load(open(ip, encoding="utf-8")) if os.path.exists(ip) else {}
         useful = {a.get("source_url") for a in draft_list}
         # 게재 순서: 전체 기사(paper.json) 순서를 따르고, 거기 없는 1부 초안은 5번째 자리에 끼운다
         urls = {a.get("source_url") for a in written}
@@ -80,6 +82,7 @@ def main():
                 "title": a.get("title", ""), "subtitles": [x for x in a.get("subtitles", []) if x],
                 "lead": a.get("lead", ""), "paragraphs": a.get("paragraphs", []), "quote": a.get("quote", ""),
                 "useful": a.get("source_url") in useful,
+                "images": [r for r in imgs.get(a.get("source_url"), []) if os.path.exists(os.path.join(ROOT, "paper", r))],
                 "source_title": a.get("source_title", ""), "source_url": a.get("source_url", ""),
             })
         n = 0

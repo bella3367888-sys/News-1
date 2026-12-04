@@ -64,6 +64,14 @@ main{padding-block:28px 48px;display:flex;flex-direction:column;gap:40px}
 .useful h2{margin:0;font-size:20px;font-weight:900}
 .useful .card{background:#fff;border:1px solid #f0dfae;padding:18px}
 .empty{color:var(--mute);font-size:14px;padding:12px 0}
+.ph{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#e6ecf2}
+.lead-story.pic{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
+.lead-story.pic .txt{display:flex;flex-direction:column;gap:12px}
+.lead-story.pic h2{font-size:30px}
+.list li .th{flex-shrink:0;width:96px;height:62px;object-fit:cover;background:#e6ecf2;align-self:center}
+.list li.t{align-items:center}
+.article figure{margin:0}.article figure img{width:100%;height:auto;display:block;background:#e6ecf2}
+@media (max-width:760px){.lead-story.pic{grid-template-columns:1fr}}
 /* 기사 */
 .article{max-width:760px;display:flex;flex-direction:column;gap:18px}
 .article h1{margin:0;font:900 36px/1.32 "Noto Serif KR",serif;letter-spacing:-.8px}
@@ -106,7 +114,8 @@ let P=null;
 
 function wd(d){const x=new Date(d+'T00:00:00+09:00');return `${x.getFullYear()}년 ${x.getMonth()+1}월 ${x.getDate()}일 ${'일월화수목금토'[x.getDay()]}요일`}
 function aLink(a){return `#/a/${a.id}`}
-function item(x){return `<li><a href="${aLink(x)}">${esc(x.title)}</a></li>`}
+const im0=(a,c='ph')=>a.images&&a.images[0]?`<img class="${c}" src="${esc(a.images[0])}" alt="" loading="lazy" onerror="this.remove()">`:'';
+function item(x){const t=im0(x,'th');return `<li${t?' class="t"':''}>${t?`<a href="${aLink(x)}" tabindex="-1" aria-hidden="true">${t}</a>`:''}<a href="${aLink(x)}">${esc(x.title)}</a></li>`}
 function inSection(s){
   return P.articles.filter(a=>s==='종합'||a.section===s).sort((a,b)=>b.date.localeCompare(a.date));
 }
@@ -120,13 +129,14 @@ function home(){
   const arts=P.articles, lead=arts[0], subs=arts.slice(1,4), b=P.briefing;
   const latest=arts.slice(4,10);
   const more=arts.slice(10,22);
-  const leadHtml=lead?`<article class="lead-story">
+  const lp=lead&&im0(lead);
+  const leadHtml=lead?`<article class="lead-story${lp?' pic':''}">${lp?`<a href="${aLink(lead)}">${lp}</a><div class="txt">`:''}
       <span class="kicker">${esc(lead.section)}</span>
       <h2><a href="${aLink(lead)}">${esc(lead.title)}</a></h2>
       <ul class="subs">${lead.subtitles.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
-      <p>${esc(lead.lead)}</p><span class="meta">${dot(lead.date)} · ${esc(P.byline||'전남서부타임즈')}</span></article>`
+      <p>${esc(lead.lead)}</p><span class="meta">${dot(lead.date)} · ${esc(P.byline||'전남서부타임즈')}</span>${lp?'</div>':''}</article>`
     :`<p class="empty">오늘 기사를 준비하고 있습니다.</p>`;
-  const subHtml=subs.length?`<div class="grid3">${subs.map(a=>`<article class="card"><span class="kicker">${esc(a.section)}</span><h3><a href="${aLink(a)}">${esc(a.title)}</a></h3><p>${esc(a.subtitles[0]||'')}</p></article>`).join('')}</div>`:'';
+  const subHtml=subs.length?`<div class="grid3">${subs.map(a=>`<article class="card">${im0(a)?`<a href="${aLink(a)}">${im0(a)}</a>`:''}<span class="kicker">${esc(a.section)}</span><h3><a href="${aLink(a)}">${esc(a.title)}</a></h3><p>${esc(a.subtitles[0]||'')}</p></article>`).join('')}</div>`:'';
   const brief=b?`<div class="brief"><div style="display:flex;justify-content:space-between;align-items:baseline"><h2>오늘의 출입처 브리핑</h2><span class="meta">${esc(b.generated_at.slice(5))} 기준</span></div>
     <p>${b.total_orgs}개 기관 공식 게시판 확인 · <b style="color:var(--navy)">${b.new.length}곳 ${b.new.reduce((s,o)=>s+o.n,0)}건</b> 신규</p>
     <ul>${b.new.map(o=>`<li><span>${esc(o.name)}</span><b>${o.n}건</b></li>`).join('')}</ul>
@@ -140,7 +150,7 @@ function home(){
   </section>
   <section class="grid3">${['목포','무안','신안'].map(s=>block(s)).join('')}</section>
   ${arts.some(a=>a.useful)?`<section class="useful"><div style="display:flex;gap:12px;align-items:baseline;flex-wrap:wrap"><h2>알아두면 쓸모 있는 소식</h2><span class="meta" style="color:#6b5a2a">신청 기한·혜택·안전 정보</span></div>
-    <div class="grid3">${arts.filter(a=>a.useful).slice(0,6).map(a=>`<article class="card"><span class="kicker" style="color:#9a5b00">${esc(a.section)}</span><h3><a href="${aLink(a)}">${esc(a.title)}</a></h3><p>${esc(a.subtitles.join(' · '))}</p></article>`).join('')}</div></section>`:''}
+    <div class="grid3">${arts.filter(a=>a.useful).slice(0,6).map(a=>`<article class="card">${im0(a)?`<a href="${aLink(a)}">${im0(a)}</a>`:''}<span class="kicker" style="color:#9a5b00">${esc(a.section)}</span><h3><a href="${aLink(a)}">${esc(a.title)}</a></h3><p>${esc(a.subtitles.join(' · '))}</p></article>`).join('')}</div></section>`:''}
   <section class="grid3">${['전남광주','사건·안전','교육'].map(s=>block(s)).join('')}</section>`;
 }
 
@@ -154,7 +164,9 @@ function article(id){
     <h1>${esc(a.title)}</h1>
     <ul class="subs">${a.subtitles.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
     <div class="byline"><span>${esc(P.byline||'전남서부타임즈')}</span><span>입력 ${dot(a.date)}</span></div>
+    ${(a.images||[])[0]?`<figure><img src="${esc(a.images[0])}" alt="${esc(a.title)} 관련 사진" onerror="this.parentNode.remove()"></figure>`:''}
     <div class="body">${[a.lead,...a.paragraphs,a.quote].filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join('')}</div>
+    ${(a.images||[]).slice(1).map(u=>`<figure><img src="${esc(u)}" alt="${esc(a.title)} 관련 사진" loading="lazy" onerror="this.parentNode.remove()"></figure>`).join('')}
   </article>
   <aside class="col-side">${rel.length?`<div><div class="box-h"><h2>${esc(a.section)} 다른 소식</h2></div><ul class="list">${rel.map(item).join('')}</ul></div>`:''}</aside></div>`;
   scrollTo(0,0);

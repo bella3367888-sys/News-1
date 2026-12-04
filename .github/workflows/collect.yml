@@ -25,13 +25,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install requests beautifulsoup4 olefile pdfminer.six trafilatura
+      - run: pip install requests beautifulsoup4 olefile pdfminer.six trafilatura pillow
       - name: 19곳 게시판 수집
         env:
           TARGET_DATE: ${{ github.event.inputs.date }}
         run: python collector/collect.py
       - name: 출입처별 최근 기사 목록
         run: python collector/news.py || true
+      - name: 보도자료 사진 내려받기
+        run: python collector/images.py ${{ github.event.inputs.date }} || true
       - name: 2부·3부 정리
         run: python collector/report.py ${{ github.event.inputs.date }}
       - name: 저장
