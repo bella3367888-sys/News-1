@@ -16,7 +16,7 @@ import zipfile
 import zlib
 
 import requests
-from PIL import Image
+from PIL import Image, ImageStat
 
 requests.packages.urllib3.disable_warnings()
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -75,6 +75,9 @@ def save(data, ymd):
     if w < 400 or h < 250 or w / h > 3 or h / w > 2.2:  # 너무 작거나 띠 모양이면 사진이 아니다
         return None
     im = im.convert("RGB")
+    st = ImageStat.Stat(im.convert("L").resize((64, 40)))
+    if st.mean[0] > 225 and st.stddev[0] < 60:  # 흰 바탕 글자·로고(슬로건 그림 등)
+        return None
     if w > MAX_W:
         im = im.resize((MAX_W, round(h * MAX_W / w)), Image.LANCZOS)
     name = hashlib.sha1(data).hexdigest()[:12] + ".jpg"
@@ -136,6 +139,11 @@ def run(date):
             m[it["url"]] = got
             n += bool(got)
             print(f"{o['name'][:10]} | {it['title'][:30]} → {len(got)}장")
+    # 여러 기사에 똑같이 들어간 그림은 기관 로고·슬로건이므로 뺀다
+    from collections import Counter
+    cnt = Counter(r for v in m.values() for r in set(v))
+    for k in m:
+        m[k] = [r for r in m[k] if cnt[r] < 2]
     json.dump(m, open(mp, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     print(f"{date}: 사진 확보 {sum(1 for v in m.values() if v)}/{len(m)}건 (이번 {n}건)")
 
