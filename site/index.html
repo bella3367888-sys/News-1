@@ -219,7 +219,7 @@ function md(){
 function artText(a){return [a.title,...(a.subtitles||[]).map(s=>'- '+s),'',a.lead,...(a.paragraphs||[]),a.quote||'','',`출처: ${a.org} 「${a.source_title}」 ${a.source_url}`].join('\n')}
 function route(){const v=(location.hash||'#drafts').slice(1);const ok=['drafts','list','none','make'].includes(v)?v:'drafts';
   for(const s of ['drafts','list','none','make'])$('#v-'+s).hidden=s!==ok;
-  document.querySelectorAll('.tabs a').forEach(a=>a.dataset.v===ok?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
+  document.querySelectorAll('.tabs a').forEach(a=>a.dataset.v===ok?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(location.hash)$('.tabs').scrollIntoView({block:'start'})}
 window.addEventListener('hashchange',route);
 $('#prev').onclick=()=>load(days[days.indexOf(cur)+1]);
 $('#next').onclick=()=>load(days[days.indexOf(cur)-1]);
