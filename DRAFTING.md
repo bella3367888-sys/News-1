@@ -29,4 +29,5 @@
   {"org": "기관명(sources.json 의 org)", "title": "", "subtitles": ["", ""], "lead": "",
    "paragraphs": [""], "quote": "", "source_title": "원문 제목", "source_url": "원문 URL"}]}
 ```
-그 다음 `python collector/report.py YYYY-MM-DD` 로 md 와 `site/` 데이터를 다시 만든다.
+그 다음 `python collector/report.py YYYY-MM-DD` 로 md 와 `site/` 데이터, 신문 사이트 `paper/data/paper.json` 을 다시 만든다.
+1부 기사는 전남서부타임즈(paper/) 사이트에 정식 기사로 자동 게재되므로 원문 대조를 더 엄격히 한다.

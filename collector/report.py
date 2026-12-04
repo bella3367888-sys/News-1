@@ -101,6 +101,9 @@ def main():
     days = sorted((f[:-5] for f in os.listdir(sd) if f.endswith(".json")), reverse=True)
     json.dump(days, open(os.path.join(ROOT, "site", "days.json"), "w", encoding="utf-8"))
     print("wrote", md)
+    # 신문 사이트(paper/) 데이터도 함께 갱신
+    import paper
+    paper.main()
 
 
 if __name__ == "__main__":

@@ -1,0 +1,29 @@
+name: 전남서부타임즈 사이트 배포
+
+on:
+  push:
+    branches: [main]
+    paths: ["paper/**", "data/**", "collector/paper.py"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: paper
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 신문 데이터 만들기
+        run: python collector/paper.py
+      - name: gh-pages 브랜치로 배포
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: bash collector/deploy_paper.sh

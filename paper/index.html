@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>전남서부타임즈</title>
+<meta name="description" content="목포·무안·신안, 전남 서부권의 오늘을 씁니다">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b2f4f;--accent:#0b62a8;--red:#c8102e;--ink:#1a1a1a;--sub:#3a4450;--mute:#4a5560;--line:#dfe3e8;--hair:#eef1f4;--soft:#f1f5f9}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;color:var(--ink);background:#fff;word-break:keep-all;overflow-wrap:anywhere}
+a{color:inherit;text-decoration:none}a:hover{color:var(--accent);text-decoration:underline}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.top{background:#f6f8fa;border-bottom:1px solid var(--line);font-size:13px;color:var(--mute)}
+.top .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-block:8px}
+.top nav{display:flex;gap:16px}
+header.mast .wrap{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;padding-block:26px 20px}
+.logo{font:900 46px/1 "Noto Serif KR",serif;letter-spacing:-1.5px;color:var(--navy);margin:0}
+.logo a:hover{text-decoration:none;color:var(--navy)}
+.tag{font-size:14px;color:var(--mute);margin-top:6px}
+.search{display:flex;border:2px solid var(--navy);height:44px}
+.search input{border:0;outline:0;padding:0 14px;width:220px;font:inherit;font-size:15px}
+.search button{width:44px;border:0;background:var(--navy);color:#fff;cursor:pointer;display:grid;place-items:center}
+.gnb{background:var(--navy);position:sticky;top:0;z-index:5}
+.gnb .wrap{display:flex;overflow-x:auto;padding:0 8px;scrollbar-width:none}
+.gnb a{flex-shrink:0;color:#fff;font-weight:700;padding:13px 15px;white-space:nowrap}
+.gnb a.on{background:rgba(255,255,255,.14)}
+.ticker{border-bottom:1px solid var(--line)}
+.ticker .wrap{display:flex;gap:12px;align-items:center;padding-block:10px;font-size:15px}
+.ticker b{background:var(--red);color:#fff;font-size:13px;padding:3px 10px;flex-shrink:0}
+.ticker a{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+main{padding-block:28px 48px;display:flex;flex-direction:column;gap:40px}
+.row{display:flex;flex-wrap:wrap;gap:32px}
+.col-main{flex:999 1 620px;display:flex;flex-direction:column;gap:24px}
+.col-side{flex:1 1 300px;display:flex;flex-direction:column;gap:28px}
+.kicker{font-size:13px;font-weight:700;color:var(--accent)}
+.lead-story{padding-bottom:24px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.lead-story h2{margin:0;font:900 34px/1.32 "Noto Serif KR",serif;letter-spacing:-.8px}
+.subs{margin:0;padding:0;list-style:none;font-weight:700;color:var(--sub);font-size:16px}
+.subs li::before{content:"— ";color:var(--accent)}
+.lead-story p{margin:0;color:var(--sub);line-height:1.75}
+.meta{font-size:13px;color:var(--mute)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px 32px}
+.card{display:flex;flex-direction:column;gap:8px;padding-top:14px;border-top:2px solid var(--ink)}
+.card h3{margin:0;font-size:18px;line-height:1.45}
+.card p{margin:0;font-size:14px;color:var(--sub);line-height:1.6}
+.box-h{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--navy);padding-bottom:8px;margin-bottom:6px}
+.box-h h2{margin:0;font-size:19px;font-weight:900;color:var(--navy)}
+.box-h a{font-size:13px;color:var(--mute)}
+.list{margin:0;padding:0;list-style:none}
+.list li{padding:9px 0;border-bottom:1px solid var(--hair);font-size:15px;line-height:1.5;display:flex;gap:8px;align-items:baseline}
+.list li .src{flex-shrink:0;font-size:12px;color:var(--mute);border:1px solid var(--line);padding:0 5px}
+.list li .art{flex-shrink:0;font-size:12px;font-weight:700;color:#fff;background:var(--accent);padding:0 6px}
+.list li .n{font-weight:900;color:var(--accent);width:18px;flex-shrink:0}
+.brief{background:var(--soft);padding:20px;display:flex;flex-direction:column;gap:10px}
+.brief h2{margin:0;font-size:17px;font-weight:900}
+.brief p{margin:0;font-size:14px;color:var(--sub)}
+.brief ul{margin:0;padding:0;list-style:none}
+.brief li{display:flex;justify-content:space-between;font-size:14px;padding:5px 0;border-bottom:1px dashed #d3dbe3}
+.brief li b{color:var(--navy)}
+.useful{background:#fff8e6;border:1px solid #f0dfae;padding:24px;display:flex;flex-direction:column;gap:16px}
+.useful h2{margin:0;font-size:20px;font-weight:900}
+.useful .card{background:#fff;border:1px solid #f0dfae;padding:18px}
+.empty{color:var(--mute);font-size:14px;padding:12px 0}
+/* 기사 */
+.article{max-width:760px;display:flex;flex-direction:column;gap:18px}
+.article h1{margin:0;font:900 36px/1.32 "Noto Serif KR",serif;letter-spacing:-.8px}
+.article .subs{font-size:18px;border-left:0;display:flex;flex-direction:column;gap:4px}
+.byline{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--mute);padding:12px 0;border-block:1px solid var(--line)}
+.body p{margin:0 0 1.1em;font-size:18px;line-height:1.85}
+.source{background:var(--soft);padding:16px 18px;font-size:14px;color:var(--sub);line-height:1.7}
+.source a{color:var(--accent);font-weight:700}
+.back{font-size:14px;color:var(--mute)}
+footer{background:#1f2a35;color:#c9d2db;font-size:13px;line-height:1.8}
+footer .wrap{padding-block:28px 36px;display:flex;flex-direction:column;gap:12px}
+footer nav{display:flex;gap:18px;flex-wrap:wrap;font-weight:700}
+footer nav a{color:#fff}
+footer .fl{font:900 20px "Noto Serif KR",serif;color:#fff}
+footer p{margin:0}
+@media (max-width:640px){.logo{font-size:36px}.search input{width:100%}.search{width:100%}.lead-story h2,.article h1{font-size:27px}.body p{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><span id="today"></span><nav><a href="#/s/종합">기사제보</a><a href="#/">구독신청</a></nav></div></div>
+<header class="mast"><div class="wrap">
+  <div><h1 class="logo"><a href="#/">전남서부타임즈</a></h1><div class="tag">목포 · 무안 · 신안, 전남 서부권의 오늘을 씁니다</div></div>
+  <form class="search" id="sf" role="search"><label for="q" style="position:absolute;left:-9999px">기사 검색</label><input id="q" type="search" placeholder="기사 검색"><button aria-label="검색"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button></form>
+</div></header>
+<nav class="gnb" aria-label="지면"><div class="wrap" id="gnb"></div></nav>
+<div class="ticker"><div class="wrap"><b>최신</b><a id="tick" href="#/"></a></div></div>
+<main class="wrap" id="app"><p class="empty">기사를 불러오는 중입니다…</p></main>
+<footer><div class="wrap">
+  <nav><a href="#/">회사소개</a><a href="#/">기사제보</a><a href="#/">광고문의</a><a href="#/">개인정보처리방침</a><a href="#/">청소년보호정책</a><a href="#/">윤리강령</a></nav>
+  <span class="fl">전남서부타임즈</span>
+  <p>제호 전남서부타임즈 · 등록번호 [등록 예정] · 발행·편집인 [이름] · 청소년보호책임자 [이름]<br>주소 [전남 목포시] · 대표전화 [061-000-0000] · 이메일 [이메일]</p>
+  <p style="color:#9aa7b4">이 신문의 모든 콘텐츠는 저작권법의 보호를 받으며, 무단 전재·복사·배포를 금합니다. 공공기관 보도자료 원문은 각 기관에 저작권이 있습니다.</p>
+</div></footer>
+<script>
+const SECTIONS=['종합','목포','무안','신안','전남광주','사건·안전','법원·검찰','교육','경제','정치'];
+const $=s=>document.querySelector(s);
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dot=d=>d.replaceAll('-','.');
+let P=null;
+
+function wd(d){const x=new Date(d+'T00:00:00+09:00');return `${x.getFullYear()}년 ${x.getMonth()+1}월 ${x.getDate()}일 ${'일월화수목금토'[x.getDay()]}요일`}
+function aLink(a){return `#/a/${a.id}`}
+function item(x){ // 기사 또는 단신 한 줄
+  if(x.lead!==undefined) return `<li><span class="art">기사</span><a href="${aLink(x)}">${esc(x.title)}</a></li>`;
+  return `<li><span class="src">${esc(x.org)}</span><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a></li>`;
+}
+function inSection(s){
+  const arts=P.articles.filter(a=>s==='종합'||a.section===s);
+  const brs=P.briefs.filter(b=>(s==='종합'||b.section===s)&&!b.drafted);
+  return [...arts,...brs].sort((a,b)=>b.date.localeCompare(a.date));
+}
+function block(s,n=5){
+  const xs=inSection(s).slice(0,n);
+  return `<div><div class="box-h"><h2>${esc(s)}</h2><a href="#/s/${encodeURIComponent(s)}">더보기 +</a></div>
+  ${xs.length?`<ul class="list">${xs.map(item).join('')}</ul>`:'<p class="empty">새 소식이 없습니다.</p>'}</div>`;
+}
+
+function home(){
+  const arts=P.articles, lead=arts[0], subs=arts.slice(1,4), b=P.briefing;
+  const latest=P.briefs.filter(x=>!x.drafted).slice(0,6);
+  const more=P.briefs.filter(x=>!x.drafted).slice(6,16);
+  const leadHtml=lead?`<article class="lead-story">
+      <span class="kicker">${esc(lead.section)} · ${esc(lead.org)}</span>
+      <h2><a href="${aLink(lead)}">${esc(lead.title)}</a></h2>
+      <ul class="subs">${lead.subtitles.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
+      <p>${esc(lead.lead)}</p><span class="meta">${dot(lead.date)} · 전남서부타임즈</span></article>`
+    :`<p class="empty">오늘 기사를 준비하고 있습니다.</p>`;
+  const subHtml=subs.length?`<div class="grid3">${subs.map(a=>`<article class="card"><span class="kicker">${esc(a.section)}</span><h3><a href="${aLink(a)}">${esc(a.title)}</a></h3><p>${esc(a.subtitles[0]||'')}</p></article>`).join('')}</div>`:'';
+  const brief=b?`<div class="brief"><div style="display:flex;justify-content:space-between;align-items:baseline"><h2>오늘의 출입처 브리핑</h2><span class="meta">${esc(b.generated_at.slice(5))} 기준</span></div>
+    <p>${b.total_orgs}개 기관 공식 게시판 확인 · <b style="color:var(--navy)">${b.new.length}곳 ${b.new.reduce((s,o)=>s+o.n,0)}건</b> 신규</p>
+    <ul>${b.new.map(o=>`<li><span>${esc(o.name)}</span><b>${o.n}건</b></li>`).join('')}</ul>
+    ${b.none.length?`<span class="meta">신규 없음 ${b.none.length}곳: ${esc(b.none.join(', '))}</span>`:''}</div>`:'';
+  $('#app').innerHTML=`
+  <section class="row">
+    <div class="col-main">${leadHtml}${subHtml}${more.length?`<div><div class="box-h"><h2>주요 소식</h2><a href="#/s/종합">전체 보기 +</a></div><ul class="list">${more.map(item).join('')}</ul></div>`:''}</div>
+    <aside class="col-side">
+      <div><div class="box-h"><h2>최신 소식</h2></div><ol class="list">${latest.map((x,i)=>`<li><span class="n">${i+1}</span><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a></li>`).join('')}</ol></div>
+      ${brief}
+    </aside>
+  </section>
+  <section class="grid3">${['목포','무안','신안'].map(s=>block(s)).join('')}</section>
+  ${arts.length?`<section class="useful"><div style="display:flex;gap:12px;align-items:baseline;flex-wrap:wrap"><h2>알아두면 쓸모 있는 소식</h2><span class="meta" style="color:#6b5a2a">신청 기한·혜택·안전 정보만 골라 기사로 씁니다</span></div>
+    <div class="grid3">${arts.slice(0,6).map(a=>`<article class="card"><span class="kicker" style="color:#9a5b00">${esc(a.org)}</span><h3><a href="${aLink(a)}">${esc(a.title)}</a></h3><p>${esc(a.subtitles.join(' · '))}</p></article>`).join('')}</div></section>`:''}
+  <section class="grid3">${['전남광주','사건·안전','교육'].map(s=>block(s)).join('')}</section>`;
+}
+
+function article(id){
+  const a=P.articles.find(x=>x.id===id);
+  if(!a){$('#app').innerHTML='<p class="empty">기사를 찾을 수 없습니다. <a href="#/">첫 화면으로</a></p>';return}
+  document.title=`${a.title} - 전남서부타임즈`;
+  const rel=inSection(a.section).filter(x=>x.id!==a.id).slice(0,6);
+  $('#app').innerHTML=`<div class="row"><article class="article col-main">
+    <a class="back" href="#/s/${encodeURIComponent(a.section)}">${esc(a.section)} ›</a>
+    <h1>${esc(a.title)}</h1>
+    <ul class="subs">${a.subtitles.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
+    <div class="byline"><span>전남서부타임즈</span><span>입력 ${dot(a.date)}</span></div>
+    <div class="body">${[a.lead,...a.paragraphs,a.quote].filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join('')}</div>
+    <div class="source">출처: ${esc(a.org)} 보도자료 「${esc(a.source_title)}」<br><a href="${esc(a.source_url)}" target="_blank" rel="noopener">원문 보기 ›</a></div>
+  </article>
+  <aside class="col-side">${rel.length?`<div><div class="box-h"><h2>${esc(a.section)} 다른 소식</h2></div><ul class="list">${rel.map(item).join('')}</ul></div>`:''}</aside></div>`;
+  scrollTo(0,0);
+}
+
+function sectionPage(s,q){
+  const xs=q?[...P.articles,...P.briefs.filter(b=>!b.drafted)].filter(x=>x.title.includes(q)):inSection(s);
+  $('#app').innerHTML=`<div class="box-h"><h2>${q?`‘${esc(q)}’ 검색 결과`:esc(s)}</h2><span class="meta">${xs.length}건</span></div>
+  ${xs.length?`<ul class="list">${xs.map(x=>item(x).replace('</li>',`<span class="meta" style="margin-left:auto;flex-shrink:0">${dot(x.date).slice(5)}</span></li>`)).join('')}</ul>`:'<p class="empty">해당하는 소식이 없습니다.</p>'}`;
+  scrollTo(0,0);
+}
+
+function route(){
+  if(!P) return;
+  document.title='전남서부타임즈';
+  const h=decodeURIComponent(location.hash.slice(1));
+  const [,kind,arg]=h.split('/');
+  document.querySelectorAll('#gnb a').forEach(a=>a.classList.toggle('on',kind==='s'&&a.dataset.s===arg||(!kind&&a.dataset.s==='종합')));
+  if(kind==='a') article(arg); else if(kind==='s') sectionPage(arg); else if(kind==='q') sectionPage('',arg); else home();
+}
+
+$('#gnb').innerHTML=SECTIONS.map(s=>`<a data-s="${s}" href="${s==='종합'?'#/':'#/s/'+encodeURIComponent(s)}">${s}</a>`).join('');
+$('#sf').addEventListener('submit',e=>{e.preventDefault();const q=$('#q').value.trim();if(q)location.hash='#/q/'+encodeURIComponent(q)});
+addEventListener('hashchange',route);
+(async()=>{
+  try{P=window.PAPER_DATA||await (await fetch('data/paper.json',{cache:'no-store'})).json()}
+  catch(e){$('#app').innerHTML='<p class="empty">기사 데이터를 불러오지 못했습니다.</p>';return}
+  $('#today').textContent=wd((P.briefing&&P.briefing.date)||P.built_at.slice(0,10));
+  const t=P.articles[0]||P.briefs[0];
+  if(t){$('#tick').textContent=t.title;$('#tick').href=t.lead!==undefined?aLink(t):t.url;if(t.lead===undefined)$('#tick').target='_blank'}
+  route();
+})();
+</script>
+</body>
+</html>
