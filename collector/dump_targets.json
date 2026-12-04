@@ -1,12 +1,54 @@
 [
- ["jgnec", "https://jg.nec.go.kr"],
- ["mpnec", "https://jg.nec.go.kr/mokpo"],
- ["moj39", "https://www.moj.go.kr/bbs/corrections/39/artclList.do"],
- ["spoview", "https://www.spo.go.kr/site/mokpo/ex/board/View.do?cbIdx=1401&bcIdx=1114087"],
- ["mcm_press", "https://www.kcg.go.kr/mcmkcg/na/ntt/selectNttList.do?mi=5246&bbsId=1107"],
- ["v_mokpo", "https://www.mokpo.go.kr/www/mokpo_news/press_release/report_material?idx=550860&mode=view"],
- ["v_jngj", "https://www.jeonnam-gwangju.go.kr/boardView.do?pageId=jngj22&boardId=JG_0000000003&seq=1446&movePage=1&recordCnt=10"],
- ["v_kcg", "https://www.kcg.go.kr/seohaecgh/na/ntt/selectNttInfo.do?nttSn=73843"],
- ["v_moel", "https://moel.go.kr/local/mokpo/news/notice/noticeView.do?bbs_seq=20261100979"],
- ["v_court", "https://gwangju.scourt.go.kr/dcboard/new/DcNewsViewAction.work?seqnum=21521&gubun=41&cbub_code=000510&searchWord=&pageIndex=1"]
+ [
+  "yeosu",
+  "https://www.yeosu.go.kr/www/govt/news/release/press"
+ ],
+ [
+  "naju",
+  "https://www.naju.go.kr/www/administration/reporting/coverage"
+ ],
+ [
+  "boseong",
+  "https://www.boseong.go.kr/www/open_administration/city_news/press_release"
+ ],
+ [
+  "damyang",
+  "https://www.damyang.go.kr/board/list?boardId=BBS_0000007&domainId=DOM_0000001&contentsSid=12&menuCd=DOM_000000190001005001"
+ ],
+ [
+  "hampyeong",
+  "https://www.hampyeong.go.kr/boardList.do?pageId=www275&boardId=NEWS"
+ ],
+ [
+  "jangheung",
+  "https://www.jangheung.go.kr/www/organization/news/jh_news"
+ ],
+ [
+  "yeongam",
+  "https://www.yeongam.go.kr/home/www/open_information/yeongam_news/bodo"
+ ],
+ [
+  "haenam",
+  "https://www.haenam.go.kr/planweb/board/list.9is?pBoardId=BBSMSTR_000000000131"
+ ],
+ [
+  "wando",
+  "https://www.wando.go.kr/wando/sub.cs?m=1023&pBoardId=BBSMSTR_000000000036"
+ ],
+ [
+  "jindo",
+  "https://www.jindo.go.kr/home/board/B0016.cs?m=626"
+ ],
+ [
+  "suncheon",
+  "https://www.suncheon.go.kr/kr/news/0006/0001/"
+ ],
+ [
+  "gurye",
+  "https://www.gurye.go.kr/board/list.do?bbsId=BBS_0000000000000300&menuNo=115004006000"
+ ],
+ [
+  "yeonggwang",
+  "https://www.yeonggwang.go.kr/bbs/?b_id=news_data&site=headquarter_new&mn=9056"
+ ]
 ]

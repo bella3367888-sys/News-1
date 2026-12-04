@@ -32,7 +32,7 @@ for slug, url in json.load(open(sys.argv[1], encoding="utf-8")):
             u = urllib.parse.urljoin(r.url, h)
             if u not in [l[1] for l in links]: links.append((t, u))
     index[-1]["links"] = links[:30]
-    for i, (t, u) in enumerate(links[:8]):
+    for i, (t, u) in enumerate(links[:0]):
         fetch(f"{slug}__{i}", u)
 json.dump(index, open("dump/index.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 for x in index: print(x.get("status", x.get("error")), x["slug"], x.get("final", x["url"]))
