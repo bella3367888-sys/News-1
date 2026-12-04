@@ -30,6 +30,8 @@ jobs:
         env:
           TARGET_DATE: ${{ github.event.inputs.date }}
         run: python collector/collect.py
+      - name: 출입처별 최근 기사 목록
+        run: python collector/news.py || true
       - name: 2부·3부 정리
         run: python collector/report.py ${{ github.event.inputs.date }}
       - name: 저장
