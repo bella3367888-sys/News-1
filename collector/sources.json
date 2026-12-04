@@ -230,5 +230,179 @@
     "url": "https://mokpo.mof.go.kr/ko/board.do?menuIdx=1316"
    }
   ]
+ },
+ {
+  "org": "여수시청",
+  "boards": [
+   {
+    "name": "보도자료",
+    "url": "https://www.yeosu.go.kr/www/govt/news/release/press"
+   }
+  ]
+ },
+ {
+  "org": "순천시청",
+  "boards": [
+   {
+    "name": "보도자료",
+    "url": "https://www.suncheon.go.kr/kr/news/0006/0001/"
+   }
+  ]
+ },
+ {
+  "org": "광양시청",
+  "boards": [
+   {
+    "name": "보도자료",
+    "url": "https://gwangyang.go.kr/board.es?bid=0057&mid=a11007000000"
+   }
+  ]
+ },
+ {
+  "org": "고흥군청",
+  "boards": [
+   {
+    "name": "보도자료",
+    "url": "https://www.goheung.go.kr/boardList.do?pageId=www102&boardId=BD_00025"
+   }
+  ]
+ },
+ {
+  "org": "보성군청",
+  "boards": [
+   {
+    "name": "보도자료",
+    "url": "https://www.boseong.go.kr/www/open_administration/city_news/press_release"
+   }
+  ]
+ },
+ {
+  "org": "구례군청",
+  "boards": [
+   {
+    "name": "보도자료",
+    "url": "https://www.gurye.go.kr/board/list.do?bbsId=BBS_0000000000000300&menuNo=115004006000"
+   }
+  ]
+ },
+ {
+  "org": "곡성군청",
+  "boards": [
+   {
+    "name": "보도자료",
+    "url": "https://www.gokseong.go.kr/kr/board/list.do?bbsId=BBS_000000000000151&menuNo=102001002000"
+   }
+  ]
+ },
+ {
+  "org": "나주시청",
+  "boards": [
+   {
+    "name": "보도자료",
+    "url": "https://www.naju.go.kr/www/administration/reporting/coverage"
+   }
+  ]
+ },
+ {
+  "org": "담양군청",
+  "boards": [
+   {
+    "name": "보도자료",
+    "url": "https://www.damyang.go.kr/board/list?boardId=BBS_0000007&domainId=DOM_0000001&contentsSid=12&menuCd=DOM_000000190001005001"
+   }
+  ]
+ },
+ {
+  "org": "영광군청",
+  "boards": [
+   {
+    "name": "보도자료",
+    "url": "https://www.yeonggwang.go.kr/bbs/?b_id=news_data&site=headquarter_new&mn=9056"
+   }
+  ]
+ },
+ {
+  "org": "함평군청",
+  "boards": [
+   {
+    "name": "보도자료",
+    "url": "https://www.hampyeong.go.kr/boardList.do?pageId=www275&boardId=NEWS"
+   }
+  ]
+ },
+ {
+  "org": "장흥군청",
+  "boards": [
+   {
+    "name": "보도자료",
+    "url": "https://www.jangheung.go.kr/www/organization/news/jh_news"
+   }
+  ]
+ },
+ {
+  "org": "화순군청",
+  "boards": [
+   {
+    "name": "보도자료",
+    "url": "https://www.hwasun.go.kr/gallery.do?S=S01&M=020101000000&b_code=0000000001"
+   }
+  ],
+  "domestic_only": true
+ },
+ {
+  "org": "장성군청",
+  "boards": [
+   {
+    "name": "보도자료",
+    "url": "https://www.jangseong.go.kr/home/www/news/jangseong/bodo"
+   }
+  ],
+  "domestic_only": true
+ },
+ {
+  "org": "강진군청",
+  "boards": [
+   {
+    "name": "보도자료",
+    "url": "https://www.gangjin.go.kr/www/government/press"
+   }
+  ],
+  "domestic_only": true
+ },
+ {
+  "org": "영암군청",
+  "boards": [
+   {
+    "name": "보도자료",
+    "url": "https://www.yeongam.go.kr/home/www/open_information/yeongam_news/bodo"
+   }
+  ]
+ },
+ {
+  "org": "해남군청",
+  "boards": [
+   {
+    "name": "보도자료",
+    "url": "https://www.haenam.go.kr/planweb/board/list.9is?pBoardId=BBSMSTR_000000000131"
+   }
+  ]
+ },
+ {
+  "org": "완도군청",
+  "boards": [
+   {
+    "name": "보도자료",
+    "url": "https://www.wando.go.kr/wando/sub.cs?m=1023&pBoardId=BBSMSTR_000000000036"
+   }
+  ]
+ },
+ {
+  "org": "진도군청",
+  "boards": [
+   {
+    "name": "보도자료",
+    "url": "https://www.jindo.go.kr/home/board/B0016.cs?m=626"
+   }
+  ]
  }
 ]

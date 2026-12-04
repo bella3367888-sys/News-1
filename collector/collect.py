@@ -355,8 +355,29 @@ def main():
     prev = previous_urls()
     cache = {}
     result = {"date": TODAY, "generated_at": datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "orgs": []}
+    only_domestic = os.environ.get("ONLY_DOMESTIC") == "1"
+    out_path = os.path.join(DATA, f"{TODAY}.json")
+    kept = {}
+    if os.path.exists(out_path):  # 국내 PC에서 먼저 받아 둔 화순·장성·강진 결과는 보존한다
+        for o in json.load(open(out_path, encoding="utf-8")).get("orgs", []):
+            if o.get("via") == "domestic":
+                kept[o["name"]] = o
     for src in sources:
+        if only_domestic and not src.get("domestic_only"):
+            continue
+        if src.get("domestic_only") and not only_domestic:
+            if src["org"] in kept:
+                result["orgs"].append(kept[src["org"]])
+                print(f"보존  {src['org']}: 국내 PC 수집분 {len(kept[src['org']]['items'])}건")
+            else:
+                result["orgs"].append({"name": src["org"], "status": "국내 IP 필요", "items": [],
+                                       "boards": [{"name": b["name"], "url": b["url"], "status": "skip",
+                                                   "error": "클라우드 IP 차단(WAF) — 국내 PC 수집 또는 메일 수신 대상"} for b in src["boards"]]})
+                print(f"건너뜀 {src['org']}: 국내 IP 필요")
+            continue
         org = {"name": src["org"], "boards": [], "items": []}
+        if src.get("domestic_only"):
+            org["via"] = "domestic"
         for b in src["boards"]:
             binfo = {"name": b["name"], "url": b["url"]}
             try:
@@ -413,7 +434,12 @@ def main():
         print(f"{org['status']:5} {org['name']}: {len(org['items'])}건 | " +
               ", ".join(f"{b['name']}={b['status']}({b.get('rows_seen', 0)}, 최신 {b.get('latest')})" for b in org["boards"]))
     os.makedirs(DATA, exist_ok=True)
-    out = os.path.join(DATA, f"{TODAY}.json")
+    out = out_path
+    if only_domestic and os.path.exists(out):  # 기존 결과에 국내 수집분만 바꿔 끼운다
+        base = json.load(open(out, encoding="utf-8"))
+        names = {o["name"] for o in result["orgs"]}
+        base["orgs"] = [o for o in base["orgs"] if o["name"] not in names] + result["orgs"]
+        result = base
     json.dump(result, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("saved", out)
 
