@@ -117,6 +117,28 @@ def for_item(it, ymd):
                 print("  한글파일 사진 실패:", a["name"][:40], type(e).__name__)
             if got:
                 break
+    if got:
+        return got
+    # 3순위: 원문 게시글 화면에 직접 붙은 사진(<img>)
+    try:
+        from bs4 import BeautifulSoup
+        from urllib.parse import urljoin
+        html = S.get(it["url"], timeout=40, verify=False).text
+        soup = BeautifulSoup(html, "html.parser")
+        for tag in soup.find_all("img"):
+            src = tag.get("src") or tag.get("data-src") or ""
+            if not src or re.search(r"logo|icon|btn|banner|common|layout|bullet|blank|/images/www/", src, re.I):
+                continue
+            try:
+                rel = save(fetch(urljoin(it["url"], src), it["url"]), ymd)
+            except Exception:
+                continue
+            if rel and rel not in got:
+                got.append(rel)
+            if len(got) >= MAX_PER_ARTICLE:
+                break
+    except Exception as e:
+        print("  게시글 사진 실패:", type(e).__name__)
     return got
 
 
