@@ -377,6 +377,8 @@ def main():
                     continue
                 if b.get("exclude_title") and re.search(b["exclude_title"], x["title"]):
                     continue
+                if b.get("include_dept") and not re.fullmatch(b["include_dept"], x.get("dept", "")):
+                    continue
                 late = x["date"] == YESTERDAY and prev is not None and x["url"] not in prev
                 if x["date"] != TODAY and not late:
                     continue

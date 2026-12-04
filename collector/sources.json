@@ -48,22 +48,25 @@
   ]
  },
  {
-  "org": "전남광주교육청(교육통)",
+  "org": "전남광주교육청(본청·교육지원청)",
   "boards": [
    {
     "name": "기사목록",
     "url": "https://www.jngjedu.kr/news/articleList.html?view_type=sm",
-    "parser": "edu"
+    "parser": "edu",
+    "include_dept": "본청|기관"
    },
    {
     "name": "기사목록 2쪽",
     "url": "https://www.jngjedu.kr/news/articleList.html?page=2&view_type=sm",
-    "parser": "edu"
+    "parser": "edu",
+    "include_dept": "본청|기관"
    },
    {
     "name": "기사목록 3쪽",
     "url": "https://www.jngjedu.kr/news/articleList.html?page=3&view_type=sm",
-    "parser": "edu"
+    "parser": "edu",
+    "include_dept": "본청|기관"
    }
   ]
  },
