@@ -1,0 +1,508 @@
+[
+ {
+  "org": "여수시청",
+  "home": null,
+  "candidates": [
+   {
+    "url": "https://www.yeosu.go.kr/www/govt/news/release",
+    "final": "https://www.yeosu.go.kr/www/govt/news/release",
+    "rows": 10,
+    "recent": 10,
+    "latest": "2026-12-03",
+    "sample": [
+     "2026-12-03 여수시, 국회 방문 성과 빛났다… 2027년 국비 8,542억 원 ‘역대 | 기획예산과",
+     "2026-12-03 여수시, 탄소중립 네트워크 역량 결집… COP33 유치 의지 다져 | 기후생태과",
+     "2026-12-03 여수시, 공공배달앱 ‘먹깨비’ 연말 할인쿠폰 이벤트 실시 | 경제일자리과",
+     "2026-12-03 여수시, 새내기 공무원 위한 청렴한 공직생활 첫걸음 지원 | 감사담당관"
+    ],
+    "score": 10,
+    "text": "지정"
+   }
+  ],
+  "best": {
+   "url": "https://www.yeosu.go.kr/www/govt/news/release",
+   "final": "https://www.yeosu.go.kr/www/govt/news/release",
+   "rows": 10,
+   "recent": 10,
+   "latest": "2026-12-03",
+   "sample": [
+    "2026-12-03 여수시, 국회 방문 성과 빛났다… 2027년 국비 8,542억 원 ‘역대 | 기획예산과",
+    "2026-12-03 여수시, 탄소중립 네트워크 역량 결집… COP33 유치 의지 다져 | 기후생태과",
+    "2026-12-03 여수시, 공공배달앱 ‘먹깨비’ 연말 할인쿠폰 이벤트 실시 | 경제일자리과",
+    "2026-12-03 여수시, 새내기 공무원 위한 청렴한 공직생활 첫걸음 지원 | 감사담당관"
+   ],
+   "score": 10,
+   "text": "지정"
+  }
+ },
+ {
+  "org": "순천시청",
+  "home": null,
+  "candidates": [
+   {
+    "url": "https://www.suncheon.go.kr/kr/news/0006/0001/",
+    "error": "ConnectTimeout: HTTPSConnectionPool(host='www.suncheon.go.kr', port=443): Max retries exceeded with url: /kr/news/00",
+    "score": -1,
+    "text": "지정"
+   },
+   {
+    "url": "http://www.suncheon.go.kr/kr/news/0006/0001/",
+    "error": "ConnectTimeout: HTTPConnectionPool(host='www.suncheon.go.kr', port=80): Max retries exceeded with url: /kr/news/0006",
+    "score": -1,
+    "text": "지정"
+   },
+   {
+    "url": "http://m.suncheon.go.kr/kr/news/0006/0001/",
+    "error": "ConnectTimeout: HTTPConnectionPool(host='m.suncheon.go.kr', port=80): Max retries exceeded with url: /kr/news/0006/0",
+    "score": -1,
+    "text": "지정"
+   }
+  ],
+  "best": null
+ },
+ {
+  "org": "나주시청",
+  "home": null,
+  "candidates": [
+   {
+    "url": "https://www.naju.go.kr/www/administration/reporting/coverage",
+    "final": "https://www.naju.go.kr/www/administration/reporting/coverage",
+    "rows": 5,
+    "recent": 5,
+    "latest": "2026-12-03",
+    "sample": [
+     "2026-12-03 나주시 왕곡면 지사협, 범죄피해 주민 마음 회복 지원 나서 | ",
+     "2026-12-03 나주시 영산동, ‘영산이네 김장하는 날’…170가구에 온정 나눠 | ",
+     "2026-12-03 “골프로 맺은 인연, 이웃사랑으로” 나주시, 산포골프회 성금 기탁 | 산포면",
+     "2026-12-03 ㈜다산조경, 나주시 금남동에 ‘사랑의 백미’ 기탁 | "
+    ],
+    "score": 5,
+    "text": "지정"
+   }
+  ],
+  "best": {
+   "url": "https://www.naju.go.kr/www/administration/reporting/coverage",
+   "final": "https://www.naju.go.kr/www/administration/reporting/coverage",
+   "rows": 5,
+   "recent": 5,
+   "latest": "2026-12-03",
+   "sample": [
+    "2026-12-03 나주시 왕곡면 지사협, 범죄피해 주민 마음 회복 지원 나서 | ",
+    "2026-12-03 나주시 영산동, ‘영산이네 김장하는 날’…170가구에 온정 나눠 | ",
+    "2026-12-03 “골프로 맺은 인연, 이웃사랑으로” 나주시, 산포골프회 성금 기탁 | 산포면",
+    "2026-12-03 ㈜다산조경, 나주시 금남동에 ‘사랑의 백미’ 기탁 | "
+   ],
+   "score": 5,
+   "text": "지정"
+  }
+ },
+ {
+  "org": "광양시청",
+  "home": null,
+  "candidates": [
+   {
+    "url": "https://gwangyang.go.kr/kor/board.es?mid=a11007000000&bid=0057",
+    "final": "https://gwangyang.go.kr/kor/board.es?mid=a11007000000&bid=0057",
+    "rows": 10,
+    "recent": 10,
+    "latest": "2026-12-04",
+    "sample": [
+     "2026-12-04 새글 광양시, ‘2026 정부혁신 왕중왕전’ 행정안전부장관상 수상 | 감동시대추진단",
+     "2026-12-04 새글 광양시, 기후위기 한파 취약가구 ‘따뜻한 겨울나기’ 현장 지원 | 환경과",
+     "2026-12-04 새글 광양시노인전문요양원, ‘차별없는 일터 조성’ 고용노동부 장관상 수상 | 노인장애인과",
+     "2026-12-04 새글 광양·포항 포스코 정비사업회사, 고향사랑기부제로 상생 나눔 실천 | 총무과"
+    ],
+    "score": 10,
+    "text": "지정"
+   },
+   {
+    "url": "https://gwangyang.go.kr/board.es?mid=a11007000000&bid=0057",
+    "final": "https://gwangyang.go.kr/board.es?mid=a11007000000&bid=0057",
+    "rows": 10,
+    "recent": 10,
+    "latest": "2026-12-04",
+    "sample": [
+     "2026-12-04 새글 광양시, ‘2026 정부혁신 왕중왕전’ 행정안전부장관상 수상 | 감동시대추진단",
+     "2026-12-04 새글 광양시, 기후위기 한파 취약가구 ‘따뜻한 겨울나기’ 현장 지원 | 환경과",
+     "2026-12-04 새글 광양시노인전문요양원, ‘차별없는 일터 조성’ 고용노동부 장관상 수상 | 노인장애인과",
+     "2026-12-04 새글 광양·포항 포스코 정비사업회사, 고향사랑기부제로 상생 나눔 실천 | 총무과"
+    ],
+    "score": 10,
+    "text": "지정"
+   }
+  ],
+  "best": {
+   "url": "https://gwangyang.go.kr/kor/board.es?mid=a11007000000&bid=0057",
+   "final": "https://gwangyang.go.kr/kor/board.es?mid=a11007000000&bid=0057",
+   "rows": 10,
+   "recent": 10,
+   "latest": "2026-12-04",
+   "sample": [
+    "2026-12-04 새글 광양시, ‘2026 정부혁신 왕중왕전’ 행정안전부장관상 수상 | 감동시대추진단",
+    "2026-12-04 새글 광양시, 기후위기 한파 취약가구 ‘따뜻한 겨울나기’ 현장 지원 | 환경과",
+    "2026-12-04 새글 광양시노인전문요양원, ‘차별없는 일터 조성’ 고용노동부 장관상 수상 | 노인장애인과",
+    "2026-12-04 새글 광양·포항 포스코 정비사업회사, 고향사랑기부제로 상생 나눔 실천 | 총무과"
+   ],
+   "score": 10,
+   "text": "지정"
+  }
+ },
+ {
+  "org": "담양군청",
+  "home": "https://damyang.go.kr/sitemap?contentsSid=204&domainId=DOM_0000001",
+  "candidates": [
+   {
+    "url": "https://www.damyang.go.kr/index.damyang?menuCd=DOM_000000104006000000",
+    "final": "https://www.damyang.go.kr/index.damyang?menuCd=DOM_000000104006000000",
+    "rows": 0,
+    "recent": 0,
+    "latest": null,
+    "sample": [],
+    "score": 0,
+    "text": "지정"
+   }
+  ],
+  "home_error": "ConnectionError: HTTPSConnectionPool(host='damyang.go.kr', port=443): Max retries exceeded with url: /sitemap?content",
+  "best": null
+ },
+ {
+  "org": "곡성군청",
+  "home": null,
+  "candidates": [
+   {
+    "url": "https://www.gokseong.go.kr/kr/board/list.do?bbsId=BBS_000000000000151&menuNo=102001002000",
+    "final": "https://www.gokseong.go.kr/kr/board/list.do?bbsId=BBS_000000000000151&menuNo=102001002000",
+    "rows": 10,
+    "recent": 10,
+    "latest": "2026-12-04",
+    "sample": [
+     "2026-12-04 곡성군‧섬진강유역환경청 유치추진위원회, 국회 찾아 권향엽 의원과 머리를  | 환경과 환경정책팀",
+     "2026-12-04 곡성군 오성인테리어 권이남 대표, 인테리어 공사 고철 모아 수익금으로 곡 | 주민복지과 복지정책팀",
+     "2026-12-04 곡성군, 사회복지담당공무원 실무교육 추진으로 복지서비스 전문성 강화 | 주민복지과 복지정책팀",
+     "2026-12-04 “꿈드림은 제게 하고 싶은 걸 해볼 수 있는 놀이터”… 곡성 김O경 청소 | 군민활력과 희망복지팀"
+    ],
+    "score": 10,
+    "text": "지정"
+   }
+  ],
+  "best": {
+   "url": "https://www.gokseong.go.kr/kr/board/list.do?bbsId=BBS_000000000000151&menuNo=102001002000",
+   "final": "https://www.gokseong.go.kr/kr/board/list.do?bbsId=BBS_000000000000151&menuNo=102001002000",
+   "rows": 10,
+   "recent": 10,
+   "latest": "2026-12-04",
+   "sample": [
+    "2026-12-04 곡성군‧섬진강유역환경청 유치추진위원회, 국회 찾아 권향엽 의원과 머리를  | 환경과 환경정책팀",
+    "2026-12-04 곡성군 오성인테리어 권이남 대표, 인테리어 공사 고철 모아 수익금으로 곡 | 주민복지과 복지정책팀",
+    "2026-12-04 곡성군, 사회복지담당공무원 실무교육 추진으로 복지서비스 전문성 강화 | 주민복지과 복지정책팀",
+    "2026-12-04 “꿈드림은 제게 하고 싶은 걸 해볼 수 있는 놀이터”… 곡성 김O경 청소 | 군민활력과 희망복지팀"
+   ],
+   "score": 10,
+   "text": "지정"
+  }
+ },
+ {
+  "org": "구례군청",
+  "home": null,
+  "candidates": [
+   {
+    "url": "https://www.gurye.go.kr/board/list.do?bbsId=BBS_0000000000000300&menuNo=115004006000",
+    "error": "ConnectionError: HTTPSConnectionPool(host='www.gurye.go.kr', port=443): Max retries exceeded with url: /board/list.do",
+    "score": -1,
+    "text": "지정"
+   },
+   {
+    "url": "http://www.gurye.go.kr/board/list.do?bbsId=BBS_0000000000000300&menuNo=115004006000",
+    "error": "ConnectionError: HTTPConnectionPool(host='www.gurye.go.kr', port=80): Max retries exceeded with url: /board/list.do?b",
+    "score": -1,
+    "text": "지정"
+   }
+  ],
+  "best": null
+ },
+ {
+  "org": "고흥군청",
+  "home": null,
+  "candidates": [
+   {
+    "url": "https://www.goheung.go.kr/boardList.do?pageId=www102&boardId=BD_00025",
+    "final": "https://www.goheung.go.kr/boardList.do?pageId=www102&boardId=BD_00025",
+    "rows": 10,
+    "recent": 10,
+    "latest": "2026-12-04",
+    "sample": [
+     "2026-12-04 고흥의 미래 100년을 열다! 고흥 우주선철도 국가계획... | 건설과(도로관리)",
+     "2026-12-04 고흥군, 2026년 노후 상수도 정비사업 최우수 지자체... | 상하수도사업소(상수도운영)",
+     "2026-12-04 고흥군, 농업환경보전프로그램 경진대회 우수상 수상 | 농업정책과(친환경농업)",
+     "2026-12-04 고흥군, ‘에이즈 예방·관리’ 우수기관 표창... 현장... | 보건소(감염병관리)"
+    ],
+    "score": 10,
+    "text": "지정"
+   }
+  ],
+  "best": {
+   "url": "https://www.goheung.go.kr/boardList.do?pageId=www102&boardId=BD_00025",
+   "final": "https://www.goheung.go.kr/boardList.do?pageId=www102&boardId=BD_00025",
+   "rows": 10,
+   "recent": 10,
+   "latest": "2026-12-04",
+   "sample": [
+    "2026-12-04 고흥의 미래 100년을 열다! 고흥 우주선철도 국가계획... | 건설과(도로관리)",
+    "2026-12-04 고흥군, 2026년 노후 상수도 정비사업 최우수 지자체... | 상하수도사업소(상수도운영)",
+    "2026-12-04 고흥군, 농업환경보전프로그램 경진대회 우수상 수상 | 농업정책과(친환경농업)",
+    "2026-12-04 고흥군, ‘에이즈 예방·관리’ 우수기관 표창... 현장... | 보건소(감염병관리)"
+   ],
+   "score": 10,
+   "text": "지정"
+  }
+ },
+ {
+  "org": "보성군청",
+  "home": "https://www.boseong.go.kr/www/open_administration/city_news/boseong_news",
+  "candidates": [
+   {
+    "url": "https://www.boseong.go.kr/www/open_administration/city_news/press_release",
+    "final": "https://www.boseong.go.kr/www/open_administration/city_news/press_release",
+    "rows": 0,
+    "recent": 0,
+    "latest": null,
+    "sample": [],
+    "score": 0,
+    "text": "보도자료"
+   },
+   {
+    "url": "https://www.boseong.go.kr/mayor/words_writing/press",
+    "final": "https://www.boseong.go.kr/mayor/words_writing/press",
+    "rows": 0,
+    "recent": 0,
+    "latest": null,
+    "sample": [],
+    "score": 0,
+    "text": "보도자료"
+   }
+  ],
+  "home_status": 200,
+  "best": null
+ },
+ {
+  "org": "화순군청",
+  "home": null,
+  "candidates": [
+   {
+    "url": "https://www.hwasun.go.kr/gallery.do?S=S01&M=020101000000&b_code=0000000001",
+    "final": "https://www.hwasun.go.kr/gallery.do?S=S01&M=020101000000&b_code=0000000001",
+    "rows": 0,
+    "recent": 0,
+    "latest": null,
+    "sample": [],
+    "score": 0,
+    "text": "지정"
+   },
+   {
+    "url": "https://www.hwasun.go.kr/board.do?S=S01&M=020101000000&b_code=0000000001",
+    "final": "https://www.hwasun.go.kr/board.do?S=S01&M=020101000000&b_code=0000000001",
+    "rows": 0,
+    "recent": 0,
+    "latest": null,
+    "sample": [],
+    "score": 0,
+    "text": "지정"
+   }
+  ],
+  "best": null
+ },
+ {
+  "org": "장흥군청",
+  "home": "https://www.jangheung.go.kr/www/organization/news/jh_news",
+  "candidates": [
+   {
+    "url": "https://www.jangheung.go.kr/www/organization/news/press",
+    "final": "https://www.jangheung.go.kr/www/organization/news/press",
+    "rows": 0,
+    "recent": 0,
+    "latest": null,
+    "sample": [],
+    "score": 0,
+    "text": "지정"
+   }
+  ],
+  "home_status": 200,
+  "best": null
+ },
+ {
+  "org": "강진군청",
+  "home": null,
+  "candidates": [
+   {
+    "url": "https://www.gangjin.go.kr/www/government/news/press",
+    "error": "ConnectTimeout: HTTPSConnectionPool(host='www.gangjin.go.kr', port=443): Max retries exceeded with url: /www/governm",
+    "score": -1,
+    "text": "지정"
+   },
+   {
+    "url": "http://www.gangjin.go.kr/www/government/news/press",
+    "error": "ConnectTimeout: HTTPConnectionPool(host='www.gangjin.go.kr', port=80): Max retries exceeded with url: /www/governmen",
+    "score": -1,
+    "text": "지정"
+   }
+  ],
+  "best": null
+ },
+ {
+  "org": "해남군청",
+  "home": "https://www.haenam.go.kr/planweb/board/view.9is?dataUid=18e3368f5d542987015d63ee65c202ff&pBoardId=BBSMSTR_000000000131&nttId=113778&contentUid=&boardUid=18e3368f5fb80fdc015fdc4c2ac203e7&layoutUid=&nowPageNum=4&recordCountPerPage=5",
+  "candidates": [
+   {
+    "url": "https://www.haenam.go.kr/planweb/board/list.9is?boardUid=18e3368f5fb80fdc015fdc4c2ac203e7",
+    "final": "https://www.haenam.go.kr/planweb/board/list.9is?boardUid=18e3368f5fb80fdc015fdc4c2ac203e7",
+    "rows": 0,
+    "recent": 0,
+    "latest": null,
+    "sample": [],
+    "score": 0,
+    "text": "지정"
+   }
+  ],
+  "home_status": 200,
+  "best": null
+ },
+ {
+  "org": "영암군청",
+  "home": null,
+  "candidates": [
+   {
+    "url": "https://www.yeongam.go.kr/home/www/open_information/yeongam_news/bodo",
+    "final": "https://www.yeongam.go.kr/home/www/open_information/yeongam_news/bodo",
+    "rows": 0,
+    "recent": 0,
+    "latest": null,
+    "sample": [],
+    "score": 0,
+    "text": "지정"
+   }
+  ],
+  "best": null
+ },
+ {
+  "org": "함평군청",
+  "home": null,
+  "candidates": [
+   {
+    "url": "https://www.hampyeong.go.kr/boardList.do?pageId=www275&boardId=NEWS",
+    "final": "https://www.hampyeong.go.kr/boardList.do?pageId=www275&boardId=NEWS",
+    "rows": 0,
+    "recent": 0,
+    "latest": null,
+    "sample": [],
+    "score": 0,
+    "text": "지정"
+   }
+  ],
+  "best": null
+ },
+ {
+  "org": "영광군청",
+  "home": null,
+  "candidates": [
+   {
+    "url": "https://www.yeonggwang.go.kr/bbs/?b_id=news_data&site=headquarter_new&mn=9056",
+    "error": "ConnectTimeout: HTTPSConnectionPool(host='www.yeonggwang.go.kr', port=443): Max retries exceeded with url: /bbs/?b_i",
+    "score": -1,
+    "text": "지정"
+   },
+   {
+    "url": "http://www.yeonggwang.go.kr/bbs/?b_id=news_data&site=headquarter_new&mn=9056",
+    "error": "ConnectTimeout: HTTPConnectionPool(host='www.yeonggwang.go.kr', port=80): Max retries exceeded with url: /bbs/?b_id=",
+    "score": -1,
+    "text": "지정"
+   }
+  ],
+  "best": null
+ },
+ {
+  "org": "장성군청",
+  "home": null,
+  "candidates": [
+   {
+    "url": "https://www.jangseong.go.kr/home/www/news/jangseong/bodo",
+    "final": "https://www.jangseong.go.kr/home/www/news/jangseong/bodo",
+    "rows": 0,
+    "recent": 0,
+    "latest": null,
+    "sample": [],
+    "score": 0,
+    "text": "지정"
+   }
+  ],
+  "best": null
+ },
+ {
+  "org": "완도군청",
+  "home": null,
+  "candidates": [
+   {
+    "url": "https://www.wando.go.kr/wando/sub.cs?m=299",
+    "final": "https://www.wando.go.kr/wando/sub.cs?m=299",
+    "rows": 2,
+    "recent": 2,
+    "latest": "2026-12-04",
+    "sample": [
+     "2026-12-04 김신 완도군수, 시정연설 통해 6대 군정 운영 방향 밝혀 | ",
+     "2026-12-03 완도군, 농어촌 기본소득 사업 선정 1인당 월 17만 원 지급 | "
+    ],
+    "score": 2,
+    "text": "지정"
+   }
+  ],
+  "best": {
+   "url": "https://www.wando.go.kr/wando/sub.cs?m=299",
+   "final": "https://www.wando.go.kr/wando/sub.cs?m=299",
+   "rows": 2,
+   "recent": 2,
+   "latest": "2026-12-04",
+   "sample": [
+    "2026-12-04 김신 완도군수, 시정연설 통해 6대 군정 운영 방향 밝혀 | ",
+    "2026-12-03 완도군, 농어촌 기본소득 사업 선정 1인당 월 17만 원 지급 | "
+   ],
+   "score": 2,
+   "text": "지정"
+  }
+ },
+ {
+  "org": "진도군청",
+  "home": "https://www.jindo.go.kr/home/main.cs",
+  "candidates": [
+   {
+    "url": "https://www.jindo.go.kr/home/board/B0016.cs",
+    "final": "https://www.jindo.go.kr/home/board/B0016.cs",
+    "rows": 5,
+    "recent": 5,
+    "latest": "2026-12-03",
+    "sample": [
+     "2026-12-03 [진도소식] 진도군, 200억 원 규모 다도해해상국립공원 생태탐방원 조성 | ",
+     "2026-12-03 [진도소식] 진도군, 고향사랑기부제 연말 맞이 홍보 강화 진도군, 고향사 | ",
+     "2026-12-03 [생활/안전] 진도군, 행정선으로 섬 지역 응급환자 신속 후송 진도군,  | ",
+     "2026-12-03 [진도소식] 진도군, 2027년 농어촌 기본소득 시범사업 최종 선정 진도 | "
+    ],
+    "score": 5,
+    "text": "지정"
+   }
+  ],
+  "home_status": 200,
+  "best": {
+   "url": "https://www.jindo.go.kr/home/board/B0016.cs",
+   "final": "https://www.jindo.go.kr/home/board/B0016.cs",
+   "rows": 5,
+   "recent": 5,
+   "latest": "2026-12-03",
+   "sample": [
+    "2026-12-03 [진도소식] 진도군, 200억 원 규모 다도해해상국립공원 생태탐방원 조성 | ",
+    "2026-12-03 [진도소식] 진도군, 고향사랑기부제 연말 맞이 홍보 강화 진도군, 고향사 | ",
+    "2026-12-03 [생활/안전] 진도군, 행정선으로 섬 지역 응급환자 신속 후송 진도군,  | ",
+    "2026-12-03 [진도소식] 진도군, 2027년 농어촌 기본소득 시범사업 최종 선정 진도 | "
+   ],
+   "score": 5,
+   "text": "지정"
+  }
+ }
+]
