@@ -266,7 +266,7 @@ def tidy(t, limit):
     return t[:limit]
 
 
-BODY_SELECTORS = [".text_viewbox", ".b_cont_description", ".b_content", ".BD_table table", ".board_view table",
+BODY_SELECTORS = [".text_viewbox", "table.boardview", ".b_cont_description", ".b_content", ".BD_table table", ".board_view table",
                   ".brdView .bbsCont", ".brdView", "#article-view-content-div", ".view_cont", ".bbs_view", ".board_view",
                   ".view-content", ".viewCont", ".bd_view", ".tb_contents"]
 SKIP_ATT = re.compile(r"(screen_print|/images/www/common/|print\.do|hwpViewer|docViewer)", re.I)
@@ -298,7 +298,7 @@ def detail(url):
         full = clean(og["content"])
     elif soup.title:
         full = clean(re.split(r"\s[<|>-]\s", soup.title.get_text())[0])
-    for s in soup(["script", "style", "noscript", "header", "footer", "nav", "form"]):
+    for s in soup(["script", "style", "noscript"]):
         s.decompose()
     body = ""
     for sel in BODY_SELECTORS:
@@ -306,6 +306,8 @@ def detail(url):
         if el and len(el.get_text(strip=True)) > 40:
             body = el.get_text("\n", strip=True)
             break
+    for s in soup(["header", "footer", "nav", "form"]):
+        s.decompose()
     try:
         if body:
             raise StopIteration
@@ -388,8 +390,12 @@ def main():
             try:
                 it["body"], it["attachments"], full = detail(it["url"])
                 short = re.sub(r"\s*(\.\.\.?|…)$", "", it["title"])
-                if short != it["title"] and full.startswith(short[:10]):
-                    it["title"] = full
+                if short != it["title"]:
+                    cands = [full] + [ln.strip(" |") for ln in it["body"].split("\n")]
+                    for c in cands:
+                        if c.startswith(short[:12]) and len(c) > len(short) and len(c) < 120:
+                            it["title"] = c
+                            break
             except Exception as e:  # noqa: BLE001
                 it["body"], it["attachments"], it["detail_error"] = "", [], f"{type(e).__name__}: {str(e)[:120]}"
             it.pop("notice", None)
