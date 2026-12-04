@@ -31,7 +31,7 @@ for a in data["articles"]:
     a["images"] = uris
 html = open(os.path.join(ROOT, "paper", "index.html"), encoding="utf-8").read()
 blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
-html = html.replace("<script>\nconst SECTIONS", "<script>window.PAPER_DATA=" + blob + ";</script>\n<script>\nconst SECTIONS", 1)
+html = html.replace("<!--DATA-->", "<script>window.PAPER_DATA=" + blob + ";</script>", 1)
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 open(OUT, "w", encoding="utf-8").write(html)
 print("preview:", OUT, f"{len(html)//1024}KB, 사진 {len(cache)}장")

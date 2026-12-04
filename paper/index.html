@@ -3,97 +3,105 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>전남서부타임즈</title>
-<meta name="description" content="목포·무안·신안, 전남 서부권의 오늘을 씁니다">
+<title>전남포스트</title>
+<meta name="description" content="전남 22개 시군의 오늘을 씁니다">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
 <style>
+/* VOICE: 지역 일간지 1면 — 단정하고 빠르게 / IDEA: 권역(서부·동부·중부)과 지면(사회·경제·정치·문화·교육)으로 짠 조판
+   PICTURE: 보도사진 / COLOUR+TYPE: 흰 지면, 남색 제호띠, 빨강은 '최신'만. 제목 Noto Serif KR, 본문 Noto Sans KR
+   LAYOUT: 머리글 → 톱+사이드 → 권역 3단 → 생활정보 → 지면 5블록 → 바닥글 */
 :root{--navy:#0b2f4f;--accent:#0b62a8;--red:#c8102e;--ink:#1a1a1a;--sub:#3a4450;--mute:#4a5560;--line:#dfe3e8;--hair:#eef1f4;--soft:#f1f5f9}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;color:var(--ink);background:#fff;word-break:keep-all;overflow-wrap:anywhere}
 a{color:inherit;text-decoration:none}a:hover{color:var(--accent);text-decoration:underline}
+img{max-width:100%}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
 .top{background:#f6f8fa;border-bottom:1px solid var(--line);font-size:13px;color:var(--mute)}
 .top .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-block:8px}
 .top nav{display:flex;gap:16px}
 header.mast .wrap{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;padding-block:26px 20px}
-.logo{font:900 46px/1 "Noto Serif KR",serif;letter-spacing:-1.5px;color:var(--navy);margin:0}
+.logo{font:900 48px/1 "Noto Serif KR",serif;letter-spacing:-1.5px;color:var(--navy);margin:0}
 .logo a:hover{text-decoration:none;color:var(--navy)}
-.tag{font-size:14px;color:var(--mute);margin-top:6px}
+.tag{font-size:14px;color:var(--mute);margin-top:8px}
 .search{display:flex;border:2px solid var(--navy);height:44px}
-.search input{border:0;outline:0;padding:0 14px;width:220px;font:inherit;font-size:15px}
+.search input{border:0;outline:0;padding:0 14px;width:220px;font:inherit;font-size:16px}
 .search button{width:44px;border:0;background:var(--navy);color:#fff;cursor:pointer;display:grid;place-items:center}
 .gnb{background:var(--navy);position:sticky;top:0;z-index:5}
 .gnb .wrap{display:flex;overflow-x:auto;padding:0 8px;scrollbar-width:none}
 .gnb a{flex-shrink:0;color:#fff;font-weight:700;padding:13px 15px;white-space:nowrap}
-.gnb a.on{background:rgba(255,255,255,.14)}
+.gnb a.on{background:rgba(255,255,255,.16)}
+.gnb .sep{flex-shrink:0;width:1px;background:rgba(255,255,255,.25);margin:12px 6px}
 .ticker{border-bottom:1px solid var(--line)}
 .ticker .wrap{display:flex;gap:12px;align-items:center;padding-block:10px;font-size:15px}
 .ticker b{background:var(--red);color:#fff;font-size:13px;padding:3px 10px;flex-shrink:0}
 .ticker a{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-main{padding-block:28px 48px;display:flex;flex-direction:column;gap:40px}
+main{padding-block:28px 48px;display:flex;flex-direction:column;gap:44px}
 .row{display:flex;flex-wrap:wrap;gap:32px}
-.col-main{flex:999 1 620px;display:flex;flex-direction:column;gap:24px}
+.col-main{flex:999 1 620px;display:flex;flex-direction:column;gap:26px}
 .col-side{flex:1 1 300px;display:flex;flex-direction:column;gap:28px}
-.kicker{font-size:13px;font-weight:700;color:var(--accent)}
-.lead-story{padding-bottom:24px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
-.lead-story h2{margin:0;font:900 34px/1.32 "Noto Serif KR",serif;letter-spacing:-.8px}
+.kicker{display:block;font-size:13px;font-weight:700;color:var(--accent)}
+/* 사진: 비율 상자 안에 절대배치 → 어떤 브라우저에서도 글과 겹치지 않음 */
+.phw{display:block;position:relative;width:100%;padding-top:62.5%;overflow:hidden;background:#e6ecf2}
+.phw img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;display:block}
+.lead-story{display:block;padding-bottom:26px;border-bottom:1px solid var(--line)}
+.lead-story .txt>*+*{margin-top:12px}
+.lead-story.pic{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
+.lead-story h2{margin:0;font:900 32px/1.32 "Noto Serif KR",serif;letter-spacing:-.8px}
 .subs{margin:0;padding:0;list-style:none;font-weight:700;color:var(--sub);font-size:16px}
 .subs li::before{content:"— ";color:var(--accent)}
 .lead-story p{margin:0;color:var(--sub);line-height:1.75}
-.meta{font-size:13px;color:var(--mute)}
-.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px 32px}
-.card{display:flex;flex-direction:column;gap:8px;padding-top:14px;border-top:2px solid var(--ink)}
+.meta{display:block;font-size:13px;color:var(--mute)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px 32px}
+.card{display:block;padding-top:14px;border-top:2px solid var(--ink)}
+.card>*+*{margin-top:8px}
 .card h3{margin:0;font-size:18px;line-height:1.45}
 .card p{margin:0;font-size:14px;color:var(--sub);line-height:1.6}
 .box-h{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--navy);padding-bottom:8px;margin-bottom:6px}
-.box-h h2{margin:0;font-size:19px;font-weight:900;color:var(--navy)}
+.box-h h2{margin:0;font-size:20px;font-weight:900;color:var(--navy)}
 .box-h a{font-size:13px;color:var(--mute)}
 .list{margin:0;padding:0;list-style:none}
-.list li{padding:9px 0;border-bottom:1px solid var(--hair);font-size:15px;line-height:1.5;display:flex;gap:8px;align-items:baseline}
-.list li .src{flex-shrink:0;font-size:12px;color:var(--mute);border:1px solid var(--line);padding:0 5px}
-.list li .art{flex-shrink:0;font-size:12px;font-weight:700;color:#fff;background:var(--accent);padding:0 6px}
-.list li .n{font-weight:900;color:var(--accent);width:18px;flex-shrink:0}
-.brief{background:var(--soft);padding:20px;display:flex;flex-direction:column;gap:10px}
-.brief h2{margin:0;font-size:17px;font-weight:900}
-.brief p{margin:0;font-size:14px;color:var(--sub)}
-.brief ul{margin:0;padding:0;list-style:none}
-.brief li{display:flex;justify-content:space-between;font-size:14px;padding:5px 0;border-bottom:1px dashed #d3dbe3}
-.brief li b{color:var(--navy)}
-.useful{background:#fff8e6;border:1px solid #f0dfae;padding:24px;display:flex;flex-direction:column;gap:16px}
-.useful h2{margin:0;font-size:20px;font-weight:900}
-.useful .card{background:#fff;border:1px solid #f0dfae;padding:18px}
+.list li{padding:10px 0;border-bottom:1px solid var(--hair);font-size:15px;line-height:1.5;display:flex;gap:10px;align-items:center}
+.list li .n{font-weight:900;color:var(--accent);width:18px;flex-shrink:0;align-self:flex-start}
+.th{flex-shrink:0;display:block;width:96px;height:62px;overflow:hidden;background:#e6ecf2}
+.th img{width:96px;height:62px;object-fit:cover;display:block}
+.blk-top{display:block;margin:10px 0 4px}
+.blk-top h3{margin:8px 0 0;font-size:17px;line-height:1.45}
+.useful{background:#fff8e6;border:1px solid #f0dfae;padding:24px}
+.useful>h2{margin:0 0 16px;font-size:20px;font-weight:900}
+.useful .card{background:#fff;border:1px solid #f0dfae;padding:16px}
 .empty{color:var(--mute);font-size:14px;padding:12px 0}
-.ph{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#e6ecf2}
-.lead-story.pic{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
-.lead-story.pic .txt{display:flex;flex-direction:column;gap:12px}
-.lead-story.pic h2{font-size:30px}
-.list li .th{flex-shrink:0;width:96px;height:62px;object-fit:cover;background:#e6ecf2;align-self:center}
-.list li.t{align-items:center}
-.article figure{margin:0}.article figure img{width:100%;height:auto;display:block;background:#e6ecf2}
-@media (max-width:760px){.lead-story.pic{grid-template-columns:1fr}}
+/* 지면 목록 */
+.slist{margin:0;padding:0;list-style:none}
+.slist li{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--hair)}
+.slist .th,.slist .th img{width:150px;height:96px}
+.slist h3{margin:0 0 4px;font-size:18px;line-height:1.45}
+.slist p{margin:0 0 4px;font-size:14px;color:var(--sub);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 /* 기사 */
-.article{max-width:760px;display:flex;flex-direction:column;gap:18px}
+.article{max-width:760px}
+.article.col-main{gap:0}
+.article>*+*{margin-top:18px}
 .article h1{margin:0;font:900 36px/1.32 "Noto Serif KR",serif;letter-spacing:-.8px}
-.article .subs{font-size:18px;border-left:0;display:flex;flex-direction:column;gap:4px}
-.byline{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--mute);padding:12px 0;border-block:1px solid var(--line)}
+.article .subs{font-size:18px}
+.byline{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--mute);padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.article figure{margin:18px 0 0}
+.article figure img{display:block;width:100%;height:auto;background:#e6ecf2}
 .body p{margin:0 0 1.1em;font-size:18px;line-height:1.85}
-.source{background:var(--soft);padding:16px 18px;font-size:14px;color:var(--sub);line-height:1.7}
-.source a{color:var(--accent);font-weight:700}
-.back{font-size:14px;color:var(--mute)}
 footer{background:#1f2a35;color:#c9d2db;font-size:13px;line-height:1.8}
-footer .wrap{padding-block:28px 36px;display:flex;flex-direction:column;gap:12px}
+footer .wrap{padding-block:28px 36px}
+footer .wrap>*+*{margin-top:12px}
 footer nav{display:flex;gap:18px;flex-wrap:wrap;font-weight:700}
 footer nav a{color:#fff}
-footer .fl{font:900 20px "Noto Serif KR",serif;color:#fff}
+footer .fl{display:block;font:900 22px "Noto Serif KR",serif;color:#fff}
 footer p{margin:0}
-@media (max-width:640px){.logo{font-size:36px}.search input{width:100%}.search{width:100%}.lead-story h2,.article h1{font-size:27px}.body p{font-size:17px}}
+@media (max-width:760px){.lead-story.pic{display:block}.lead-story.pic .txt{margin-top:16px}}
+@media (max-width:640px){.logo{font-size:38px}.search{width:100%}.search input{width:100%}.lead-story h2,.article h1{font-size:27px}.body p{font-size:17px}.slist .th,.slist .th img{width:110px;height:72px}.slist h3{font-size:16px}}
 </style>
 </head>
 <body>
-<div class="top"><div class="wrap"><span id="today"></span><nav><a href="#/s/종합">기사제보</a><a href="#/">구독신청</a></nav></div></div>
+<div class="top"><div class="wrap"><span id="today"></span><nav><a href="#/">기사제보</a><a href="#/">구독신청</a></nav></div></div>
 <header class="mast"><div class="wrap">
-  <div><h1 class="logo"><a href="#/">전남서부타임즈</a></h1><div class="tag">목포 · 무안 · 신안, 전남 서부권의 오늘을 씁니다</div></div>
+  <div><h1 class="logo"><a href="#/">전남포스트</a></h1><div class="tag">전남 22개 시군의 오늘을 씁니다</div></div>
   <form class="search" id="sf" role="search"><label for="q" style="position:absolute;left:-9999px">기사 검색</label><input id="q" type="search" placeholder="기사 검색"><button aria-label="검색"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button></form>
 </div></header>
 <nav class="gnb" aria-label="지면"><div class="wrap" id="gnb"></div></nav>
@@ -101,104 +109,105 @@ footer p{margin:0}
 <main class="wrap" id="app"><p class="empty">기사를 불러오는 중입니다…</p></main>
 <footer><div class="wrap">
   <nav><a href="#/">회사소개</a><a href="#/">기사제보</a><a href="#/">광고문의</a><a href="#/">개인정보처리방침</a><a href="#/">청소년보호정책</a><a href="#/">윤리강령</a></nav>
-  <span class="fl">전남서부타임즈</span>
-  <p>제호 전남서부타임즈 · 등록번호 [등록 예정] · 발행·편집인 [이름] · 청소년보호책임자 [이름]<br>주소 [전남 목포시] · 대표전화 [061-000-0000] · 이메일 [이메일]</p>
+  <span class="fl">전남포스트</span>
+  <p>제호 전남포스트 · 등록번호 [등록 예정] · 발행·편집인 [이름] · 청소년보호책임자 [이름]<br>주소 [주소] · 대표전화 [전화] · 이메일 [이메일]</p>
   <p style="color:#9aa7b4">이 신문의 모든 콘텐츠는 저작권법의 보호를 받으며, 무단 전재·복사·배포를 금합니다.</p>
 </div></footer>
+<!--DATA-->
 <script>
-const SECTIONS=['종합','목포','무안','신안','전남광주','사건·안전','법원·검찰','교육','경제','정치'];
+{
+const REGIONS=['서부권','동부권','중부권'], DESKS=['사회','경제','정치','문화','교육'];
 const $=s=>document.querySelector(s);
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dot=d=>d.replaceAll('-','.');
 let P=null;
+const by=()=>esc(P.byline||'전남포스트');
+const wd=d=>{const x=new Date(d+'T00:00:00+09:00');return `${x.getFullYear()}년 ${x.getMonth()+1}월 ${x.getDate()}일 ${'일월화수목금토'[x.getDay()]}요일`};
+const L=a=>`#/a/${a.id}`;
+const pic=a=>a.images&&a.images[0];
+const phw=a=>pic(a)?`<a class="phw" href="${L(a)}" tabindex="-1" aria-hidden="true"><img src="${esc(a.images[0])}" alt="" loading="lazy" onerror="this.parentNode.remove()"></a>`:'';
+const th=a=>pic(a)?`<a class="th" href="${L(a)}" tabindex="-1" aria-hidden="true"><img src="${esc(a.images[0])}" alt="" loading="lazy" onerror="this.parentNode.remove()"></a>`:'';
+const kick=a=>[a.region!=='전남'?a.region:'',a.desk].filter(Boolean).join(' · ');
+const item=a=>`<li>${th(a)}<a href="${L(a)}">${esc(a.title)}</a></li>`;
+const of=s=>P.articles.filter(a=>s==='종합'||a.region===s||a.desk===s);
 
-function wd(d){const x=new Date(d+'T00:00:00+09:00');return `${x.getFullYear()}년 ${x.getMonth()+1}월 ${x.getDate()}일 ${'일월화수목금토'[x.getDay()]}요일`}
-function aLink(a){return `#/a/${a.id}`}
-const im0=(a,c='ph')=>a.images&&a.images[0]?`<img class="${c}" src="${esc(a.images[0])}" alt="" loading="lazy" onerror="this.remove()">`:'';
-function item(x){const t=im0(x,'th');return `<li${t?' class="t"':''}>${t?`<a href="${aLink(x)}" tabindex="-1" aria-hidden="true">${t}</a>`:''}<a href="${aLink(x)}">${esc(x.title)}</a></li>`}
-function inSection(s){
-  return P.articles.filter(a=>s==='종합'||a.section===s).sort((a,b)=>b.date.localeCompare(a.date));
-}
-function block(s,n=5){
-  const xs=inSection(s).slice(0,n);
-  return `<div><div class="box-h"><h2>${esc(s)}</h2><a href="#/s/${encodeURIComponent(s)}">더보기 +</a></div>
-  ${xs.length?`<ul class="list">${xs.map(item).join('')}</ul>`:'<p class="empty">새 소식이 없습니다.</p>'}</div>`;
+function block(s,n=5,lead=true){
+  const xs=of(s).slice(0,n); const f=lead&&xs.find(pic); const rest=xs.filter(x=>x!==f);
+  return `<section><div class="box-h"><h2>${esc(s)}</h2><a href="#/s/${encodeURIComponent(s)}">더보기 +</a></div>
+  ${f?`<div class="blk-top">${phw(f)}<h3><a href="${L(f)}">${esc(f.title)}</a></h3></div>`:''}
+  ${rest.length?`<ul class="list">${rest.slice(0,f?n-1:n).map(item).join('')}</ul>`:(f?'':'<p class="empty">새 소식이 없습니다.</p>')}</section>`;
 }
 
 function home(){
-  const arts=P.articles, lead=arts[0], subs=arts.slice(1,4), b=P.briefing;
-  const latest=arts.slice(4,10);
-  const more=arts.slice(10,22);
-  const lp=lead&&im0(lead);
-  const leadHtml=lead?`<article class="lead-story${lp?' pic':''}">${lp?`<a href="${aLink(lead)}">${lp}</a><div class="txt">`:''}
-      <span class="kicker">${esc(lead.section)}</span>
-      <h2><a href="${aLink(lead)}">${esc(lead.title)}</a></h2>
+  const A=P.articles, lead=A[0], subs=A.slice(1,4), side=A.slice(4,10);
+  const lp=lead&&pic(lead);
+  const leadHtml=lead?`<article class="lead-story${lp?' pic':''}">${lp?phw(lead):''}<div class="txt">
+      <span class="kicker">${esc(kick(lead))}</span>
+      <h2><a href="${L(lead)}">${esc(lead.title)}</a></h2>
       <ul class="subs">${lead.subtitles.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
-      <p>${esc(lead.lead)}</p><span class="meta">${dot(lead.date)} · ${esc(P.byline||'전남서부타임즈')}</span>${lp?'</div>':''}</article>`
-    :`<p class="empty">오늘 기사를 준비하고 있습니다.</p>`;
-  const subHtml=subs.length?`<div class="grid3">${subs.map(a=>`<article class="card">${im0(a)?`<a href="${aLink(a)}">${im0(a)}</a>`:''}<span class="kicker">${esc(a.section)}</span><h3><a href="${aLink(a)}">${esc(a.title)}</a></h3><p>${esc(a.subtitles[0]||'')}</p></article>`).join('')}</div>`:'';
-  const brief=b?`<div class="brief"><div style="display:flex;justify-content:space-between;align-items:baseline"><h2>오늘의 출입처 브리핑</h2><span class="meta">${esc(b.generated_at.slice(5))} 기준</span></div>
-    <p>${b.total_orgs}개 기관 공식 게시판 확인 · <b style="color:var(--navy)">${b.new.length}곳 ${b.new.reduce((s,o)=>s+o.n,0)}건</b> 신규</p>
-    <ul>${b.new.map(o=>`<li><span>${esc(o.name)}</span><b>${o.n}건</b></li>`).join('')}</ul>
-    ${b.none.length?`<span class="meta">신규 없음 ${b.none.length}곳: ${esc(b.none.join(', '))}</span>`:''}</div>`:'';
+      <p>${esc(lead.lead)}</p><span class="meta">${dot(lead.date)} · ${by()}</span></div></article>`:'<p class="empty">오늘 기사를 준비하고 있습니다.</p>';
+  const useful=A.filter(a=>a.useful).slice(0,6);
   $('#app').innerHTML=`
-  <section class="row">
-    <div class="col-main">${leadHtml}${subHtml}${more.length?`<div><div class="box-h"><h2>주요 소식</h2><a href="#/s/종합">전체 보기 +</a></div><ul class="list">${more.map(item).join('')}</ul></div>`:''}</div>
-    <aside class="col-side">
-      <div><div class="box-h"><h2>많이 읽을 기사</h2></div><ol class="list">${latest.map((x,i)=>`<li><span class="n">${i+1}</span><a href="${aLink(x)}">${esc(x.title)}</a></li>`).join('')}</ol></div>
-    </aside>
-  </section>
-  <section class="grid3">${['목포','무안','신안'].map(s=>block(s)).join('')}</section>
-  ${arts.some(a=>a.useful)?`<section class="useful"><div style="display:flex;gap:12px;align-items:baseline;flex-wrap:wrap"><h2>알아두면 쓸모 있는 소식</h2><span class="meta" style="color:#6b5a2a">신청 기한·혜택·안전 정보</span></div>
-    <div class="grid3">${arts.filter(a=>a.useful).slice(0,6).map(a=>`<article class="card">${im0(a)?`<a href="${aLink(a)}">${im0(a)}</a>`:''}<span class="kicker" style="color:#9a5b00">${esc(a.section)}</span><h3><a href="${aLink(a)}">${esc(a.title)}</a></h3><p>${esc(a.subtitles.join(' · '))}</p></article>`).join('')}</div></section>`:''}
-  <section class="grid3">${['전남광주','사건·안전','교육'].map(s=>block(s)).join('')}</section>`;
+  <div class="row">
+    <div class="col-main">${leadHtml}
+      ${subs.length?`<div class="grid3">${subs.map(a=>`<article class="card">${phw(a)}<span class="kicker">${esc(kick(a))}</span><h3><a href="${L(a)}">${esc(a.title)}</a></h3><p>${esc(a.subtitles[0]||'')}</p></article>`).join('')}</div>`:''}
+    </div>
+    <aside class="col-side"><section><div class="box-h"><h2>많이 읽을 기사</h2></div>
+      <ol class="list">${side.map((a,i)=>`<li><span class="n">${i+1}</span><a href="${L(a)}">${esc(a.title)}</a></li>`).join('')}</ol></section></aside>
+  </div>
+  <div class="grid3">${REGIONS.map(s=>block(s)).join('')}</div>
+  ${useful.length?`<section class="useful"><h2>알아두면 쓸모 있는 소식</h2><div class="grid3">${useful.map(a=>`<article class="card">${phw(a)}<span class="kicker" style="color:#9a5b00">${esc(kick(a))}</span><h3><a href="${L(a)}">${esc(a.title)}</a></h3><p>${esc(a.subtitles.join(' · '))}</p></article>`).join('')}</div></section>`:''}
+  <div class="grid3">${DESKS.map(s=>block(s,5,false)).join('')}</div>`;
 }
 
 function article(id){
   const a=P.articles.find(x=>x.id===id);
   if(!a){$('#app').innerHTML='<p class="empty">기사를 찾을 수 없습니다. <a href="#/">첫 화면으로</a></p>';return}
-  document.title=`${a.title} - 전남서부타임즈`;
-  const rel=inSection(a.section).filter(x=>x.id!==a.id).slice(0,6);
+  document.title=`${a.title} - 전남포스트`;
+  const rel=of(a.desk).filter(x=>x.id!==a.id).slice(0,6);
+  const imgs=a.images||[];
   $('#app').innerHTML=`<div class="row"><article class="article col-main">
-    <a class="back" href="#/s/${encodeURIComponent(a.section)}">${esc(a.section)} ›</a>
+    <a class="kicker" href="#/s/${encodeURIComponent(a.region!=='전남'?a.region:a.desk)}">${esc(kick(a))} ›</a>
     <h1>${esc(a.title)}</h1>
     <ul class="subs">${a.subtitles.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
-    <div class="byline"><span>${esc(P.byline||'전남서부타임즈')}</span><span>입력 ${dot(a.date)}</span></div>
-    ${(a.images||[])[0]?`<figure><img src="${esc(a.images[0])}" alt="${esc(a.title)} 관련 사진" onerror="this.parentNode.remove()"></figure>`:''}
+    <div class="byline"><span>${by()}</span><span>입력 ${dot(a.date)}</span></div>
+    ${imgs[0]?`<figure><img src="${esc(imgs[0])}" alt="${esc(a.title)} 관련 사진" onerror="this.parentNode.remove()"></figure>`:''}
     <div class="body">${[a.lead,...a.paragraphs,a.quote].filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join('')}</div>
-    ${(a.images||[]).slice(1).map(u=>`<figure><img src="${esc(u)}" alt="${esc(a.title)} 관련 사진" loading="lazy" onerror="this.parentNode.remove()"></figure>`).join('')}
+    ${imgs.slice(1).map(u=>`<figure><img src="${esc(u)}" alt="${esc(a.title)} 관련 사진" loading="lazy" onerror="this.parentNode.remove()"></figure>`).join('')}
   </article>
-  <aside class="col-side">${rel.length?`<div><div class="box-h"><h2>${esc(a.section)} 다른 소식</h2></div><ul class="list">${rel.map(item).join('')}</ul></div>`:''}</aside></div>`;
+  <aside class="col-side">${rel.length?`<section><div class="box-h"><h2>${esc(a.desk)} 다른 기사</h2></div><ul class="list">${rel.map(item).join('')}</ul></section>`:''}</aside></div>`;
   scrollTo(0,0);
 }
 
-function sectionPage(s,q){
-  const xs=q?P.articles.filter(x=>(x.title+x.lead+x.paragraphs.join('')).includes(q)):inSection(s);
-  $('#app').innerHTML=`<div class="box-h"><h2>${q?`‘${esc(q)}’ 검색 결과`:esc(s)}</h2><span class="meta">${xs.length}건</span></div>
-  ${xs.length?`<ul class="list">${xs.map(x=>item(x).replace('</li>',`<span class="meta" style="margin-left:auto;flex-shrink:0">${dot(x.date).slice(5)}</span></li>`)).join('')}</ul>`:'<p class="empty">해당하는 소식이 없습니다.</p>'}`;
+function listPage(title,xs){
+  $('#app').innerHTML=`<section><div class="box-h"><h2>${title}</h2><span class="meta">${xs.length}건</span></div>
+  ${xs.length?`<ul class="slist">${xs.map(a=>`<li>${th(a)}<div><span class="kicker">${esc(kick(a))}</span><h3><a href="${L(a)}">${esc(a.title)}</a></h3><p>${esc(a.lead)}</p><span class="meta">${dot(a.date)}</span></div></li>`).join('')}</ul>`:'<p class="empty">해당하는 기사가 없습니다.</p>'}</section>`;
   scrollTo(0,0);
 }
 
 function route(){
   if(!P) return;
-  document.title='전남서부타임즈';
-  const h=decodeURIComponent(location.hash.slice(1));
-  const [,kind,arg]=h.split('/');
-  document.querySelectorAll('#gnb a').forEach(a=>a.classList.toggle('on',kind==='s'&&a.dataset.s===arg||(!kind&&a.dataset.s==='종합')));
-  if(kind==='a') article(arg); else if(kind==='s') sectionPage(arg); else if(kind==='q') sectionPage('',arg); else home();
+  document.title='전남포스트';
+  const [,kind,arg]=decodeURIComponent(location.hash.slice(1)).split('/');
+  document.querySelectorAll('#gnb a').forEach(a=>a.classList.toggle('on',(kind==='s'&&a.dataset.s===arg)||(!kind&&a.dataset.s==='종합')));
+  if(kind==='a') article(arg);
+  else if(kind==='s') listPage(esc(arg),of(arg));
+  else if(kind==='q') listPage(`‘${esc(arg)}’ 검색 결과`,P.articles.filter(x=>(x.title+x.lead+x.paragraphs.join('')).includes(arg)));
+  else home();
 }
 
-$('#gnb').innerHTML=SECTIONS.map(s=>`<a data-s="${s}" href="${s==='종합'?'#/':'#/s/'+encodeURIComponent(s)}">${s}</a>`).join('');
+const navA=s=>`<a data-s="${s}" href="${s==='종합'?'#/':'#/s/'+encodeURIComponent(s)}">${s==='종합'?s:s+(REGIONS.includes(s)?'뉴스':'')}</a>`;
+$('#gnb').innerHTML=navA('종합')+REGIONS.map(navA).join('')+'<span class="sep"></span>'+DESKS.map(navA).join('');
 $('#sf').addEventListener('submit',e=>{e.preventDefault();const q=$('#q').value.trim();if(q)location.hash='#/q/'+encodeURIComponent(q)});
 addEventListener('hashchange',route);
 (async()=>{
   try{P=window.PAPER_DATA||await (await fetch('data/paper.json',{cache:'no-store'})).json()}
   catch(e){$('#app').innerHTML='<p class="empty">기사 데이터를 불러오지 못했습니다.</p>';return}
   $('#today').textContent=wd((P.briefing&&P.briefing.date)||P.built_at.slice(0,10));
-  const t=P.articles[0];
-  if(t){$('#tick').textContent=t.title;$('#tick').href=aLink(t)}
+  const t=P.articles[0]; if(t){$('#tick').textContent=t.title;$('#tick').href=L(t)}
   route();
 })();
+}
 </script>
 </body>
 </html>
