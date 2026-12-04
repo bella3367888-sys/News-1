@@ -84,6 +84,13 @@ main{padding-block:28px 48px;display:flex;flex-direction:column;gap:44px}
 .ads-side .ad-slot{min-height:130px}
 .ads-wide .ad-slot{min-height:104px;padding-inline:20px}
 .ads-article .ad-slot{min-height:96px}
+.ads-article{margin-bottom:28px}
+@media (min-width:561px){
+  .ads-wide .ad-slot,.ads-article .ad-slot{flex-direction:row;align-items:baseline;gap:7px;padding-inline:24px}
+  .ads-wide .ad-slot b,.ads-article .ad-slot b{font-size:15px}
+  .ads-wide .ad-sub,.ads-article .ad-sub{margin:0;font-size:13.5px}
+  .ads-wide .ad-sub::before,.ads-article .ad-sub::before{content:"· ";color:#aab5c0}
+}
 /* 지면 목록 */
 .slist{margin:0;padding:0;list-style:none}
 .slist li{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--hair)}
