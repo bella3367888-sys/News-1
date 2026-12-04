@@ -393,8 +393,8 @@ def main():
                 if short != it["title"]:
                     cands = [full] + [ln.strip(" |") for ln in it["body"].split("\n")]
                     for c in cands:
-                        if c.startswith(short[:12]) and len(c) > len(short) and len(c) < 120:
-                            it["title"] = c
+                        if c.startswith(short[:12]) and len(c) > len(short) and len(c) < 200:
+                            it["title"] = re.split(r"\.\.|[\"“]", c[len(short) - 2:], maxsplit=1)[0].join([c[:len(short) - 2], ""]).strip()
                             break
             except Exception as e:  # noqa: BLE001
                 it["body"], it["attachments"], it["detail_error"] = "", [], f"{type(e).__name__}: {str(e)[:120]}"
