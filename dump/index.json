@@ -1,0 +1,425 @@
+[
+ {
+  "slug": "yeosu",
+  "url": "https://www.yeosu.go.kr/www/govt/news/release/press",
+  "error": "ConnectTimeout: HTTPSConnectionPool(host='www.yeosu.go.kr', port=443): Max retries exceeded with url: /www/govt/news/release/press (Caused by ConnectTimeoutError(<HTT"
+ },
+ {
+  "slug": "naju",
+  "url": "https://www.naju.go.kr/www/administration/reporting/coverage",
+  "final": "https://www.naju.go.kr/www/administration/reporting/coverage",
+  "status": 200,
+  "bytes": 218646,
+  "links": [
+   [
+    "혁신도시 소식지",
+    "http://innocity.bitgaram.go.kr/board?board_id=29&site_id=1&menu_id=54&"
+   ],
+   [
+    "나주소식",
+    "https://www.naju.go.kr/www/administration/new"
+   ],
+   [
+    "새소식",
+    "https://www.naju.go.kr/www/administration/new/notify"
+   ],
+   [
+    "나주소식지",
+    "https://www.naju.go.kr/www/administration/new/information"
+   ],
+   [
+    "나주시 문자알림서비스(SMS) 신청",
+    "https://www.naju.go.kr/www/administration/new/sms"
+   ],
+   [
+    "보도자료 선택됨",
+    "https://www.naju.go.kr/www/administration/reporting/coverage"
+   ],
+   [
+    "뉴스 및 관련소식",
+    "https://www.naju.go.kr/www/administration/systemIntroduce/news"
+   ],
+   [
+    "주정차단속 문자알림신청 새창",
+    "http://naju.go.kr/parkingsms"
+   ],
+   [
+    "공지사항",
+    "https://www.naju.go.kr/www/field_info/environment/waste_notice"
+   ],
+   [
+    "공공자원시설개방알림방",
+    "https://www.naju.go.kr/www/introduction/facility/public_resource"
+   ],
+   [
+    "알림 NEW",
+    "https://www.naju.go.kr/smartsearch?query=%EC%95%8C%EB%A6%BC"
+   ]
+  ]
+ },
+ {
+  "slug": "boseong",
+  "url": "https://www.boseong.go.kr/www/open_administration/city_news/press_release",
+  "final": "https://www.boseong.go.kr/www/open_administration/city_news/press_release",
+  "status": 200,
+  "bytes": 165299,
+  "links": [
+   [
+    "공지사항",
+    "https://www.boseong.go.kr/www/open_data/contract/notice"
+   ],
+   [
+    "새소식 선택됨",
+    "https://www.boseong.go.kr/www/open_administration/city_news"
+   ],
+   [
+    "공지사항",
+    "https://www.boseong.go.kr/www/open_administration/city_news/notice"
+   ],
+   [
+    "보도자료 선택됨",
+    "https://www.boseong.go.kr/www/open_administration/city_news/press_release"
+   ],
+   [
+    "타기관소식",
+    "https://www.boseong.go.kr/www/open_administration/city_news/other_agency"
+   ],
+   [
+    "선거소식",
+    "https://www.boseong.go.kr/www/open_administration/city_news/election_news"
+   ],
+   [
+    "보성소식",
+    "https://www.boseong.go.kr/www/open_administration/city_news/boseong_news"
+   ]
+  ]
+ },
+ {
+  "slug": "damyang",
+  "url": "https://www.damyang.go.kr/board/list?boardId=BBS_0000007&domainId=DOM_0000001&contentsSid=12&menuCd=DOM_000000190001005001",
+  "final": "https://www.damyang.go.kr/board/list?boardId=BBS_0000007&domainId=DOM_0000001&contentsSid=12&menuCd=DOM_000000190001005001",
+  "status": 200,
+  "bytes": 147468,
+  "links": [
+   [
+    "알림마당 > 행사•강좌 > 문화•행사",
+    "https://www.damyang.go.kr/board/list?boardId=BBS_0000003&domainId=DOM_0000001&contentsSid=4&menuCd=DOM_000000190001003001"
+   ],
+   [
+    "알림마당 > 공고 > 채용공고",
+    "https://www.damyang.go.kr/eminwon/searchList?domainId=DOM_0000001&contentsSid=3&menuCd=DOM_000000190001002002&boardType=special&listType=05"
+   ],
+   [
+    "알림마당 > 공지사항",
+    "https://www.damyang.go.kr/board/list?boardId=BBS_0000001&domainId=DOM_0000001&contentsSid=1&menuCd=DOM_000000190001001000"
+   ]
+  ]
+ },
+ {
+  "slug": "hampyeong",
+  "url": "https://www.hampyeong.go.kr/boardList.do?pageId=www275&boardId=NEWS",
+  "final": "https://www.hampyeong.go.kr/boardList.do?pageId=www275&boardId=NEWS",
+  "status": 200,
+  "bytes": 122862,
+  "links": [
+   [
+    "함평소식통 신청",
+    "https://www.hampyeong.go.kr/contentsView.do?pageId=www695"
+   ],
+   [
+    "함평소식",
+    "https://www.hampyeong.go.kr/boardList.do?boardId=NOTICE&pageId=www272"
+   ],
+   [
+    "보도/해명",
+    "https://www.hampyeong.go.kr/boardList.do?boardId=NEWS&pageId=www275"
+   ]
+  ]
+ },
+ {
+  "slug": "jangheung",
+  "url": "https://www.jangheung.go.kr/www/organization/news/jh_news",
+  "final": "https://www.jangheung.go.kr/www/organization/news/jh_news",
+  "status": 200,
+  "bytes": 257843,
+  "links": [
+   [
+    "공지·자료실",
+    "https://www.jangheung.go.kr/www/jeongnamjin/oppidan/notice_bbs"
+   ],
+   [
+    "알림 및 사례",
+    "https://www.jangheung.go.kr/www/civil_complaint/positive_administration/notice"
+   ],
+   [
+    "선택됨 새소식",
+    "https://www.jangheung.go.kr/www/organization/news"
+   ],
+   [
+    "공지사항",
+    "https://www.jangheung.go.kr/www/organization/news/notice"
+   ],
+   [
+    "선택됨 장흥소식",
+    "https://www.jangheung.go.kr/www/organization/news/jh_news"
+   ],
+   [
+    "소식지",
+    "https://www.jangheung.go.kr/www/organization/news/ebook"
+   ],
+   [
+    "타기관소식",
+    "https://www.jangheung.go.kr/www/organization/news/related_org"
+   ]
+  ]
+ },
+ {
+  "slug": "yeongam",
+  "url": "https://www.yeongam.go.kr/home/www/open_information/yeongam_news/bodo",
+  "final": "https://www.yeongam.go.kr/home/www/open_information/yeongam_news/bodo",
+  "status": 200,
+  "bytes": 98779,
+  "links": [
+   [
+    "영암소식",
+    "https://www.yeongam.go.kr/home/www/open_information/yeongam_news/yeongam.go"
+   ],
+   [
+    "공지사항",
+    "https://www.yeongam.go.kr/home/www/open_information/yeongam_news/notice/yeongam.go"
+   ],
+   [
+    "보도자료",
+    "https://www.yeongam.go.kr/home/www/open_information/yeongam_news/bodo/yeongam.go"
+   ],
+   [
+    "유관기관소식",
+    "https://www.yeongam.go.kr/home/www/open_information/yeongam_news/related_news/yeongam.go"
+   ],
+   [
+    "소식지(영암이야기)",
+    "https://www.yeongam.go.kr/home/www/open_information/open_information_12/yeongam_news_20/yeongam.go"
+   ],
+   [
+    "소식지 구독신청/취소",
+    "https://www.yeongam.go.kr/home/www/open_information/open_information_12/subscribe/yeongam.go"
+   ],
+   [
+    "소식지 의견수렴",
+    "https://www.yeongam.go.kr/home/www/open_information/open_information_12/yeongam_news_23/yeongam.go"
+   ],
+   [
+    "공유재산 알림현황 안내",
+    "https://www.yeongam.go.kr/home/www/openinfo/openinfo_20/openinfo_20_01/yeongam.go"
+   ]
+  ]
+ },
+ {
+  "slug": "haenam",
+  "url": "https://www.haenam.go.kr/planweb/board/list.9is?pBoardId=BBSMSTR_000000000131",
+  "final": "https://www.haenam.go.kr/planweb/board/list.9is?pBoardId=BBSMSTR_000000000131",
+  "status": 200,
+  "bytes": 188649,
+  "links": [
+   [
+    "군정알림",
+    "https://www.haenam.go.kr/index.9is?contentUid=18e3368f5d745106015de95ebe732057"
+   ],
+   [
+    "보도자료",
+    "https://www.haenam.go.kr/index.9is?contentUid=18e3368f5d745106015d877ab2850a94"
+   ],
+   [
+    "언론보도설명",
+    "https://www.haenam.go.kr/index.9is?contentUid=18e3368f5d745106015de95ee2342059"
+   ],
+   [
+    "소식·안내",
+    "https://www.haenam.go.kr/index.9is?contentUid=18e3368f890096a5018904e393960338"
+   ],
+   [
+    "유관기관공지",
+    "https://www.haenam.go.kr/index.9is?contentUid=18e3368f5d745106015de96b085c2080"
+   ],
+   [
+    "땅끝해남소식 새창열림",
+    "https://www.haenam.go.kr/index.9is?contentUid=18e3368f5fb80fdc016044e6092123c0"
+   ],
+   [
+    "땅끝해남소식 구독신청",
+    "https://www.haenam.go.kr/index.9is?contentUid=18e3368f73be0d960174432fb4383608"
+   ],
+   [
+    "군민문자알림 서비스",
+    "https://www.haenam.go.kr/index.9is?contentUid=8ae590de9a80686d019b4f5479b14d29"
+   ],
+   [
+    "적극행정 우수사례 등 알림",
+    "https://www.haenam.go.kr/index.9is?contentUid=18e3368f6ff5bc0a0170099c5a0c21fc"
+   ],
+   [
+    "공지사항",
+    "https://www.haenam.go.kr/index.9is?contentUid=18e3368f691d11910169fc456f7001c4"
+   ],
+   [
+    "땅끝해남소식",
+    "http://ebook.haenam.go.kr/"
+   ]
+  ]
+ },
+ {
+  "slug": "wando",
+  "url": "https://www.wando.go.kr/wando/sub.cs?m=1023&pBoardId=BBSMSTR_000000000036",
+  "final": "https://www.wando.go.kr/wando/sub.cs?m=1023&pBoardId=BBSMSTR_000000000036",
+  "status": 200,
+  "bytes": 105264,
+  "links": [
+   [
+    "새소식",
+    "https://www.wando.go.kr/wando/sub.cs?m=298"
+   ],
+   [
+    "보도자료",
+    "https://www.wando.go.kr/wando/sub.cs?m=299"
+   ],
+   [
+    "희망완도 소식지",
+    "https://www.wando.go.kr/wando/sub.cs?m=1369"
+   ],
+   [
+    "알림·소식",
+    "https://www.wando.go.kr/wando/sub.cs?m=311"
+   ],
+   [
+    "환경정보알림",
+    "https://www.wando.go.kr/wando/sub.cs?m=1331"
+   ],
+   [
+    "새소식",
+    "https://www.wando.go.kr/wando/sub.cs?m=1173"
+   ],
+   [
+    "문자알림서비스",
+    "https://www.wando.go.kr/wando/sub.cs?m=1318"
+   ],
+   [
+    "알림소식",
+    "https://www.wando.go.kr/wando/sub.cs?m=1227"
+   ],
+   [
+    "새소식",
+    "https://www.wando.go.kr/wando/sub.cs?m=204"
+   ],
+   [
+    "보도자료 상세",
+    "https://www.wando.go.kr/wando/sub.cs?m=1023"
+   ]
+  ]
+ },
+ {
+  "slug": "jindo",
+  "url": "https://www.jindo.go.kr/home/board/B0016.cs?m=626",
+  "final": "https://www.jindo.go.kr/home/board/B0016.cs?m=626",
+  "status": 200,
+  "bytes": 82480,
+  "links": [
+   [
+    "전자민원알림서비스",
+    "https://www.jindo.go.kr/home/sub.cs?m=107"
+   ],
+   [
+    "군정소식",
+    "https://www.jindo.go.kr/home/sub.cs?m=626"
+   ],
+   [
+    "군정소식",
+    "https://www.jindo.go.kr/home/board/B0016.cs?m=626"
+   ],
+   [
+    "군정소식지",
+    "https://www.jindo.go.kr/home/board/B0101.cs?m=625"
+   ],
+   [
+    "반상회소식",
+    "https://www.jindo.go.kr/home/board/B0055.cs?m=146"
+   ],
+   [
+    "우리군 수상소식",
+    "https://www.jindo.go.kr/home/sub.cs?m=149"
+   ],
+   [
+    "공연행사소식",
+    "https://www.jindo.go.kr/home/event.cs?m=859&act=calendar"
+   ],
+   [
+    "공지사항",
+    "https://www.jindo.go.kr/home/sub.cs?m=23"
+   ],
+   [
+    "공지사항",
+    "https://www.jindo.go.kr/home/board/B0052.cs?m=23"
+   ],
+   [
+    "관련기관공지",
+    "https://www.jindo.go.kr/home/board/B0056.cs?m=147"
+   ],
+   [
+    "장학회 공지사항",
+    "https://www.jindo.go.kr/home/board/B0070.cs?m=141"
+   ],
+   [
+    "보건소식",
+    "https://www.jindo.go.kr/home/board/B0052/15.cs?m=491"
+   ],
+   [
+    "진도소식",
+    "https://www.jindo.go.kr/home/board/B0016.cs?m=626&categoryId=7"
+   ]
+  ]
+ },
+ {
+  "slug": "goheung_detail",
+  "url": "https://www.goheung.go.kr/boardView.do?pageId=www102&boardId=BD_00025&seq=3949678&movePage=1",
+  "final": "https://www.goheung.go.kr/boardView.do?pageId=www102&boardId=BD_00025&seq=3949678&movePage=1",
+  "status": 200,
+  "bytes": 208936,
+  "links": [
+   [
+    "알림 · 소식(행정안전부)",
+    "https://www.goheung.go.kr/contentsView.do?pageId=www470"
+   ],
+   [
+    "알림ㆍ소식(고흥군)",
+    "https://www.goheung.go.kr/boardList.do?boardId=BD_00115&pageId=www504"
+   ],
+   [
+    "고향사랑기부제 소식",
+    "https://www.goheung.go.kr/boardList.do?boardId=BD_00166&pageId=www608"
+   ],
+   [
+    "군정소식",
+    "https://www.goheung.go.kr/boardList.do?boardId=BD_00018&pageId=www96"
+   ],
+   [
+    "타기관소식",
+    "https://www.goheung.go.kr/boardList.do?boardId=BD_00021&pageId=www285"
+   ],
+   [
+    "SNS소식",
+    "https://www.goheung.go.kr/boardList.do?boardId=BD_00180&pageId=www603"
+   ],
+   [
+    "알림팝업",
+    "https://www.goheung.go.kr/boardList.do?boardId=BD_00164&pageId=www605"
+   ],
+   [
+    "보도자료",
+    "https://www.goheung.go.kr/boardList.do?boardId=BD_00025&pageId=www102"
+   ],
+   [
+    "공지사항",
+    "https://www.goheung.go.kr/boardList.do?boardId=BD_00205&pageId=www732"
+   ]
+  ]
+ }
+]
