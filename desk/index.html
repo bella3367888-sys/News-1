@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<title>출입처 보도자료 데스크</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 마감 앞둔 지역 신문 데스크 — 빠르고 단정하게
+   IDEA: 출입처 19곳을 한 장에 띄운 '출입처 상황판'과 그날의 조판 대장
+   PICTURE: 19칸 상황판(신규 건수가 크게 찍히는 활자판)
+   COLOUR+TYPE: 흰 신문지, 먹색, 신규만 호외 빨강. 제목 Noto Serif KR 900, 본문 IBM Plex Sans KR
+   LAYOUT: 머리글 → 상황판 → 1부/2부/3부 탭 → 각 면 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--paper:light-dark(#f4f4f2,#1c1c1c);--ink:light-dark(#141414,#ececec);--mute:light-dark(#6b6b6b,#9a9a9a);--rule:light-dark(#141414,#d8d8d8);--hair:light-dark(#dcdcd8,#333);--red:light-dark(#d1271c,#ff5a4a);--redbg:light-dark(#fdecea,#3a1714)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;word-break:keep-all;overflow-wrap:anywhere;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:5.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5em;margin-inline-start:-5.5em;color:var(--mute);font-size:12px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.mast{border-bottom:3px double var(--rule);padding:22px 0 14px}
+.mast .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+h1{font:900 clamp(30px,5vw,48px)/1.05 "Noto Serif KR",serif;margin:0;letter-spacing:-.02em;text-wrap:balance}
+.meta{color:var(--mute);font-size:14px;margin-top:6px}
+.daynav{display:flex;gap:8px;align-items:center}
+.daynav button,.daynav select,.btn{min-height:44px;border:1.5px solid var(--rule);background:var(--bg);padding:0 14px;border-radius:2px;cursor:pointer}
+.daynav button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+</style>
+<header class="mast"><div class="wrap">
+  <div><h1 id="hd">출입처 보도자료 데스크</h1><div class="meta" id="meta">불러오는 중…</div></div>
+  <div class="daynav">
+    <button id="prev" aria-label="이전 날짜">‹ 전날</button>
+    <select id="day" aria-label="날짜 선택"></select>
+    <button id="next" aria-label="다음 날짜">다음날 ›</button>
+  </div>
+</div></header>
+
+<style>
+.board{padding:22px 0 26px;background:var(--paper);border-bottom:1px solid var(--hair)}
+.sum{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px;margin-bottom:14px}
+.sum b{font:900 26px/1 "Noto Serif KR",serif;margin-right:4px}
+.sum .r b{color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1px;background:var(--hair);border:1px solid var(--hair)}
+.tile{background:var(--bg);padding:12px 12px 10px;min-height:96px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;border:0;text-align:left;cursor:pointer}
+.tile .n{font:900 34px/1 "Noto Serif KR",serif;font-variant-numeric:tabular-nums}
+.tile .o{font-size:13px;line-height:1.35;font-weight:500}
+.tile.new{background:var(--redbg)}.tile.new .n{color:var(--red)}
+.tile.none .n{color:var(--hair)}
+.tile.fail .n{font-size:15px;color:var(--red);font-family:inherit;font-weight:700}
+.tile small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+</style>
+<section class="board"><div class="wrap">
+  <div class="sum" id="sum"></div>
+  <div class="grid" id="grid" aria-label="출입처 상황판"></div>
+</div></section>
+
+<style>
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+.tabs .wrap{display:flex;gap:4px;overflow-x:auto}
+.tabs a{flex:none;padding:12px 16px;min-height:44px;text-decoration:none;font-weight:700;border-bottom:4px solid transparent}
+.tabs a[aria-current=page]{border-color:var(--red)}
+.tabs .sp{flex:1}
+.tabs .btn{flex:none;align-self:center;min-height:36px;font-size:14px}
+.pane{padding:26px 0 60px}
+.empty{padding:28px;border:1px dashed var(--hair);color:var(--mute);text-align:center}
+</style>
+<nav class="tabs"><div class="wrap">
+  <a href="#drafts" data-v="drafts">1부 기사 초안</a>
+  <a href="#list" data-v="list">2부 전체 목록</a>
+  <a href="#none" data-v="none">3부 신규 없음</a>
+  <a href="#make" data-v="make">기사 만들기</a>
+  <span class="sp"></span>
+  <button class="btn" id="copyall">전체 마크다운 복사</button>
+</div></nav>
+
+<style>
+.art{border-top:2px solid var(--rule);padding:18px 0 22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px}
+.art h2{font:900 clamp(22px,3vw,30px)/1.2 "Noto Serif KR",serif;margin:0;text-wrap:balance;grid-column:1}
+.art .cp{grid-column:2;grid-row:1}
+.art ul{margin:8px 0 12px;padding-left:1.1em;color:var(--mute);font-weight:500}
+.art .tx{grid-column:1/-1;max-width:68ch}
+.art .tx p{margin:0 0 .8em}
+.art .lead{font-weight:500}
+.art .q{border-left:3px solid var(--red);padding-left:12px}
+.art .src{font-size:13px;color:var(--mute)}
+.org{font-size:13px;font-weight:700;color:var(--red);grid-column:1/-1}
+</style>
+<main class="wrap">
+  <section class="pane" id="v-drafts" hidden></section>
+
+<style>
+.filter{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.filter input{flex:1 1 260px;min-height:44px;font-size:16px;border:1.5px solid var(--rule);padding:0 12px;border-radius:2px;background:var(--bg)}
+.grp{margin-bottom:28px;scroll-margin-top:60px}
+.grp h3{font:900 21px/1.2 "Noto Serif KR",serif;margin:0 0 6px;display:flex;gap:10px;align-items:baseline}
+.grp h3 span{font:500 14px "IBM Plex Sans KR";color:var(--red)}
+table{width:100%;border-collapse:collapse}
+th{font-size:12px;color:var(--mute);text-align:left;font-weight:500;border-bottom:1px solid var(--rule);padding:6px 8px}
+td{border-bottom:1px solid var(--hair);padding:9px 8px;vertical-align:top}
+td.d,td.k{white-space:nowrap;font-variant-numeric:tabular-nums;font-size:14px}
+td.k{color:var(--mute)}
+details summary{cursor:pointer;color:var(--mute);font-size:13px;margin-top:4px}
+details p{white-space:pre-line;font-size:14px;margin:6px 0;max-height:260px;overflow:auto;background:var(--paper);padding:10px}
+.files a{font-size:13px;margin-right:10px;display:inline-block}
+.tag{font-size:11px;border:1px solid var(--red);color:var(--red);padding:0 5px;margin-left:6px;white-space:nowrap}
+</style>
+  <section class="pane" id="v-list" hidden>
+    <div class="filter"><input id="q" type="search" placeholder="제목·부서 검색 (예: 지원금, 사고, 교통)" aria-label="목록 검색"></div>
+    <div id="groups"></div>
+  </section>
+
+<style>
+.mk{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;max-width:760px}
+.mk label{font-size:13px;color:var(--mute);display:block;margin-bottom:4px}
+.mk input,.mk textarea{width:100%;min-height:48px;font-size:17px;border:1.5px solid var(--rule);padding:10px 12px;border-radius:2px;background:var(--bg)}
+.mk textarea{min-height:76px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:40px;border:1.5px solid var(--hair);background:var(--bg);padding:0 14px;border-radius:999px;cursor:pointer}
+.chips button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.go{min-height:52px;font-size:18px;font-weight:700;background:var(--red);color:#fff;border:0;border-radius:2px;cursor:pointer}
+.go:disabled{opacity:.5;cursor:default}
+.mat{font-size:14px;color:var(--mute)}
+.mat b{color:var(--ink)}
+.prog{white-space:pre-wrap;font-size:13px;color:var(--mute);max-height:120px;overflow:hidden}
+.badge{font-size:12px;font-weight:700;border:1.5px solid var(--red);color:var(--red);padding:1px 8px;margin-right:6px}
+.chk{background:var(--redbg);padding:10px 14px;font-size:14px;margin:6px 0 10px}
+.chk ul{margin:4px 0 0;padding-left:1.1em;color:var(--ink);font-weight:400}
+.srcs{font-size:13px;color:var(--mute)}.srcs a{display:block}
+</style>
+  <section class="pane" id="v-make" hidden>
+    <div class="mk">
+      <div><label for="mkorg">출입처</label><input id="mkorg" list="orglist" placeholder="예: 목포경찰서" autocomplete="off"><datalist id="orglist"></datalist></div>
+      <div class="mat" id="mkmat">출입처를 고르면 참고할 자료가 표시됩니다.</div>
+      <div><label>기사 유형</label><div class="chips" id="mktype"><button aria-pressed="true" data-t="자동">자동(섞어서)</button><button aria-pressed="false" data-t="스트레이트">스트레이트</button><button aria-pressed="false" data-t="지적">지적·비판</button><button aria-pressed="false" data-t="기획">기획·분석</button></div></div>
+      <div><label>개수</label><div class="chips" id="mkn"><button aria-pressed="false" data-n="2">2개</button><button aria-pressed="true" data-n="3">3개</button></div></div>
+      <div><label for="mkmemo">방향·추가로 아는 사실 (선택)</label><textarea id="mkmemo" placeholder="예: 최근 112 신고 늑장 출동 민원이 많다는 제보가 있음"></textarea></div>
+      <button class="go" id="mkgo">기사 만들기</button>
+      <div class="prog" id="mkprog" aria-live="polite"></div>
+    </div>
+    <div id="mkout"></div>
+  </section>
+
+  <section class="pane" id="v-none" hidden>
+    <table class="stack"><thead><tr><th>기관</th><th>상태</th><th>게시판 최신 글</th><th>확인한 게시판</th></tr></thead><tbody id="nonebody"></tbody></table>
+    <p class="meta" id="mailnote"></p>
+  </section>
+</main>
+<div id="toast" role="status" style="position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:2px;opacity:0;transition:opacity .2s;pointer-events:none"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const E=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const U=u=>/^https?:\/\//.test(u||'')?E(u):'#';
+let days=[],cur=null,data=null;
+const toast=m=>{const t=$('#toast');t.textContent=m;t.style.opacity=1;clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.opacity=0,1600)};
+async function copy(txt){try{await navigator.clipboard.writeText(txt);toast('복사했습니다')}catch(e){toast('복사가 막혀 있습니다 — 길게 눌러 선택해 주세요')}}
+
+async function boot(){
+  try{days=await (await fetch('days.json',{cache:'no-store'})).json()}catch(e){$('#meta').textContent='수집 데이터를 불러오지 못했습니다.';return}
+  $('#day').innerHTML=days.map(d=>`<option>${E(d)}</option>`).join('');
+  await load(days[0]);
+}
+async function load(d){
+  cur=d;$('#day').value=d;
+  const i=days.indexOf(d);$('#prev').disabled=i>=days.length-1;$('#next').disabled=i<=0;
+  $('#meta').textContent='불러오는 중…';
+  try{data=await (await fetch(`d/${d}.json`,{cache:'no-store'})).json()}catch(e){$('#meta').textContent=`${d} 자료를 불러오지 못했습니다.`;return}
+  render();
+}
+function render(){
+  const o=data.orgs,n=o.filter(x=>x.items.length),tot=n.reduce((a,x)=>a+x.items.length,0);
+  const wd='일월화수목금토'[new Date(data.date+'T00:00:00').getDay()];
+  $('#hd').textContent=`${+data.date.slice(5,7)}월 ${+data.date.slice(8)}일(${wd}) 전남 보도자료`;
+  $('#meta').textContent=`${data.generated_at} 수집 · 전남 22개 시군·광역 4곳 공식 게시판(자반이)`;
+  const cnt=s=>o.filter(x=>x.status===s).length;
+  $('#sum').innerHTML=`<span class="r"><b>${tot}</b>건 신규</span><span><b>${n.length}</b>곳 새 글</span><span><b>${cnt('없음')}</b>곳 신규 없음</span>${cnt('접속 실패')?`<span class="r"><b>${cnt('접속 실패')}</b>곳 접속 실패</span>`:''}<span><b>${(data.drafts||[]).length}</b>건 기사 초안</span>`;
+  $('#grid').innerHTML=o.map((x,k)=>{const c=x.items.length?'new':x.status==='접속 실패'?'fail':'none';
+    return `<button class="tile ${c}" data-k="${k}"><span class="n">${x.items.length?x.items.length:x.status==='접속 실패'?'접속 실패':'0'}</span><span class="o">${E(x.name)}<small>${x.items.length?'신규':'최신 '+E((x.latest||'-').slice(5))}</small></span></button>`}).join('');
+  // 1부
+  const dr=data.drafts||[];
+  $('#v-drafts').innerHTML=!data.drafted?`<div class="empty">기사 초안은 매일 오후 3시 작업에서 작성됩니다. 아직 이 날짜는 작성 전입니다.</div>`:
+    !dr.length?`<div class="empty">오늘은 사건·사고나 시민 실질 도움 정보로 분류할 건이 없습니다. 2부 전체 목록을 확인하세요.</div>`:
+    dr.map((a,k)=>`<article class="art"><div class="org">${E(a.org)}</div><h2>${E(a.title)}</h2><button class="btn cp" data-a="${k}">복사</button><div class="tx"><ul>${(a.subtitles||[]).map(s=>`<li>${E(s)}</li>`).join('')}</ul><p class="lead">${E(a.lead)}</p>${(a.paragraphs||[]).map(p=>`<p>${E(p)}</p>`).join('')}${a.quote?`<p class="q">${E(a.quote)}</p>`:''}<p class="src">출처: ${E(a.org)} 「${E(a.source_title)}」 · <a href="${U(a.source_url)}" target="_blank" rel="noopener">원문 보기</a></p></div></article>`).join('');
+  // 2부
+  drawList();
+  // 3부
+  $('#nonebody').innerHTML=o.filter(x=>!x.items.length).map(x=>`<tr><td><b>${E(x.name)}</b></td><td>${E(x.status)}</td><td class="d">${E(x.latest||'-')}</td><td>${x.boards.map(b=>`<a href="${U(b.url)}" target="_blank" rel="noopener">${E(b.name)}</a>${b.status==='fail'?' <span class="tag">실패</span>':''}`).join(' · ')}</td></tr>`).join('')||`<tr><td colspan="4">모든 기관에 신규 글이 있습니다.</td></tr>`;
+  $('#orglist').innerHTML=data.orgs.map(o=>`<option value="${E(o.name)}">`).join('');
+  $('#mailnote').textContent='※ champ8@naver.com 수신 보도자료 메일은 아직 연결 전입니다.';
+}
+function drawList(){
+  const q=$('#q').value.trim().toLowerCase();
+  const html=data.orgs.map((x,k)=>{const its=x.items.filter(i=>!q||(i.title+' '+i.dept+' '+x.name).toLowerCase().includes(q));
+    if(!its.length)return '';
+    return `<div class="grp" id="g${k}"><h3>${E(x.name)}<span>${its.length}건</span></h3><table class="stack"><thead><tr><th>제목</th><th>부서</th><th>등록일</th></tr></thead><tbody>${its.map(i=>`<tr><td><a href="${U(i.url)}" target="_blank" rel="noopener"><b>${E(i.title)}</b></a>${i.late?'<span class="tag">전날 오후</span>':''}${i.body?`<details><summary>본문 미리보기</summary><p>${E(i.body)}</p></details>`:''}${i.files.length?`<div class="files">${i.files.map(f=>`<a href="${U(f.url)}" target="_blank" rel="noopener">첨부 · ${E(f.name.slice(0,40))}</a>`).join('')}</div>`:''}</td><td class="k">${E(i.dept)}</td><td class="d">${E(i.date.slice(5))}</td></tr>`).join('')}</tbody></table></div>`}).join('');
+  $('#groups').innerHTML=html||`<div class="empty">${q?'검색 결과가 없습니다.':'당일 신규 글이 없습니다.'}</div>`;
+}
+function md(){
+  const o=data.orgs,L=[`# ${data.date} 출입처 보도자료 모음`,'',`- 수집 시각: ${data.generated_at}`,'','## 1부 — 주요 기사 초안',''];
+  (data.drafts||[]).forEach((a,k)=>{L.push(`### ${k+1}. ${a.title}`,'',...(a.subtitles||[]).map(s=>'- '+s),'',a.lead,'',...(a.paragraphs||[]).flatMap(p=>[p,'']),...(a.quote?[a.quote,'']:[]),`> 출처: ${a.org} 「${a.source_title}」 · 원문 ${a.source_url}`,'')});
+  if(!(data.drafts||[]).length)L.push('_해당 없음_','');
+  L.push('## 2부 — 당일 신규 전체 목록','');
+  o.filter(x=>x.items.length).forEach(x=>{L.push(`### ${x.name} (${x.items.length}건)`,'','| 제목 | 부서 | 등록일 | 원문 |','|---|---|---|---|',...x.items.map(i=>`| ${i.title.replace(/\|/g,'／')} | ${i.dept} | ${i.date} | ${i.url} |`),'')});
+  L.push('## 3부 — 신규 없음','','| 기관 | 상태 | 최신 글 |','|---|---|---|',...o.filter(x=>!x.items.length).map(x=>`| ${x.name} | ${x.status} | ${x.latest||'-'} |`));
+  return L.join('\n');
+}
+function artText(a){return [a.title,...(a.subtitles||[]).map(s=>'- '+s),'',a.lead,...(a.paragraphs||[]),a.quote||'','',`출처: ${a.org} 「${a.source_title}」 ${a.source_url}`].join('\n')}
+function route(){const v=(location.hash||'#drafts').slice(1);const ok=['drafts','list','none','make'].includes(v)?v:'drafts';
+  for(const s of ['drafts','list','none','make'])$('#v-'+s).hidden=s!==ok;
+  document.querySelectorAll('.tabs a').forEach(a=>a.dataset.v===ok?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(location.hash)$('.tabs').scrollIntoView({block:'start'})}
+window.addEventListener('hashchange',route);
+$('#prev').onclick=()=>load(days[days.indexOf(cur)+1]);
+$('#next').onclick=()=>load(days[days.indexOf(cur)-1]);
+$('#day').onchange=e=>load(e.target.value);
+$('#q').oninput=drawList;
+$('#copyall').onclick=()=>data&&copy(md());
+$('#v-drafts').onclick=e=>{const b=e.target.closest('[data-a]');if(b)copy(artText(data.drafts[+b.dataset.a]))};
+$('#grid').onclick=e=>{const t=e.target.closest('.tile');if(!t)return;const k=+t.dataset.k;
+  if(data.orgs[k].items.length){location.hash='list';$('#q').value='';drawList();setTimeout(()=>document.getElementById('g'+k)?.scrollIntoView({behavior:'smooth'}),30)}else location.hash='none'};
+// ---------- 기사 만들기 ----------
+let news=null,recent=null,made=[],busy=null;
+const ORGS=()=>data?data.orgs.map(o=>o.name):[];
+async function loadRecent(){
+  if(recent)return recent;
+  const ds=days.slice(0,7);
+  const res=await Promise.all(ds.map(d=>fetch(`d/${d}.json`,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)));
+  try{news=await (await fetch('news.json',{cache:'no-store'})).json()}catch(e){news={orgs:{}}}
+  recent=res.filter(Boolean);return recent;
+}
+function pickOrg(q){q=q.trim();if(!q)return null;const n=ORGS();return n.find(x=>x===q)||n.find(x=>x.includes(q)||q.includes(x.replace(/\(.*\)/,'')))||null}
+function material(org){
+  const prs=[];for(const d of recent||[]){const o=d.orgs.find(x=>x.name===org);if(o)for(const i of o.items)prs.push({...i,day:d.date})}
+  const nw=(news&&news.orgs[org])||[];return {prs,nw};
+}
+async function showMat(){
+  const org=pickOrg($('#mkorg').value);
+  if(!$('#mkorg').value.trim()){$('#mkmat').textContent='출입처를 고르면 참고할 자료가 표시됩니다.';return}
+  await loadRecent();
+  if(!org){$('#mkmat').innerHTML='수집 대상 19곳에 없는 이름입니다. <b>방향·추가 사실</b>에 적은 내용만으로 씁니다.';return}
+  const m=material(org);
+  $('#mkmat').innerHTML=`<b>${E(org)}</b> · 최근 7일 보도자료 <b>${m.prs.length}</b>건 · 최근 14일 언론 기사 제목 <b>${m.nw.length}</b>건${news&&news.generated_at?` (기사 목록 ${E(news.generated_at)} 기준)`:''}`;
+}
+function press(groupSel,attr){$(groupSel).onclick=e=>{const b=e.target.closest('button');if(!b)return;for(const x of $(groupSel).querySelectorAll('button'))x.setAttribute('aria-pressed',x===b);}}
+press('#mktype');press('#mkn');
+const val=(sel,attr)=>$(sel).querySelector('[aria-pressed=true]').dataset[attr];
+function buildPrompt(orgIn,org,m,type,n,memo){
+  const pr=m.prs.slice(0,25).map((i,k)=>`[보도자료 ${k+1}] ${i.day} | ${i.title} | ${i.dept||''}\n원문: ${i.url}\n${(i.body||'').slice(0,900)}`).join('\n\n');
+  const nw=m.nw.slice(0,30).map((i,k)=>`[기사 ${k+1}] ${i.date} | ${i.source} | ${i.title} | ${i.url}`).join('\n');
+  return `너는 전남매일 법조·사회부 기자의 기사 초안 작성 보조다. 아래 자료만 근거로 '${orgIn}' 관련 기사 초안 ${n}개를 써라.
+
+유형: ${type==='자동'?'자료에 맞게 스트레이트·지적(비판)·기획(분석)을 섞어라. 지적할 거리가 보이면 최소 1개는 지적기사로.':type+' 기사 위주로.'}
+${memo?`기자 메모(기자가 직접 아는 사실·방향, 사실로 써도 됨): ${memo}\n`:''}
+규칙:
+1. 보도자료 원문에 있는 사실은 그대로 써도 된다. 숫자·날짜·이름은 원문과 똑같이.
+2. 언론 기사는 제목만 주어진다. 제목에서 읽히는 사실은 "~한 것으로 알려졌다/~라는 의혹이 제기됐다"로 쓰고, 반드시 check 에 '○○ 보도 내용 사실 확인' 항목을 넣어라. 다른 매체 문장을 베끼지 말고 새로 써라.
+3. 자료에 없는 숫자·인용·사실은 만들지 마라. 필요하면 본문에 【확인 필요: 무엇】 자리표시를 넣어라.
+4. 인용(quote)은 보도자료 본문에 실제로 있는 발언만. 없으면 빈 문자열.
+5. 지적기사는 문제 제기 → 근거 → 구조적 원인 → 개선 요구 순서. 맨 끝 문단에 【${org||orgIn} 입장 — 취재 후 기입】을 넣어라. 개인 실명 대신 A씨·B 경위처럼 익명 처리.
+6. 문체: 신문 스트레이트체(~했다/~이다). 제목 25자 안팎, 부제 2줄, 리드 1~2문장, 본문 문단은 1~2문장씩 4~7개.
+7. 자료가 부족해 ${n}개를 못 채우면 쓸 수 있는 만큼만 쓰고 부족한 이유를 check에 적어라.
+
+반드시 아래 JSON 하나로만 답하라:
+{"articles":[{"type":"스트레이트|지적|기획","title":"","subtitles":["",""],"lead":"","paragraphs":[""],"quote":"","check":["기사 내기 전 확인·취재할 것"],"sources":[{"title":"근거 자료 제목","url":"원문 URL"}]}]}
+
+=== 최근 7일 공식 보도자료 (${org||'해당 없음'}) ===
+${pr||'(없음)'}
+
+=== 최근 14일 언론 기사 제목 ===
+${nw||'(없음)'}`;
+}
+function renderMade(){
+  $('#mkout').innerHTML=made.map((a,k)=>`<article class="art"><div class="org"><span class="badge">${E(a.type||'기사')}</span>${E(a.org||'')}</div><h2>${E(a.title)}</h2><button class="btn cp" data-m="${k}">복사</button><div class="tx"><ul>${(a.subtitles||[]).map(s=>`<li>${E(s)}</li>`).join('')}</ul><p class="lead">${E(a.lead)}</p>${(a.paragraphs||[]).map(p=>`<p>${E(p)}</p>`).join('')}${a.quote?`<p class="q">${E(a.quote)}</p>`:''}${(a.check||[]).length?`<div class="chk"><b>내기 전 확인</b><ul>${a.check.map(c=>`<li>${E(c)}</li>`).join('')}</ul></div>`:''}${(a.sources||[]).length?`<div class="srcs">근거: ${a.sources.map(x=>`<a href="${U(x.url)}" target="_blank" rel="noopener">${E(x.title||x.url)}</a>`).join('')}</div>`:''}</div></article>`).join('');
+}
+let sampleFn=null;
+async function getSample(){if(sampleFn)return sampleFn;if(!window.claude||!window.claude.use)return null;try{sampleFn=await window.claude.use('sample')}catch(e){sampleFn=null}return sampleFn}
+setTimeout(getSample,0);
+$('#mkorg').addEventListener('change',showMat);$('#mkorg').addEventListener('input',()=>{clearTimeout(showMat.t);showMat.t=setTimeout(showMat,350)});
+$('#mkgo').onclick=async()=>{
+  const orgIn=$('#mkorg').value.trim(),memo=$('#mkmemo').value.trim();
+  if(!orgIn){$('#mkprog').textContent='출입처를 먼저 적어 주세요.';$('#mkorg').focus();return}
+  if(!await getSample()){$('#mkprog').textContent='이 화면에서는 Claude를 부를 수 없습니다. claude.ai나 Claude 앱에서 열어 주세요.';return}
+  await loadRecent();
+  const org=pickOrg(orgIn),m=org?material(org):{prs:[],nw:[]};
+  if(!m.prs.length&&!m.nw.length&&!memo){$('#mkprog').textContent='참고할 자료가 없습니다. 방향·추가 사실을 적어 주세요.';return}
+  const type=val('#mktype','t'),n=+val('#mkn','n');
+  busy?.abort();busy=new AbortController();
+  $('#mkgo').disabled=true;$('#mkout').innerHTML='';$('#mkprog').textContent='자료를 읽고 기사를 쓰는 중입니다… (30초~1분)';
+  try{
+    const out=await sampleFn.json(buildPrompt(orgIn,org,m,type,n,memo),{modelTier:'complex',signal:busy.signal,cache:false});
+    made=(out&&out.articles||[]).map(a=>({...a,org:org||orgIn}));
+    $('#mkprog').textContent=made.length?`${made.length}개 작성 — 보도자료 ${m.prs.length}건·기사 제목 ${m.nw.length}건 참고. '내기 전 확인'은 꼭 취재로 채워 주세요.`:'기사를 만들지 못했습니다. 다시 눌러 주세요.';
+    renderMade();
+  }catch(e){
+    $('#mkprog').textContent=e&&e.code==='not_granted'?'Claude 사용 허락이 필요합니다. 다시 눌러 허락해 주세요.':e&&e.code==='rate_limited'?'요청이 많습니다. 1분 뒤 다시 눌러 주세요.':'작성 중 오류가 났습니다. 다시 눌러 주세요.';
+  }finally{$('#mkgo').disabled=false}
+};
+$('#mkout').onclick=e=>{const b=e.target.closest('[data-m]');if(b)copy(artText(made[+b.dataset.m]))};
+route();boot();
+}
+</script>
+</body>
+</html>

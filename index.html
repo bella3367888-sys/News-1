@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>전남포스트</title>
+<meta name="description" content="전남 22개 시군의 오늘을 씁니다">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#14213D">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="전남포스트">
+<meta property="og:title" content="전남포스트">
+<meta property="og:description" content="전남 22개 시군의 오늘을 씁니다">
+<meta property="og:image" content="https://bella3367888-sys.github.io/News-1/logo/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 지역 일간지 1면 — 단정하고 빠르게 / IDEA: 권역(서부·동부·중부)과 지면(사회·경제·정치·문화·교육)으로 짠 조판
+   PICTURE: 보도사진 / COLOUR+TYPE: 흰 지면, 남색 제호띠, 빨강은 '최신'만. 제목 Noto Serif KR, 본문 Noto Sans KR
+   LAYOUT: 머리글 → 톱+사이드 → 권역 3단 → 생활정보 → 지면 5블록 → 바닥글 */
+:root{--navy:#14213d;--accent:#0b62a8;--red:#c8102e;--ink:#1a1a1a;--sub:#3a4450;--mute:#4a5560;--line:#dfe3e8;--hair:#eef1f4;--soft:#f1f5f9}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;color:var(--ink);background:#fff;word-break:keep-all;overflow-wrap:anywhere}
+a{color:inherit;text-decoration:none}a:hover{color:var(--accent);text-decoration:underline}
+img{max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.top{background:#f6f8fa;border-bottom:1px solid var(--line);font-size:13px;color:var(--mute)}
+.top .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-block:8px}
+.top nav{display:flex;gap:16px}
+header.mast .wrap{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;padding-block:26px 20px}
+.logo{margin:0;line-height:0}.logo img{display:block;height:86px;width:auto;margin-left:-6px}
+.logo a:hover{text-decoration:none;color:var(--navy)}
+.tag{font-size:14px;color:var(--mute);margin-top:8px}
+.search{display:flex;border:2px solid var(--navy);height:44px}
+.search input{border:0;outline:0;padding:0 14px;width:220px;font:inherit;font-size:16px}
+.search button{width:44px;border:0;background:var(--navy);color:#fff;cursor:pointer;display:grid;place-items:center}
+.gnb{background:var(--navy);position:sticky;top:0;z-index:5}
+.gnb .wrap{display:flex;overflow-x:auto;padding:0 8px;scrollbar-width:none}
+.gnb a{flex-shrink:0;color:#fff;font-weight:700;padding:13px 15px;white-space:nowrap}
+.gnb a.on{background:rgba(255,255,255,.16)}
+.gnb .sep{flex-shrink:0;width:1px;background:rgba(255,255,255,.25);margin:12px 6px}
+.ticker{border-bottom:1px solid var(--line)}
+.ticker .wrap{display:flex;gap:12px;align-items:center;padding-block:10px;font-size:15px}
+.ticker b{background:var(--red);color:#fff;font-size:13px;padding:3px 10px;flex-shrink:0}
+.ticker a{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+main{padding-block:28px 48px;display:flex;flex-direction:column;gap:44px}
+.row{display:flex;flex-wrap:wrap;gap:32px}
+.col-main{flex:999 1 620px;display:flex;flex-direction:column;gap:26px}
+.col-side{flex:1 1 300px;display:flex;flex-direction:column;gap:28px}
+.kicker{display:block;font-size:13px;font-weight:700;color:var(--accent)}
+/* 사진: 비율 상자 안에 절대배치 → 어떤 브라우저에서도 글과 겹치지 않음 */
+.phw{display:block;position:relative;width:100%;padding-top:62.5%;overflow:hidden;background:#e6ecf2}
+.phw img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;display:block}
+.lead-story{display:block;padding-bottom:26px;border-bottom:1px solid var(--line)}
+.lead-story .txt>*+*{margin-top:12px}
+.lead-story.pic{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
+.lead-story h2{margin:0;font:900 32px/1.32 "Noto Serif KR",serif;letter-spacing:-.8px}
+.subs{margin:0;padding:0;list-style:none;font-weight:700;color:var(--sub);font-size:16px}
+.subs li::before{content:"— ";color:var(--accent)}
+.lead-story p{margin:0;color:var(--sub);line-height:1.75}
+.meta{display:block;font-size:13px;color:var(--mute)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px 32px}
+.card{display:block;padding-top:14px;border-top:2px solid var(--ink)}
+.card>*+*{margin-top:8px}
+.card h3{margin:0;font-size:18px;line-height:1.45}
+.card p{margin:0;font-size:14px;color:var(--sub);line-height:1.6}
+.box-h{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--navy);padding-bottom:8px;margin-bottom:6px}
+.box-h h2{margin:0;font-size:20px;font-weight:900;color:var(--navy)}
+.box-h a{font-size:13px;color:var(--mute)}
+.list{margin:0;padding:0;list-style:none}
+.list li{padding:10px 0;border-bottom:1px solid var(--hair);font-size:15px;line-height:1.5;display:flex;gap:10px;align-items:center}
+.list li .n{font-weight:900;color:var(--accent);width:18px;flex-shrink:0;align-self:flex-start}
+.th{flex-shrink:0;display:block;width:96px;height:62px;overflow:hidden;background:#e6ecf2}
+.th img{width:96px;height:62px;object-fit:cover;display:block}
+.blk-top{display:block;margin:10px 0 4px}
+.blk-top h3{margin:8px 0 0;font-size:17px;line-height:1.45}
+.useful{background:#fff8e6;border:1px solid #f0dfae;padding:24px}
+.useful>h2{margin:0 0 16px;font-size:20px;font-weight:900}
+.useful .card{background:#fff;border:1px solid #f0dfae;padding:16px}
+.empty{color:var(--mute);font-size:14px;padding:12px 0}
+/* 배너 광고 — 값은 data/ads.json에서 관리한다(비어 있으면 안내 배너) */
+.ads{display:flex;flex-direction:column;gap:14px;min-width:0}
+.ad-banner,.ad-slot{display:block;position:relative;width:100%;max-width:100%;background:#f8fafc;border:1px solid var(--line);overflow:hidden}
+.ad-banner>img{display:block;width:100%;height:auto}
+.ad-slot{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:24px 16px;text-align:center;color:var(--sub);transition:background .15s,border-color .15s}
+.ad-slot:hover{background:#f2f6fa;border-color:#c6d3e0;text-decoration:none}
+.ad-slot b{font-size:14px;font-weight:700;color:var(--sub);line-height:1.45}
+.ad-slot:hover b{color:var(--accent)}
+.ad-slot .ad-sub{font-size:12px;line-height:1.6;color:var(--mute);word-break:break-all}
+.ad-tag{position:absolute;top:0;left:0;padding:2px 6px;font:700 10px/1.6 "Noto Sans KR",sans-serif;letter-spacing:.1em;color:#6b7784;background:rgba(255,255,255,.92);border-right:1px solid var(--line);border-bottom:1px solid var(--line);pointer-events:none}
+.ads-side .ad-slot{min-height:130px}
+.ads-wide .ad-slot{min-height:104px;padding-inline:20px}
+.ads-article .ad-slot{min-height:96px}
+.ads-article{margin-bottom:28px}
+@media (min-width:561px){
+  .ads-wide .ad-slot,.ads-article .ad-slot{flex-direction:row;align-items:baseline;gap:7px;padding-inline:24px}
+  .ads-wide .ad-slot b,.ads-article .ad-slot b{font-size:15px}
+  .ads-wide .ad-sub,.ads-article .ad-sub{margin:0;font-size:13.5px}
+  .ads-wide .ad-sub::before,.ads-article .ad-sub::before{content:"· ";color:#aab5c0}
+}
+/* 지면 목록 */
+.slist{margin:0;padding:0;list-style:none}
+.slist li{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--hair)}
+.slist .th,.slist .th img{width:150px;height:96px}
+.slist h3{margin:0 0 4px;font-size:18px;line-height:1.45}
+.slist p{margin:0 0 4px;font-size:14px;color:var(--sub);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* 기사 */
+.article{max-width:760px}
+.article.col-main{gap:0}
+.article>*+*{margin-top:18px}
+.article h1{margin:0;font:900 36px/1.32 "Noto Serif KR",serif;letter-spacing:-.8px}
+.article .subs{font-size:18px}
+.byline{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--mute);padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.article figure{margin:18px 0 0}
+.article figure img{display:block;width:100%;height:auto;background:#e6ecf2}
+.body p{margin:0 0 1.1em;font-size:18px;line-height:1.85}
+footer{background:#1f2a35;color:#c9d2db;font-size:13px;line-height:1.8}
+footer .wrap{padding-block:28px 36px}
+footer .wrap>*+*{margin-top:12px}
+footer nav{display:flex;gap:18px;flex-wrap:wrap;font-weight:700}
+footer nav a{color:#fff}footer p a{color:#fff;text-decoration:underline;text-underline-offset:2px}
+footer .fl{display:block;height:44px;width:auto}
+footer p{margin:0}
+/* 안내·정책 페이지 */
+.pg{max-width:820px}
+.pg h1{margin:6px 0 10px;font:900 34px/1.3 "Noto Serif KR",serif;letter-spacing:-.6px}
+.pg .lead{margin:0 0 6px;font-size:17px;line-height:1.75;color:var(--sub)}
+.pg h2{margin:30px 0 10px;font-size:20px;font-weight:900;color:var(--navy);padding-bottom:7px;border-bottom:1px solid var(--line)}
+.pg p,.pg li{font-size:16px;line-height:1.8}
+.pg ul,.pg ol{margin:8px 0;padding-left:20px}
+.pg li{margin:5px 0}
+.pg .box{background:var(--soft);border:1px solid var(--line);padding:18px 20px;margin:16px 0}
+.pg .box p{margin:5px 0}
+.pg table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+.pg th,.pg td{border:1px solid var(--line);padding:11px 13px;text-align:left;vertical-align:top;line-height:1.65}
+.pg th{width:30%;background:var(--soft);font-weight:700;color:var(--navy);white-space:nowrap}
+.pg .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{display:inline-block;border:0;background:var(--navy);color:#fff;font:inherit;font-size:15px;font-weight:700;padding:12px 20px;cursor:pointer;border-radius:0}
+.btn:hover{background:var(--accent);color:#fff;text-decoration:none}
+.btn.gh{background:#fff;color:var(--navy);border:1px solid var(--navy)}
+.btn.gh:hover{background:var(--soft);color:var(--navy)}
+.field{display:block;margin:12px 0}
+.field span{display:block;font-size:13px;font-weight:700;color:var(--sub);margin-bottom:5px}
+.field input,.field textarea{width:100%;border:1px solid #c6ced6;background:#fff;padding:11px 13px;font:inherit;font-size:15px;color:var(--ink)}
+.field input:focus,.field textarea:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:var(--accent)}
+.field textarea{min-height:180px;resize:vertical;line-height:1.7}
+.note{font-size:13px;line-height:1.7;color:var(--mute)}
+.pg .msg{min-height:1.6em;font-size:14px;color:var(--accent);font-weight:700;margin-top:10px}
+@media (max-width:640px){.pg h1{font-size:26px}.pg table,.pg th,.pg td{font-size:14px}.pg th{width:34%;white-space:normal}}
+@media (max-width:760px){.lead-story.pic{display:block}.lead-story.pic .txt{margin-top:16px}}
+@media (max-width:640px){.logo img{height:58px;margin-left:-4px}.search{width:100%}.search input{width:100%}.lead-story h2,.article h1{font-size:27px}.body p{font-size:17px}.slist .th,.slist .th img{width:110px;height:72px}.slist h3{font-size:16px}}
+@media (max-width:420px){.ads-side .ad-slot{min-height:108px;padding:18px 12px}.ads-wide .ad-slot{min-height:92px}.ads-article .ad-slot{min-height:88px}.ad-slot b{font-size:13px}.ad-slot .ad-sub{font-size:11.5px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><span id="today"></span><nav><a href="#/p/tip">기사제보</a><a href="#/p/subscribe">구독신청</a></nav></div></div>
+<header class="mast"><div class="wrap">
+  <div><h1 class="logo"><a href="#/" aria-label="전남포스트 첫 화면"><img src="logo/jp-h.svg" alt="전남포스트 THE JEONNAM POST" width="447" height="112"></a></h1><div class="tag">전남 22개 시군의 오늘을 씁니다</div></div>
+  <form class="search" id="sf" role="search"><label for="q" style="position:absolute;left:-9999px">기사 검색</label><input id="q" type="search" placeholder="기사 검색"><button aria-label="검색"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button></form>
+</div></header>
+<nav class="gnb" aria-label="지면"><div class="wrap" id="gnb"></div></nav>
+<div class="ticker"><div class="wrap"><b>최신</b><a id="tick" href="#/"></a></div></div>
+<main class="wrap" id="app"><p class="empty">기사를 불러오는 중입니다…</p></main>
+<footer><div class="wrap">
+  <nav><a href="#/p/about">회사소개</a><a href="#/p/tip">기사제보</a><a href="#/p/ad">광고문의</a><a href="#/p/privacy">개인정보처리방침</a><a href="#/p/youth">청소년보호정책</a><a href="#/p/ethics">윤리강령</a></nav>
+  <img class="fl" src="logo/jp-h-dark.svg" alt="전남포스트" width="447" height="112">
+  <p>제호 전남포스트 · 등록번호 등록 예정 · 발행·편집인 김동균 · 청소년보호책임자 김동균<br>주소 전남 목포시 평화로 110, 4층 · 대표전화 <a href="tel:01036356777">010-3635-6777</a> · 이메일 <a href="mailto:champ8@naver.com">champ8@naver.com</a></p>
+  <p style="color:#9aa7b4">이 신문의 모든 콘텐츠는 저작권법의 보호를 받으며, 무단 전재·복사·배포를 금합니다.</p>
+</div></footer>
+<!--DATA-->
+<script>
+{
+const REGIONS=['서부권','동부권','중부권'], DESKS=['사회','경제','정치','문화','교육'];
+const $=s=>document.querySelector(s);
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dot=d=>d.replaceAll('-','.');
+let P=null, ADS={slots:{}};   // ADS: data/ads.json — 없거나 비면 안내 배너로 대체
+const by=a=>esc((a&&a.byline)||P.byline||'전남포스트 기자');
+const wd=d=>{const x=new Date(d+'T00:00:00+09:00');return `${x.getFullYear()}년 ${x.getMonth()+1}월 ${x.getDate()}일 ${'일월화수목금토'[x.getDay()]}요일`};
+const L=a=>`#/a/${a.id}`;
+const pic=a=>a.images&&a.images[0];
+const phw=a=>pic(a)?`<a class="phw" href="${L(a)}" tabindex="-1" aria-hidden="true"><img src="${esc(a.images[0])}" alt="" loading="lazy" onerror="this.parentNode.remove()"></a>`:'';
+const th=a=>pic(a)?`<a class="th" href="${L(a)}" tabindex="-1" aria-hidden="true"><img src="${esc(a.images[0])}" alt="" loading="lazy" onerror="this.parentNode.remove()"></a>`:'';
+const kick=a=>[a.region!=='전남'?a.region:'',a.desk].filter(Boolean).join(' · ');
+const item=a=>`<li>${th(a)}<a href="${L(a)}">${esc(a.title)}</a></li>`;
+const of=s=>P.articles.filter(a=>s==='종합'||a.region===s||a.desk===s);
+const TEL='010-3635-6777', TELHREF='tel:01036356777', MAIL='champ8@naver.com';
+const ADDR='전남 목포시 평화로 110, 4층';
+const mailto=(sub,body)=>'mailto:'+MAIL+'?subject='+encodeURIComponent(sub)+(body?'&body='+encodeURIComponent(body):'');
+
+/* ── 배너 광고 ──────────────────────────────────────────
+   data/ads.json 의 slots.side/wide/article 에 {img,href,alt} 를 넣으면
+   HTML을 고치지 않고 실제 배너로 바뀐다. img가 비어 있으면 광고문의 안내 배너. */
+const AD_SPOTS={side:2,wide:1,article:1};   // 자리별 기본 칸 수
+const AD_FALLBACK='#/p/ad';
+const adHref=h=>{const s=String(h||'').trim();return /^(https?:\/\/|mailto:|tel:|\/|#)/i.test(s)?s:AD_FALLBACK};
+const adOne=a=>{
+  const img=a&&typeof a.img==='string'?a.img.trim():'';
+  const alt=a&&a.alt?String(a.alt):'광고';
+  if(img){
+    const href=adHref(a.href), ext=/^https?:\/\//i.test(href);
+    return `<a class="ad-banner" href="${esc(href)}"${ext?' target="_blank" rel="noopener sponsored"':''} aria-label="${esc(alt)}"><span class="ad-tag">AD</span><img src="${esc(img)}" alt="${esc(alt)}" loading="lazy" onerror="this.parentNode.remove()"></a>`;
+  }
+  return `<a class="ad-slot" href="${AD_FALLBACK}" aria-label="배너 광고 문의"><span class="ad-tag">AD</span><b>전남포스트 배너 광고 문의</b><span class="ad-sub">${TEL} · ${MAIL}</span></a>`;
+};
+const adItems=key=>{
+  const raw=ADS&&ADS.slots?ADS.slots[key]:null;
+  const list=Array.isArray(raw)?raw:(raw?[raw]:[]);
+  const n=AD_SPOTS[key]||1, out=list.filter(Boolean).slice(0,n);
+  while(out.length<n) out.push(null);
+  return out;
+};
+const ads=key=>`<div class="ads ads-${key}">${adItems(key).map(adOne).join('')}</div>`;
+
+const PAGES={
+about:{title:'회사소개',html:`
+  <p class="lead">전남포스트는 전남 22개 시군의 오늘을 쓰는 지역 인터넷신문입니다. 시청·군청과 기관의 보도자료에 그치지 않고, 현장에서 확인한 지역의 사건·사고와 사람들의 생활을 자체 기사로 전합니다.</p>
+  <h2>이런 신문입니다</h2>
+  <ul>
+    <li>전남 22개 시군을 서부권·동부권·중부권으로 나누어 매일 아침·오후 지역 소식을 정리합니다.</li>
+    <li>사회·경제·정치·문화·교육 다섯 지면으로 기사를 만들고, 시군별로 다시 묶어 볼 수 있습니다.</li>
+    <li>보도자료는 원문을 확인한 뒤 사실관계를 점검해 기사로 작성합니다.</li>
+    <li>지역 소상공인과 기관의 알림, 생활에 쓸모 있는 정보도 함께 전합니다.</li>
+  </ul>
+  <h2>발행 정보</h2>
+  <table>
+    <tr><th>제호</th><td>전남포스트</td></tr>
+    <tr><th>발행·편집인</th><td>김동균</td></tr>
+    <tr><th>청소년보호책임자</th><td>김동균</td></tr>
+    <tr><th>등록번호</th><td>등록 예정 (창간 준비 중)</td></tr>
+    <tr><th>주소</th><td>${ADDR}</td></tr>
+    <tr><th>대표전화</th><td><a href="${TELHREF}">${TEL}</a></td></tr>
+    <tr><th>이메일</th><td><a href="mailto:${MAIL}">${MAIL}</a></td></tr>
+  </table>
+  <h2>연락</h2>
+  <p>취재 요청, 기사제보, 광고, 구독 문의는 모두 위 이메일과 전화로 받습니다. 보도자료는 이메일로 보내 주시면 확인 후 반영하겠습니다.</p>
+  <div class="btns"><a class="btn" href="#/p/tip">기사제보 하기</a><a class="btn gh" href="#/p/subscribe">구독신청</a></div>`},
+
+tip:{title:'기사제보',html:`
+  <p class="lead">전남 22개 시군에서 일어난 일, 알려야 할 일을 제보해 주세요. 제보 내용은 취재와 보도 목적으로만 사용합니다.</p>
+  <h2>제보 방법</h2>
+  <table>
+    <tr><th>이메일</th><td><a href="${mailto('[전남포스트 기사제보]')}">${MAIL}</a></td></tr>
+    <tr><th>전화</th><td><a href="${TELHREF}">${TEL}</a></td></tr>
+  </table>
+  <p class="note">전화는 통화가 어려울 때 문자로 남겨 주셔도 됩니다. 제보 내용과 제보자의 신원은 제보자가 원하지 않으면 공개하지 않습니다.</p>
+  <h2>간단 제보 양식</h2>
+  <p class="note">아래에 적은 내용은 이 브라우저 밖으로 저절로 전송되지 않습니다. <b>‘메일 앱으로 제보 보내기’</b>를 누르면 작성한 내용이 메일 초안으로 열리고, 보내기는 직접 확인한 뒤 눌러 주세요.</p>
+  <form id="tipForm" novalidate>
+    <label class="field"><span>이름 (선택)</span><input name="name" type="text" autocomplete="name" placeholder="제보자 이름 또는 ‘익명’"></label>
+    <label class="field"><span>연락처 (선택)</span><input name="contact" type="text" placeholder="회신받을 전화번호나 이메일"></label>
+    <label class="field"><span>제목</span><input name="title" type="text" placeholder="예: ○○시 도로 공사가 1년째 멈춰 있습니다"></label>
+    <label class="field"><span>제보 내용</span><textarea name="body" placeholder="언제, 어디서, 누가, 어떤 일이 있었는지 순서대로 적어 주세요. 사진이나 자료가 있으면 메일 앱에서 파일로 첨부해 주세요."></textarea></label>
+    <div class="btns"><button class="btn" type="submit">메일 앱으로 제보 보내기</button><button class="btn gh" type="button" id="tipCopy">내용 복사</button></div>
+    <p class="msg" id="tipMsg" role="status"></p>
+  </form>
+  <h2>제보자 보호 원칙</h2>
+  <ul>
+    <li>제보자의 신원은 취재·보도 과정에서 필요한 최소한의 사람만 확인합니다.</li>
+    <li>제보자가 원하면 이름을 밝히지 않고 ‘제보자’로 표기합니다.</li>
+    <li>제보 내용은 사실 확인을 거쳐 기사로 작성하며, 확인되지 않은 내용은 보도하지 않습니다.</li>
+    <li>제보를 이유로 불이익을 받은 사례가 있으면 같은 연락처로 알려 주세요.</li>
+  </ul>`},
+
+subscribe:{title:'구독신청',html:`
+  <p class="lead">전남포스트의 매일 아침·오후 지역 브리핑을 이메일로 받아 보세요. 구독은 무료이고, 언제든 그만 받을 수 있습니다.</p>
+  <h2>무엇이 오나요</h2>
+  <ul>
+    <li><b>아침 브리핑</b> — 그날 전남 22개 시군에서 꼭 알아야 할 소식을 한 번에 정리해 보냅니다.</li>
+    <li><b>오후 브리핑</b> — 오전에 새로 들어온 지역 소식과 사건·사고 속보를 덧붙여 보냅니다.</li>
+    <li>광고성 메일은 브리핑과 섞어 보내지 않습니다.</li>
+  </ul>
+  <h2>신청하기</h2>
+  <p class="note">지금은 별도 가입 절차 없이 이메일로 신청을 받습니다. 아래 주소로 신청 메일을 보내 주시면 확인 후 브리핑을 보내 드립니다.</p>
+  <form id="subForm" novalidate>
+    <label class="field"><span>받으실 이메일</span><input name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com"></label>
+    <label class="field"><span>이름 또는 소속 (선택)</span><input name="who" type="text" placeholder="예: 목포시민, ○○기관 담당"></label>
+    <div class="btns"><button class="btn" type="submit">메일 앱으로 구독신청</button><button class="btn gh" type="button" id="subCopy">신청 내용 복사</button></div>
+    <p class="msg" id="subMsg" role="status"></p>
+  </form>
+  <h2>구독 해지</h2>
+  <p>브리핑 메일의 회신으로 ‘구독 해지’라고 보내 주시면 바로 처리합니다. 받은 이메일 주소는 브리핑 발송 목적 외에 쓰지 않습니다.</p>`},
+
+ad:{title:'광고문의',html:`
+  <p class="lead">전남 22개 시군 독자가 매일 찾는 지역 인터넷신문입니다. 배너 광고부터 지역 소상공인·기관 알림까지 상담해 드립니다.</p>
+  <h2>광고 종류</h2>
+  <table>
+    <tr><th>배너 광고</th><td>사이트 상단·기사 중간·사이드 영역에 노출되는 이미지 배너입니다.</td></tr>
+    <tr><th>지역 소상공인 광고</th><td>목포를 비롯한 전남 시군의 가게·업체 소식을 기사 형태로 소개합니다.</td></tr>
+    <tr><th>기관·단체 알림</th><td>행사·공고·모집 안내를 지역 독자에게 전합니다.</td></tr>
+  </table>
+  <h2>문의</h2>
+  <p>광고 문의는 아래 연락처로 주시면 게재 위치와 기간, 비용을 안내해 드립니다. 광고로 지역 소식을 왜곡하지 않으며, 광고 기사에는 광고임을 표시합니다.</p>
+  <div class="box">
+    <p><b>이메일</b> <a href="${mailto('[전남포스트 광고문의]')}">${MAIL}</a></p>
+    <p><b>전화</b> <a href="${TELHREF}">${TEL}</a></p>
+  </div>
+  <div class="btns"><a class="btn" href="${mailto('[전남포스트 광고문의]')}">광고 문의 메일 보내기</a><a class="btn gh" href="${TELHREF}">전화하기</a></div>`},
+
+privacy:{title:'개인정보처리방침',html:`
+  <p class="lead">전남포스트는 기사 제보와 구독 신청 과정에서 꼭 필요한 정보만 받고, 받은 정보는 그 목적에만 씁니다.</p>
+  <h2>1. 수집하는 개인정보와 수집 방법</h2>
+  <table>
+    <tr><th>기사 제보</th><td>제보자가 자발적으로 보낸 이름, 연락처, 제보 내용, 첨부 자료</td></tr>
+    <tr><th>구독 신청</th><td>구독자가 자발적으로 보낸 이메일 주소, 이름 또는 소속(선택)</td></tr>
+    <tr><th>수집 방법</th><td>이메일, 전화, 문자, 사이트의 제보·구독 양식(메일 앱으로 보내는 방식)</td></tr>
+  </table>
+  <p>사이트의 제보·구독 양식은 입력한 내용을 서버로 보내지 않습니다. 작성한 내용은 이용자의 메일 앱이나 복사 기능을 거쳐 이용자가 직접 보낼 때만 전남포스트에 전달됩니다.</p>
+  <h2>2. 이용 목적</h2>
+  <ul>
+    <li>제보 내용의 사실 확인과 취재·보도</li>
+    <li>구독 브리핑 발송과 구독 관리</li>
+    <li>취재·광고·구독 관련 문의에 대한 회신</li>
+  </ul>
+  <h2>3. 보유 기간과 파기</h2>
+  <ul>
+    <li>제보 내용: 취재·보도가 끝난 뒤 또는 제보자가 요청한 때 파기합니다.</li>
+    <li>구독 정보: 구독을 해지한 때 파기합니다.</li>
+    <li>전자적 파일은 복구할 수 없는 방법으로 삭제합니다.</li>
+  </ul>
+  <h2>4. 제3자 제공</h2>
+  <p>이용자가 동의한 경우나 법령에 따라 요구되는 경우를 빼고는 개인정보를 제3자에게 제공하지 않습니다. 취재 과정에서 제보자의 신원을 밝혀야 하는 경우에는 미리 동의를 받습니다.</p>
+  <h2>5. 정보주체의 권리</h2>
+  <p>제보자와 구독자는 언제든지 자신의 개인정보 열람·정정·삭제를 요구할 수 있고, 구독은 회신 한 번으로 해지할 수 있습니다.</p>
+  <h2>6. 개인정보 보호 책임자</h2>
+  <div class="box">
+    <p><b>개인정보 보호 책임자</b> 김동균 (발행·편집인)</p>
+    <p><b>연락처</b> <a href="${TELHREF}">${TEL}</a> · <a href="mailto:${MAIL}">${MAIL}</a></p>
+  </div>
+  <p class="note">이 방침은 2026년 12월 5일부터 적용합니다. 내용이 바뀌면 이 페이지에 미리 알립니다.</p>`},
+
+youth:{title:'청소년보호정책',html:`
+  <p class="lead">전남포스트는 청소년이 지역 뉴스를 안심하고 볼 수 있도록 유해정보를 차단하고 신고 창구를 운영합니다.</p>
+  <h2>청소년보호책임자</h2>
+  <table>
+    <tr><th>성명</th><td>김동균</td></tr>
+    <tr><th>직위</th><td>발행·편집인</td></tr>
+    <tr><th>전화</th><td><a href="${TELHREF}">${TEL}</a></td></tr>
+    <tr><th>이메일</th><td><a href="mailto:${MAIL}">${MAIL}</a></td></tr>
+  </table>
+  <h2>유해정보 차단</h2>
+  <ul>
+    <li>청소년에게 유해한 음란·폭력·약물·자해 관련 정보를 기사와 사진으로 게재하지 않습니다.</li>
+    <li>범죄 피해 청소년의 신원과 얼굴이 드러나지 않도록 합니다.</li>
+    <li>청소년 대상 범죄 보도에서는 모방을 부추길 수 있는 수법을 상세히 쓰지 않습니다.</li>
+    <li>광고에서 청소년에게 유해한 내용을 싣지 않습니다.</li>
+  </ul>
+  <h2>신고와 처리</h2>
+  <p>사이트에서 유해정보를 발견하거나 청소년 관련 피해를 알게 되면 위 전화·이메일로 알려 주세요. 접수된 내용은 청소년보호책임자가 확인하고, 필요한 경우 즉시 게재를 중단하거나 내용을 고칩니다.</p>
+  <p>청소년이 직접 제보하는 경우 이름과 연락처를 밝히지 않아도 됩니다.</p>
+  <div class="btns"><a class="btn" href="${mailto('[전남포스트 청소년보호 신고]')}">신고 메일 보내기</a><a class="btn gh" href="${TELHREF}">전화하기</a></div>`},
+
+ethics:{title:'윤리강령',html:`
+  <p class="lead">전남포스트는 지역의 사실을 정확히 전하고, 보도로 인해 피해를 보는 사람이 없도록 다음 원칙을 지킵니다.</p>
+  <h2>1. 사실 확인</h2>
+  <ul>
+    <li>확인되지 않은 내용은 보도하지 않습니다. 보도자료도 원문과 담당자 확인을 거쳐 씁니다.</li>
+    <li>사건·사고 기사는 경찰·소방 등 관계 기관의 확인 내용과 현장 확인을 함께 적습니다.</li>
+    <li>추측과 사실을 구분해 쓰고, 확인 중인 사항은 그렇게 밝힙니다.</li>
+  </ul>
+  <h2>2. 반론권 보장</h2>
+  <ul>
+    <li>보도로 불이익을 받는 당사자에게 입장을 들을 기회를 줍니다.</li>
+    <li>이미 보도된 내용에 이의가 있으면 반론과 반박 자료를 받아 신속히 반영합니다.</li>
+  </ul>
+  <h2>3. 출처 명시</h2>
+  <ul>
+    <li>인용한 자료와 발언의 출처를 밝히고, 다른 곳의 기사·사진을 그대로 쓰지 않습니다.</li>
+    <li>제보자의 요청이 있으면 신원을 밝히지 않고 보호합니다.</li>
+  </ul>
+  <h2>4. 정정보도</h2>
+  <ul>
+    <li>잘못 보도한 사실이 확인되면 해당 기사를 바로잡고 정정 내용을 분명히 알립니다.</li>
+    <li>정정 요청은 위 연락처로 받으며, 접수 사실과 처리 결과를 요청자에게 알립니다.</li>
+  </ul>
+  <h2>5. 이해관계와 독립성</h2>
+  <ul>
+    <li>광고·협찬은 기사와 구분해 표시하고, 광고주 때문에 기사 내용을 바꾸지 않습니다.</li>
+    <li>취재 대상과 사적인 이해관계가 있으면 그 사실을 밝히고 해당 보도에서 물러납니다.</li>
+    <li>청탁과 금품을 받지 않습니다.</li>
+  </ul>
+  <h2>6. 인권과 사생활</h2>
+  <ul>
+    <li>피해자와 유가족의 신원과 사생활을 함부로 드러내지 않습니다.</li>
+    <li>사진과 영상은 초상권과 인격권을 존중해 사용합니다.</li>
+  </ul>
+  <div class="box">
+    <p>윤리강령 위반 신고와 정정 요청: <a href="mailto:${MAIL}">${MAIL}</a> · <a href="${TELHREF}">${TEL}</a></p>
+  </div>`}
+};
+
+function block(s,n=5,lead=true){
+  const xs=of(s).slice(0,n); const f=lead&&xs.find(pic); const rest=xs.filter(x=>x!==f);
+  return `<section><div class="box-h"><h2>${esc(s)}</h2><a href="#/s/${encodeURIComponent(s)}">더보기 +</a></div>
+  ${f?`<div class="blk-top">${phw(f)}<h3><a href="${L(f)}">${esc(f.title)}</a></h3></div>`:''}
+  ${rest.length?`<ul class="list">${rest.slice(0,f?n-1:n).map(item).join('')}</ul>`:(f?'':'<p class="empty">새 소식이 없습니다.</p>')}</section>`;
+}
+
+function home(){
+  const A=P.articles, lead=A[0], subs=A.slice(1,4), side=A.slice(4,10);
+  const lp=lead&&pic(lead);
+  const leadHtml=lead?`<article class="lead-story${lp?' pic':''}">${lp?phw(lead):''}<div class="txt">
+      <span class="kicker">${esc(kick(lead))}</span>
+      <h2><a href="${L(lead)}">${esc(lead.title)}</a></h2>
+      <ul class="subs">${lead.subtitles.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
+      <p>${esc(lead.lead)}</p><span class="meta">${dot(lead.date)} · ${by(lead)}</span></div></article>`:'<p class="empty">오늘 기사를 준비하고 있습니다.</p>';
+  const useful=A.filter(a=>a.useful).slice(0,6);
+  $('#app').innerHTML=`
+  <div class="row">
+    <div class="col-main">${leadHtml}
+      ${subs.length?`<div class="grid3">${subs.map(a=>`<article class="card">${phw(a)}<span class="kicker">${esc(kick(a))}</span><h3><a href="${L(a)}">${esc(a.title)}</a></h3><p>${esc(a.subtitles[0]||'')}</p></article>`).join('')}</div>`:''}
+    </div>
+    <aside class="col-side"><section><div class="box-h"><h2>편집국 주요 기사</h2></div>
+      <ol class="list">${side.map((a,i)=>`<li><span class="n">${i+1}</span><a href="${L(a)}">${esc(a.title)}</a></li>`).join('')}</ol></section>${ads('side')}</aside>
+  </div>
+  <div class="grid3">${REGIONS.map(s=>block(s)).join('')}</div>
+  ${ads('wide')}
+  ${useful.length?`<section class="useful"><h2>알아두면 쓸모 있는 소식</h2><div class="grid3">${useful.map(a=>`<article class="card">${phw(a)}<span class="kicker" style="color:#9a5b00">${esc(kick(a))}</span><h3><a href="${L(a)}">${esc(a.title)}</a></h3><p>${esc(a.subtitles.join(' · '))}</p></article>`).join('')}</div></section>`:''}
+  <div class="grid3">${DESKS.map(s=>block(s,5,false)).join('')}</div>`;
+}
+
+function article(id){
+  const a=P.articles.find(x=>x.id===id);
+  if(!a){$('#app').innerHTML='<p class="empty">기사를 찾을 수 없습니다. <a href="#/">첫 화면으로</a></p>';return}
+  document.title=`${a.title} - 전남포스트`;
+  const rel=of(a.desk).filter(x=>x.id!==a.id).slice(0,6);
+  const imgs=a.images||[];
+  $('#app').innerHTML=`<div class="row"><article class="article col-main">
+    <a class="kicker" href="#/s/${encodeURIComponent(a.region!=='전남'?a.region:a.desk)}">${esc(kick(a))} ›</a>
+    <h1>${esc(a.title)}</h1>
+    <ul class="subs">${a.subtitles.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
+    <div class="byline"><span>${by(a)}</span><span>입력 ${dot(a.date)}</span></div>
+    ${imgs[0]?`<figure><img src="${esc(imgs[0])}" alt="${esc(a.title)} 관련 사진" onerror="this.parentNode.remove()"></figure>`:''}
+    <div class="body">${[a.lead,...a.paragraphs,a.quote].filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join('')}</div>
+    ${imgs.slice(1).map(u=>`<figure><img src="${esc(u)}" alt="${esc(a.title)} 관련 사진" loading="lazy" onerror="this.parentNode.remove()"></figure>`).join('')}
+    ${ads('article')}
+  </article>
+  <aside class="col-side">${rel.length?`<section><div class="box-h"><h2>${esc(a.desk)} 다른 기사</h2></div><ul class="list">${rel.map(item).join('')}</ul></section>`:''}</aside></div>`;
+  scrollTo(0,0);
+}
+
+function listPage(title,xs){
+  $('#app').innerHTML=`<section><div class="box-h"><h2>${title}</h2><span class="meta">${xs.length}건</span></div>
+  ${xs.length?`<ul class="slist">${xs.map(a=>`<li>${th(a)}<div><span class="kicker">${esc(kick(a))}</span><h3><a href="${L(a)}">${esc(a.title)}</a></h3><p>${esc(a.lead)}</p><span class="meta">${dot(a.date)}</span></div></li>`).join('')}</ul>`:'<p class="empty">해당하는 기사가 없습니다.</p>'}</section>`;
+  scrollTo(0,0);
+}
+
+function copyText(t){
+  const fallback=()=>{const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.top='0';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();try{document.execCommand('copy')}catch(e){}ta.remove()};
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).catch(fallback);
+  else fallback();
+}
+
+function bindPage(id){
+  if(id==='tip'){
+    const f=$('#tipForm'); if(!f) return;
+    const v=n=>((f.elements[n]&&f.elements[n].value)||'').trim();
+    const msg=$('#tipMsg');
+    const draft=()=>{const t=v('title')||'기사 제보', lines=[];
+      if(v('name')) lines.push('이름: '+v('name'));
+      if(v('contact')) lines.push('연락처: '+v('contact'));
+      if(v('name')||v('contact')) lines.push('');
+      lines.push(v('body')||'(내용 없음)');
+      return {subject:'[전남포스트 기사제보] '+t, body:lines.join('\n')};
+    };
+    f.addEventListener('submit',e=>{
+      e.preventDefault();
+      if(!v('title')&&!v('body')){msg.textContent='제목이나 제보 내용을 먼저 적어 주세요.';return}
+      const d=draft();
+      location.href=mailto(d.subject,d.body);
+      msg.textContent='메일 앱이 열리면 내용을 확인하고 보내 주세요. 열리지 않으면 ‘내용 복사’로 복사해 '+MAIL+' 으로 보내 주시면 됩니다.';
+    });
+    const c=$('#tipCopy'); if(c) c.addEventListener('click',()=>{const d=draft();copyText(d.subject+'\n\n'+d.body);msg.textContent='제보 내용을 복사했습니다. '+MAIL+' 으로 붙여넣어 보내 주세요.';});
+  }
+  if(id==='subscribe'){
+    const f=$('#subForm'); if(!f) return;
+    const v=n=>((f.elements[n]&&f.elements[n].value)||'').trim();
+    const msg=$('#subMsg');
+    const draft=()=>{const lines=['구독 신청 이메일: '+(v('email')||'(미입력)')];
+      if(v('who')) lines.push('이름/소속: '+v('who'));
+      lines.push('','전남포스트 아침·오후 브리핑 구독을 신청합니다.');
+      return {subject:'[전남포스트 구독신청]', body:lines.join('\n')};
+    };
+    f.addEventListener('submit',e=>{
+      e.preventDefault();
+      if(!v('email')){msg.textContent='브리핑을 받으실 이메일을 적어 주세요.';return}
+      const d=draft();
+      location.href=mailto(d.subject,d.body);
+      msg.textContent='메일 앱이 열리면 확인 후 보내 주세요. 열리지 않으면 ‘신청 내용 복사’로 복사해 '+MAIL+' 으로 보내 주시면 됩니다.';
+    });
+    const c=$('#subCopy'); if(c) c.addEventListener('click',()=>{const d=draft();copyText(d.subject+'\n\n'+d.body);msg.textContent='신청 내용을 복사했습니다. '+MAIL+' 으로 붙여넣어 보내 주세요.';});
+  }
+}
+
+function page(id){
+  const p=PAGES[id];
+  if(!p){$('#app').innerHTML='<p class="empty">페이지를 찾을 수 없습니다. <a href="#/">첫 화면으로</a></p>';return}
+  document.title=p.title+' - 전남포스트';
+  $('#app').innerHTML=`<section class="pg"><span class="kicker">전남포스트</span><h1>${p.title}</h1>${p.html}</section>`;
+  bindPage(id);
+  scrollTo(0,0);
+}
+
+function route(){
+  if(!P) return;
+  document.title='전남포스트';
+  const [,kind,arg]=decodeURIComponent(location.hash.slice(1)).split('/');
+  document.querySelectorAll('#gnb a').forEach(a=>a.classList.toggle('on',(kind==='s'&&a.dataset.s===arg)||(!kind&&a.dataset.s==='종합')));
+  if(kind==='a') article(arg);
+  else if(kind==='s') listPage(esc(arg),of(arg));
+  else if(kind==='q') listPage(`‘${esc(arg)}’ 검색 결과`,P.articles.filter(x=>(x.title+x.lead+x.paragraphs.join('')).includes(arg)));
+  else if(kind==='p') page(arg);
+  else home();
+}
+
+const navA=s=>`<a data-s="${s}" href="${s==='종합'?'#/':'#/s/'+encodeURIComponent(s)}">${s==='종합'?s:s+(REGIONS.includes(s)?'뉴스':'')}</a>`;
+$('#gnb').innerHTML=navA('종합')+REGIONS.map(navA).join('')+'<span class="sep"></span>'+DESKS.map(navA).join('');
+$('#sf').addEventListener('submit',e=>{e.preventDefault();const q=$('#q').value.trim();if(q)location.hash='#/q/'+encodeURIComponent(q)});
+addEventListener('hashchange',route);
+(async()=>{
+  const load=(f,bad)=>(async()=>{try{return await (await fetch(f,{cache:'no-store'})).json()}catch(e){return bad}})();
+  const [pd,ad]=await Promise.all([
+    window.PAPER_DATA?Promise.resolve(window.PAPER_DATA):load('data/paper.json',null),
+    load('data/ads.json',{slots:{}})     // 광고 파일이 없거나 깨져도 안내 배너로 동작
+  ]);
+  if(!pd){$('#app').innerHTML='<p class="empty">기사 데이터를 불러오지 못했습니다.</p>';return}
+  P=pd; ADS=(ad&&typeof ad==='object')?ad:{slots:{}};
+  $('#today').textContent=wd(new Date(Date.now()+9*3600e3).toISOString().slice(0,10)); // 오늘(한국 시간)
+  const t=P.articles[0]; if(t){$('#tick').textContent=t.title;$('#tick').href=L(t)}
+  route();
+})();
+}
+</script>
+</body>
+</html>
