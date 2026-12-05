@@ -3,7 +3,7 @@ name: 전남포스트 사이트 배포
 on:
   push:
     branches: [main]
-    paths: ["paper/**", "data/**", "collector/paper.py", "!data/*.lock"]
+    paths: ["paper/**", "data/**", "reports/**", "site/index.html", "collector/paper.py", "!data/*.lock"]
   workflow_dispatch:
 
 permissions:
@@ -21,16 +21,21 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install requests pillow olefile beautifulsoup4
-      - name: 보도자료 사진 내려받기
-        run: python collector/images.py || true
-      - name: 신문 데이터 만들기
-        run: python collector/paper.py
+      - run: pip install pillow
+      # 2026-12-05부터 관공서 사이트에 접속하지 않는다. 자반이가 올린 모음 파일·사진만 쓴다.
+      - name: 모음 파일 → data/D.json
+        run: python collector/import_report.py
+      - name: 자반이 사진 → 기사 사진
+        run: python collector/report_images.py
+      - name: 신문·데스크·마감 자료 만들기
+        run: |
+          for f in data/????-??-??.json; do d=$(basename $f .json); [ "$d" \< "$(TZ=Asia/Seoul date -d '-7 day' +%F)" ] || python collector/report.py $d; done
+          python collector/paper.py
       - name: 사진·데이터 저장
         run: |
           git config user.name "github-actions"
           git config user.email "actions@github.com"
-          git add paper data
+          git add paper data site reports/*-출입처-보도자료-모음.md
           git commit -qm "신문 사진·데이터 갱신 $(TZ=Asia/Seoul date '+%F %H:%M')" || exit 0
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin main && break; sleep 5; done
       - name: gh-pages 브랜치로 배포

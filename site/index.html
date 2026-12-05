@@ -182,8 +182,8 @@ async function load(d){
 function render(){
   const o=data.orgs,n=o.filter(x=>x.items.length),tot=n.reduce((a,x)=>a+x.items.length,0);
   const wd='일월화수목금토'[new Date(data.date+'T00:00:00').getDay()];
-  $('#hd').textContent=`${+data.date.slice(5,7)}월 ${+data.date.slice(8)}일(${wd}) 출입처 보도자료`;
-  $('#meta').textContent=`${data.generated_at} 수집 · 19개 기관 공식 게시판 직접 확인`;
+  $('#hd').textContent=`${+data.date.slice(5,7)}월 ${+data.date.slice(8)}일(${wd}) 전남 보도자료`;
+  $('#meta').textContent=`${data.generated_at} 수집 · 전남 22개 시군·광역 4곳 공식 게시판(자반이)`;
   const cnt=s=>o.filter(x=>x.status===s).length;
   $('#sum').innerHTML=`<span class="r"><b>${tot}</b>건 신규</span><span><b>${n.length}</b>곳 새 글</span><span><b>${cnt('없음')}</b>곳 신규 없음</span>${cnt('접속 실패')?`<span class="r"><b>${cnt('접속 실패')}</b>곳 접속 실패</span>`:''}<span><b>${(data.drafts||[]).length}</b>건 기사 초안</span>`;
   $('#grid').innerHTML=o.map((x,k)=>{const c=x.items.length?'new':x.status==='접속 실패'?'fail':'none';

@@ -29,7 +29,7 @@ def markdown(d, drafts):
     total = sum(len(o["items"]) for o in orgs)
     none = [o for o in orgs if not o["items"]]
     L = [f"# {d['date']} 출입처 보도자료 모음", "",
-         f"- 수집 시각: {d['generated_at']} (19개 기관 공식 게시판 직접 확인, 언론 기사 미사용)",
+         (f"- 원자료: {d['source']} (자반이 수집 · {d['generated_at']})" if d.get("source") else f"- 수집 시각: {d['generated_at']} (공식 게시판 직접 확인, 언론 기사 미사용)"),
          f"- 신규 {len(new)}곳 {total}건 · 신규 없음 {len([o for o in none if o['status'] == '없음'])}곳 · "
          f"접속 실패 {len([o for o in none if o['status'] == '접속 실패'])}곳", ""]
 
