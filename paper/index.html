@@ -177,7 +177,7 @@ const $=s=>document.querySelector(s);
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dot=d=>d.replaceAll('-','.');
 let P=null, ADS={slots:{}};   // ADS: data/ads.json — 없거나 비면 안내 배너로 대체
-const by=()=>esc(P.byline||'전남포스트');
+const by=a=>esc((a&&a.byline)||P.byline||'전남포스트 기자');
 const wd=d=>{const x=new Date(d+'T00:00:00+09:00');return `${x.getFullYear()}년 ${x.getMonth()+1}월 ${x.getDate()}일 ${'일월화수목금토'[x.getDay()]}요일`};
 const L=a=>`#/a/${a.id}`;
 const pic=a=>a.images&&a.images[0];
@@ -405,7 +405,7 @@ function home(){
       <span class="kicker">${esc(kick(lead))}</span>
       <h2><a href="${L(lead)}">${esc(lead.title)}</a></h2>
       <ul class="subs">${lead.subtitles.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
-      <p>${esc(lead.lead)}</p><span class="meta">${dot(lead.date)} · ${by()}</span></div></article>`:'<p class="empty">오늘 기사를 준비하고 있습니다.</p>';
+      <p>${esc(lead.lead)}</p><span class="meta">${dot(lead.date)} · ${by(lead)}</span></div></article>`:'<p class="empty">오늘 기사를 준비하고 있습니다.</p>';
   const useful=A.filter(a=>a.useful).slice(0,6);
   $('#app').innerHTML=`
   <div class="row">
@@ -431,7 +431,7 @@ function article(id){
     <a class="kicker" href="#/s/${encodeURIComponent(a.region!=='전남'?a.region:a.desk)}">${esc(kick(a))} ›</a>
     <h1>${esc(a.title)}</h1>
     <ul class="subs">${a.subtitles.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
-    <div class="byline"><span>${by()}</span><span>입력 ${dot(a.date)}</span></div>
+    <div class="byline"><span>${by(a)}</span><span>입력 ${dot(a.date)}</span></div>
     ${imgs[0]?`<figure><img src="${esc(imgs[0])}" alt="${esc(a.title)} 관련 사진" onerror="this.parentNode.remove()"></figure>`:''}
     <div class="body">${[a.lead,...a.paragraphs,a.quote].filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join('')}</div>
     ${imgs.slice(1).map(u=>`<figure><img src="${esc(u)}" alt="${esc(a.title)} 관련 사진" loading="lazy" onerror="this.parentNode.remove()"></figure>`).join('')}

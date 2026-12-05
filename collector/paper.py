@@ -131,7 +131,9 @@ def main():
                 # 링크가 바뀌지 않도록 순서가 아니라 원문 주소로 고정 ID를 만든다
                 "id": f"{ymd}-" + hashlib.sha1((a.get("source_url") or a.get("title", "")).encode()).hexdigest()[:6],
                 "date": date, "org": short_org(a.get("org", "")),
-                "region": region(a.get("org", ""), a.get("title", "")),
+                "region": (rg := region(a.get("org", ""), a.get("title", ""))),
+                # 기자명: 권역별(config.json bylines) → 기사에 직접 적은 byline → 기본값
+                "byline": a.get("byline") or CONFIG.get("bylines", {}).get(rg) or CONFIG.get("byline", "전남포스트 기자"),
                 "desk": desk(a.get("org", ""), a.get("title", ""), a.get("desk", "")),
                 "title": a.get("title", ""), "subtitles": [x for x in a.get("subtitles", []) if x],
                 "lead": a.get("lead", ""), "paragraphs": a.get("paragraphs", []), "quote": a.get("quote", ""),
@@ -169,7 +171,7 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     out = {
         "paper": "전남포스트",
-        "byline": CONFIG.get("byline", "전남포스트"),
+        "byline": CONFIG.get("byline", "전남포스트 기자"),
         "built_at": datetime.now(KST).strftime("%Y-%m-%d %H:%M"),
         "articles": articles, "briefing": briefing,
         "pending": len([b for b in briefs if not b["written"]]),
