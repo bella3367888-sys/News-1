@@ -34,6 +34,17 @@ for a in data["articles"]:
     a["images"] = uris
 html = open(os.path.join(ROOT, "paper", "index.html"), encoding="utf-8").read()
 blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+# 로고·아이콘을 파일 안에 넣는다(미리보기는 한 파일이라 상대경로 파일을 못 읽는다)
+import base64 as _b64, re as _re
+def _inline(m):
+    attr, path = m.group(1), m.group(2)
+    fp = os.path.join(ROOT, "paper", path)
+    if not os.path.exists(fp):
+        return m.group(0)
+    mime = {"svg": "image/svg+xml", "png": "image/png", "ico": "image/x-icon"}[path.rsplit(".", 1)[1]]
+    return f'{attr}="data:{mime};base64,{_b64.b64encode(open(fp, "rb").read()).decode()}"'
+html = _re.sub(r'(src|href)="((?:logo/[^"]+)|favicon\.ico|apple-touch-icon\.png)"', _inline, html)
+html = html.replace('<link rel="manifest" href="manifest.webmanifest">', "")
 html = html.replace("<!--DATA-->", "<script>window.PAPER_DATA=" + blob + ";</script>", 1)
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 open(OUT, "w", encoding="utf-8").write(html)
