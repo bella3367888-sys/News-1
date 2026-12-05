@@ -93,10 +93,15 @@ def short_org(org):
 
 
 def load_days():
+    """수집기 데이터(D.json)가 없어도 기사 파일(D.paper.json)만 있으면 그 날짜를 싣는다."""
+    dates = set()
+    for pat in ("????-??-??.json", "????-??-??.paper.json"):
+        for p in glob.glob(os.path.join(ROOT, "data", pat)):
+            dates.add(os.path.basename(p)[:10])
     days = []
-    for p in sorted(glob.glob(os.path.join(ROOT, "data", "????-??-??.json")), reverse=True):
-        date = os.path.basename(p)[:10]
-        d = json.load(open(p, encoding="utf-8"))
+    for date in sorted(dates, reverse=True):
+        p = os.path.join(ROOT, "data", f"{date}.json")
+        d = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {"orgs": []}
         dp = os.path.join(ROOT, "data", f"{date}.drafts.json")
         drafts = json.load(open(dp, encoding="utf-8")) if os.path.exists(dp) else None
         days.append((date, d, drafts))
