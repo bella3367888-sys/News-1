@@ -11,7 +11,7 @@ index = []
 
 def fetch(slug, url):
     try:
-        r = s.get(url, timeout=25, allow_redirects=True, verify=False)
+        r = s.get(url, timeout=40, allow_redirects=True, verify=False)
         if r.encoding in (None, "ISO-8859-1"): r.encoding = r.apparent_encoding
         open(f"dump/{slug}.html", "w", encoding="utf-8").write(r.text)
         index.append({"slug": slug, "url": url, "final": r.url, "status": r.status_code, "bytes": len(r.content)})
