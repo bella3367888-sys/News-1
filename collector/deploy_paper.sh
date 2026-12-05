@@ -11,6 +11,6 @@ git init -q -b gh-pages
 git config user.name "github-actions"
 git config user.email "actions@github.com"
 git add -A
-git commit -qm "전남서부타임즈 배포 $(TZ=Asia/Seoul date '+%F %H:%M')"
+git commit -qm "전남포스트 배포 $(TZ=Asia/Seoul date '+%F %H:%M')"
 git push -qf "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
 echo "배포 완료"

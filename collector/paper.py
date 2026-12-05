@@ -7,6 +7,7 @@
 사용: python collector/paper.py
 """
 import glob
+import hashlib
 import json
 import os
 import re
@@ -122,7 +123,9 @@ def main():
         ordered = written[:4] + extra + written[4:]
         for i, a in enumerate(ordered, 1):
             articles.append({
-                "id": f"{ymd}-{i:02d}", "date": date, "org": short_org(a.get("org", "")),
+                # 링크가 바뀌지 않도록 순서가 아니라 원문 주소로 고정 ID를 만든다
+                "id": f"{ymd}-" + hashlib.sha1((a.get("source_url") or a.get("title", "")).encode()).hexdigest()[:6],
+                "date": date, "org": short_org(a.get("org", "")),
                 "region": region(a.get("org", ""), a.get("title", "")),
                 "desk": desk(a.get("org", ""), a.get("title", ""), a.get("desk", "")),
                 "title": a.get("title", ""), "subtitles": [x for x in a.get("subtitles", []) if x],

@@ -15,6 +15,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = sys.argv[1] if len(sys.argv) > 1 else "/home/claude/preview/index.html"
 
 data = json.load(open(os.path.join(ROOT, "paper", "data", "paper.json"), encoding="utf-8"))
+# 미리보기 페이지는 한 파일 16MB 한도가 있어 최근 2일치 기사만 싣는다(공개 사이트는 30일치)
+_days = sorted({a["date"] for a in data["articles"]}, reverse=True)[:2]
+data["articles"] = [a for a in data["articles"] if a["date"] in _days]
 cache = {}
 for a in data["articles"]:
     uris = []

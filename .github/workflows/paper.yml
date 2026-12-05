@@ -3,7 +3,7 @@ name: 전남포스트 사이트 배포
 on:
   push:
     branches: [main]
-    paths: ["paper/**", "data/**", "collector/paper.py"]
+    paths: ["paper/**", "data/**", "collector/paper.py", "!data/*.lock"]
   workflow_dispatch:
 
 permissions:

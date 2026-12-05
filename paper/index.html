@@ -518,7 +518,7 @@ addEventListener('hashchange',route);
   ]);
   if(!pd){$('#app').innerHTML='<p class="empty">기사 데이터를 불러오지 못했습니다.</p>';return}
   P=pd; ADS=(ad&&typeof ad==='object')?ad:{slots:{}};
-  $('#today').textContent=wd((P.briefing&&P.briefing.date)||P.built_at.slice(0,10));
+  $('#today').textContent=wd(new Date(Date.now()+9*3600e3).toISOString().slice(0,10)); // 오늘(한국 시간)
   const t=P.articles[0]; if(t){$('#tick').textContent=t.title;$('#tick').href=L(t)}
   route();
 })();
