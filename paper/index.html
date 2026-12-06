@@ -178,6 +178,45 @@ footer p{margin:0}
 .nl-check{margin:10px 0 0;padding-left:20px}
 .nl-check li{margin:5px 0;font-size:16px;line-height:1.7}
 .nl-small{font-size:13px!important;line-height:1.75!important;color:var(--mute)!important}
+/* 기업 지원사업(기업마당·전남TP·광주TP) — 데이터는 data/grants.json */
+.gr-box{border:1px solid #cfdae6;border-top:3px solid var(--navy);background:#fbfcfe;padding:18px 18px 14px;margin:4px 0 20px}
+.gr-box h2{border-bottom:0;margin:0 0 8px;padding:0;font-size:18px;line-height:1.5}
+.gr-lead{margin:0 0 12px;font-size:14.5px;line-height:1.72;color:var(--sub)}
+.gr-sum{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 13px;padding:0;list-style:none;font-size:12.5px}
+.gr-sum li{background:#eef3f8;border:1px solid #d8e2ec;padding:3px 8px;color:var(--navy);font-weight:700}
+.gr-filters{margin:0 0 2px;padding:10px 0 2px;border-top:1px solid var(--hair)}
+.gr-frow{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:0 0 7px}
+.gr-frow>b{flex:0 0 42px;font-size:12px;color:var(--mute)}
+.gr-chip{border:1px solid #c6ced6;background:#fff;color:var(--sub);font:inherit;font-size:12.5px;font-weight:700;padding:4px 10px;cursor:pointer;border-radius:999px;line-height:1.4}
+.gr-chip:hover{border-color:var(--navy);color:var(--navy)}
+.gr-chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.gr-list{list-style:none;margin:10px 0 0;padding:0}
+.gr-item{border-bottom:1px solid var(--hair);padding:11px 0}
+.gr-item:first-child{padding-top:2px}
+.gr-item:last-child{border-bottom:0}
+.gr-top{display:flex;gap:9px;align-items:flex-start}
+.gr-top a,.gr-top .gr-name{flex:1;font-size:15.5px;font-weight:700;line-height:1.55;color:var(--ink);text-decoration:none}
+.gr-top a:hover{color:var(--accent);text-decoration:underline}
+.gr-due{flex:0 0 auto;font-size:12px;font-weight:900;color:var(--navy);border:1px solid #cfdae6;background:#fff;padding:2px 7px;white-space:nowrap;line-height:1.5}
+.gr-due.soon{color:#fff;background:var(--accent);border-color:var(--accent)}
+.gr-due.end{color:var(--mute);border-color:var(--line);background:#f1f3f5}
+.gr-meta{margin:5px 0 0;font-size:12.5px;line-height:1.65;color:var(--mute)}
+.gr-meta i{font-style:normal;color:#8b98a6}
+.gr-empty{margin:12px 0 0;font-size:13.5px;line-height:1.7;color:var(--mute)}
+.gr-miss{margin:14px 0 0;padding:12px 14px;background:#fff8e6;border:1px solid #f0dfae;font-size:13.5px;line-height:1.7;color:#5f4700}
+.gr-miss>b{display:block;color:#8a5a00;margin-bottom:2px}
+.gr-miss .gr-meta{color:#8a6a1a;margin:6px 0 0}
+.gr-foot{margin:13px 0 0;font-size:12px;line-height:1.7;color:var(--mute)}
+/* 유료 맞춤 알림 CTA — 주소는 data/newsletter.json 의 customAlertUrl */
+.nl-alert{border:1px solid #ddcda6;background:#fffdf6;border-left:3px solid #8a5a00;padding:16px 18px 14px;margin:16px 0 22px}
+.nl-alert .nl-tag{background:#8a5a00}
+.nl-alert h3{margin:9px 0 8px;font-size:17px;font-weight:900;line-height:1.5;color:#5f4700}
+.nl-alert p.nl-body{margin:0 0 12px;font-size:14px;line-height:1.75;color:#6b5a2e}
+.nl-alert .btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.nl-alert .btn{background:#8a5a00}
+.nl-alert .btn:hover{background:var(--accent)}
+.nl-alert .nl-note{margin:0;color:#8a7a52}
+@media (max-width:640px){.gr-box{padding:15px 14px 12px}.gr-box h2{font-size:17px}.gr-top{display:block}.gr-due{display:inline-block;margin:0 0 5px}.gr-top a,.gr-top .gr-name{font-size:15px}.gr-frow>b{flex:0 0 100%;margin-bottom:2px}.nl-alert{padding:14px 14px 12px}.nl-alert h3{font-size:15.5px}.nl-alert .btns .btn{width:100%;text-align:center}}
 @media (max-width:640px){.pg h1{font-size:26px}.pg table,.pg th,.pg td{font-size:14px}.pg th{width:34%;white-space:normal}.nl-head{font-size:19px}.nl-issue p,.nl-three p{font-size:15.5px}.nl-num th{white-space:normal;width:38%}.nl-num th,.nl-num td{padding:9px 10px}}
 @media (max-width:760px){.lead-story.pic{display:block}.lead-story.pic .txt{margin-top:16px}}
 @media (max-width:640px){.logo img{height:58px;margin-left:-4px}.search{width:100%}.search input{width:100%}.lead-story h2,.article h1{font-size:27px}.body p{font-size:17px}.slist .th,.slist .th img{width:110px;height:72px}.slist h3{font-size:16px}}
@@ -206,10 +245,10 @@ const REGIONS=['서부권','동부권','중부권'], DESKS=['사회','경제','�
 const $=s=>document.querySelector(s);
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dot=d=>d.replaceAll('-','.');
-let P=null, ADS={slots:{}};   // ADS: data/ads.json — 없거나 비면 안내 배너로 대체
+let P=null, ADS={slots:{}}, GR=null;   // ADS: data/ads.json — 없거나 비면 안내 배너로 대체 / GR: data/grants.json — 지원사업 코너
 // NL: data/newsletter.json — 주간 뉴스레터 '남도 브리핑' 설정. 파일이 없거나 비면 아래 기본값.
 //     subscribeUrl에 스티비·구글폼 주소를 넣으면 그 주소로 신청이 넘어간다.
-let NL={title:'남도 브리핑',subtitle:'전남·광주 공공정책 주간 브리핑',cadence:'매주 금요일 오전 7시',audience:'전남·광주 시군 공무원, 지역 기업·협회 실무자',price:'무료',issue:'1호',issueDate:'2026-12-06',subscribeUrl:'',fallbackEmail:'champ8@naver.com'};
+let NL={title:'남도 브리핑',subtitle:'전남·광주 공공정책 주간 브리핑',cadence:'매주 금요일 오전 7시',audience:'전남·광주 시군 공무원, 지역 기업·협회 실무자',price:'무료',issue:'1호',issueDate:'2026-12-06',subscribeUrl:'',fallbackEmail:'champ8@naver.com',customAlertUrl:''};
 const by=a=>esc((a&&a.byline)||P.byline||'전남포스트 기자');
 const wd=d=>{const x=new Date(d+'T00:00:00+09:00');return `${x.getFullYear()}년 ${x.getMonth()+1}월 ${x.getDate()}일 ${'일월화수목금토'[x.getDay()]}요일`};
 const L=a=>`#/a/${a.id}`;
@@ -542,6 +581,88 @@ const nlWidget=where=>`<section class="nl-widget nl-${where}" aria-label="주간
   <p class="nl-note">광고성 메일 없이 브리핑만 보냅니다. 언제든 그만 받으실 수 있습니다.</p>
 </section>`;
 
+/* ── 기업 지원사업(기업마당 · 전남TP · 광주TP) ─────────────────
+   data/grants.json 은 reports/grants/latest.json 을 collector/grants.py 로 옮긴 것이다.
+   파일이 없으면 이 코너는 나오지 않고 남도 브리핑 나머지는 그대로 보인다.
+   마감 D-day는 파일에 박지 않고 화면을 열 때 오늘 날짜로 계산한다. */
+const kstDate=()=>new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
+const ddayOf=due=>{
+  if(!due) return null;
+  const a=Date.parse(String(due)+'T00:00:00+09:00'), b=Date.parse(kstDate()+'T00:00:00+09:00');
+  if(isNaN(a)) return null;
+  return Math.round((a-b)/86400000);
+};
+const dueBadge=due=>{
+  const d=ddayOf(due);
+  if(d===null) return {txt:'상시',cls:''};
+  if(d<0) return {txt:'마감',cls:' end'};
+  if(d===0) return {txt:'D-DAY',cls:' soon'};
+  return {txt:'D-'+d, cls:d<=7?' soon':''};
+};
+const grItem=it=>{
+  const b=dueBadge(it.due), src=(GR.sources&&GR.sources[it.source])||it.source||'';
+  const href=String(it.url||'').trim(), ext=/^https?:\/\//i.test(href);
+  const meta=[src,it.area,it.sector].filter(Boolean).map(esc).join(' · ');
+  const tail=it.due?(' · 마감 '+dot(String(it.due))):((it.dueText&&it.dueText!=='상시')?(' · '+esc(it.dueText)):'');
+  return `<li class="gr-item" data-r="${esc(it.region||'')}" data-s="${esc(it.sector||'')}">
+    <div class="gr-top">${href?`<a href="${esc(href)}"${ext?' target="_blank" rel="noopener"':''}>${esc(it.title)}</a>`:`<span class="gr-name">${esc(it.title)}</span>`}<span class="gr-due${b.cls}">${b.txt}</span></div>
+    <p class="gr-meta">${meta}${tail}${it.note?' · <i>'+esc(it.note)+'</i>':''}</p>
+  </li>`;
+};
+function grantsHTML(){
+  if(!GR||!Array.isArray(GR.items)||!GR.items.length) return '';
+  const f=GR.filters||{}, rs=f.regions||[], ss=f.sectors||[];
+  const chip=(g,v,on)=>`<button type="button" class="gr-chip${on?' on':''}" data-g="${g}" data-v="${esc(v)}" aria-pressed="${on?'true':'false'}">${esc(v)}</button>`;
+  const total=GR.total?Number(GR.total).toLocaleString('ko-KR')+'건':'';
+  return `<h2>💼 이번 주 광주·전남 기업 지원사업 요약 (기업마당 · 전남TP · 광주TP)</h2>
+  <div class="gr-box">
+    <p class="gr-lead">기업마당에 올라오는 공고뿐 아니라 테크노파크가 자체 게시판에만 올리는 공고까지 함께 봅니다. 다른 시·도 공고와 마감이 지난 공고, 같은 공고 중복은 빼고 골랐습니다.</p>
+    <ul class="gr-sum"><li>기업마당 · 전남TP · 광주TP</li><li>${esc(GR.basisDate||'')} 수집 기준</li>${total?`<li>중복·타지역·마감 제외 ${total}</li>`:''}<li>마감 D-7 이내 ⏰</li></ul>
+    <div class="gr-filters">
+      <div class="gr-frow"><b>시·군</b>${chip('r','전체',true)}${rs.map(v=>chip('r',v,false)).join('')}</div>
+      <div class="gr-frow"><b>업종</b>${chip('s','전체',true)}${ss.map(v=>chip('s',v,false)).join('')}</div>
+    </div>
+    <ul class="gr-list" id="grList">${GR.items.map(grItem).join('')}</ul>
+    <p class="gr-empty" id="grEmpty" hidden>고른 조건에 맞는 공고가 이번 주 목록에는 없습니다. 아래 맞춤 알림을 신청하시면 조건에 맞는 공고만 따로 받아 보실 수 있습니다.</p>
+    ${(GR.missed&&GR.missed.length)?`<div class="gr-miss"><b>기업마당에 안 뜨는 테크노파크 자체 공고도 챙깁니다</b>${GR.missed.map(m=>`<p class="gr-meta">${esc(m.title)} <i>· ${esc(m.org||'')}${m.period?' · '+esc(m.period):''}${m.note?' · '+esc(m.note):''}</i></p>`).join('')}</div>`:''}
+    <p class="gr-foot">자료: 기업마당·전남테크노파크·광주테크노파크 공고(${esc(GR.basisDate||'')} 확인). ${GR.sample?'1호는 코너 구조를 보여 드리는 <b>샘플</b>이라 확인된 공고 일부만 실었습니다. 실제 발행 때는 그 주 수집분으로 바뀝니다.':''} 공고 내용과 마감은 원문 공고문에서 다시 확인하세요.</p>
+  </div>`;
+}
+function customAlertHTML(){
+  const url=String(NL.customAlertUrl||'').trim(), ext=/^https?:\/\//i.test(url);
+  const dest=String(NL.fallbackEmail||MAIL).trim()||MAIL;
+  const body=['남도 브리핑 맞춤 알림(유료)을 문의합니다.','','회사명:','업종(예: 수산가공, 에너지):','시·군(예: 목포, 나주):','받으실 이메일:','','원하는 조건을 적어 주시면 가능한 범위에서 안내드리겠습니다.'].join('\n');
+  return `<div class="nl-alert" aria-label="유료 맞춤 알림 안내">
+    <span class="nl-tag">유료 맞춤 알림 · 준비 중</span>
+    <h3>우리 회사 업종·시군(예: 목포 수산가공, 나주 에너지)에 맞는 지원사업만 마감 7·3·1일 전에 메일로 받아보고 싶으신가요?</h3>
+    <p class="nl-body">기업마당·전남TP·광주TP 공고를 키워드·제외어·시·군 조건으로 걸러 드립니다. 첫 메일에는 지금 접수 중인 맞춤 공고가 모두 들어가고, 그다음부터는 새로 올라온 공고만 갑니다. 이미 보낸 공고도 마감 7·3·1일 전에 다시 알려 드립니다.</p>
+    <div class="btns"><a class="btn" href="${esc(url||mailto('[남도 브리핑 맞춤 알림 문의]',body))}"${ext?' target="_blank" rel="noopener"':''}>${url?'맞춤 알림 신청하기':'맞춤 알림 문의하기'}</a><button type="button" class="btn gh" id="grSubGo">무료 브리핑 구독</button></div>
+    <p class="nl-note">${url?'신청 페이지에서 업종·시·군을 적어 주시면 조건에 맞춰 걸러 드립니다.':`지금은 메일(${esc(dest)})로 문의를 받습니다. 버튼을 누르면 문의 메일 초안이 열리고, 보내기를 누르실 때만 ${esc(dest)}로 전달됩니다.`} 맞춤 알림은 유료로 준비 중이며 요금과 신청 방법은 회신으로 안내합니다. 무료 「${esc(NL.title)}」 구독은 그대로 무료입니다.</p>
+  </div>`;
+}
+function bindGrants(){
+  const list=$('#grList'); if(!list) return;
+  const empty=$('#grEmpty'), st={r:'전체',s:'전체'};
+  const apply=()=>{
+    let n=0;
+    list.querySelectorAll('.gr-item').forEach(li=>{
+      const ok=(st.r==='전체'||li.dataset.r===st.r)&&(st.s==='전체'||li.dataset.s===st.s);
+      li.hidden=!ok; if(ok) n++;
+    });
+    if(empty) empty.hidden=n>0;
+  };
+  document.querySelectorAll('.gr-chip').forEach(b=>b.addEventListener('click',()=>{
+    const g=b.dataset.g; st[g]=b.dataset.v;
+    document.querySelectorAll('.gr-chip').forEach(x=>{
+      if(x.dataset.g!==g) return;
+      const on=x===b; x.classList.toggle('on',on); x.setAttribute('aria-pressed',on?'true':'false');
+    });
+    apply();
+  }));
+  const go=$('#grSubGo');
+  if(go) go.addEventListener('click',()=>{const t=$('#nl-sub'); if(t) t.scrollIntoView({behavior:'smooth',block:'start'});});
+}
+
 function newsletterPage(){
   const n=NL, url=String(n.subscribeUrl||'').trim();
   document.title=n.title+' '+(n.issue||'1호')+' 미리보기 - 전남포스트';
@@ -581,7 +702,10 @@ function newsletterPage(){
     </table>
 
     <h2>기자의 눈: 예산안에서 읽는 2027년 전남</h2>
-    <p>목포시 예산안에서 눈에 띄는 건 복지 증가액이 전체 증가액을 넘어선 구조다. 늘어난 466억 원 가운데 복지가 482억 원이니, 나머지 분야는 사실상 제자리이거나 줄었다. 시가 '생기활동'과 '바로빨리' 같은 이름의 소규모 사업을 따로 만든 것도 이 때문으로 읽힌다. 반면 해상풍력·친환경선박·함정 MRO처럼 국·도비와 민간 투자를 끌어오는 사업은 시 재정 부담을 줄이는 카드로 쓰인다. 내년 전남 지역 기업 입장에서는 '시 예산'보다 '국비 매칭 사업'의 공고 일정을 챙기는 편이 실익이 크다.</p>
+    <p>목포시 예산안에서 눈에 띄는 건 복지 증가액이 전체 증가액을 넘어선 구조다. 늘어난 466억 원 가운데 복지가 482억 원이니, 나머지 분야는 사실상 제자리이거나 줄었다. 시가 '생기활력사업'과 '바로빨리사업' 같은 이름의 소규모 사업을 따로 만든 것도 이 때문으로 읽힌다. 반면 해상풍력·친환경선박·함정 MRO처럼 국·도비와 민간 투자를 끌어오는 사업은 시 재정 부담을 줄이는 카드로 쓰인다. 내년 전남 지역 기업 입장에서는 '시 예산'보다 '국비 매칭 사업'의 공고 일정을 챙기는 편이 실익이 크다.</p>
+
+    ${grantsHTML()}
+    ${customAlertHTML()}
 
     <h2>다음 주 체크리스트</h2>
     <ul class="nl-check">
@@ -606,6 +730,7 @@ function newsletterPage(){
   <p class="note">구독 해지는 받으신 메일의 회신으로 ‘구독 해지’라고 보내 주시면 바로 처리합니다. 이메일 주소는 브리핑 발송 목적 외에 쓰지 않습니다.</p>
 </section>`;
   bindNewsletter();
+  bindGrants();
   scrollTo(0,0);
 }
 
@@ -661,14 +786,16 @@ $('#sf').addEventListener('submit',e=>{e.preventDefault();const q=$('#q').value.
 addEventListener('hashchange',route);
 (async()=>{
   const load=(f,bad)=>(async()=>{try{return await (await fetch(f,{cache:'no-store'})).json()}catch(e){return bad}})();
-  const [pd,ad,nld]=await Promise.all([
+  const [pd,ad,nld,grd]=await Promise.all([
     window.PAPER_DATA?Promise.resolve(window.PAPER_DATA):load('data/paper.json',null),
     load('data/ads.json',{slots:{}}),     // 광고 파일이 없거나 깨져도 안내 배너로 동작
-    load('data/newsletter.json',null)     // 뉴스레터 설정이 없으면 기본값으로 동작
+    load('data/newsletter.json',null),    // 뉴스레터 설정이 없으면 기본값으로 동작
+    load('data/grants.json',null)         // 지원사업 수집 결과가 없으면 코너를 생략
   ]);
   if(!pd){$('#app').innerHTML='<p class="empty">기사 데이터를 불러오지 못했습니다.</p>';return}
   P=pd; ADS=(ad&&typeof ad==='object')?ad:{slots:{}};
   if(nld&&typeof nld==='object') Object.assign(NL,nld);
+  GR=(grd&&typeof grd==='object'&&Array.isArray(grd.items)&&grd.items.length)?grd:null;
   $('#today').textContent=wd(new Date(Date.now()+9*3600e3).toISOString().slice(0,10)); // 오늘(한국 시간)
   const t=P.articles[0]; if(t){$('#tick').textContent=t.title;$('#tick').href=L(t)}
   route();

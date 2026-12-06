@@ -1,5 +1,5 @@
 {
-  "_안내": "주간 뉴스레터 '남도 브리핑' 설정 파일입니다. 사이트 HTML을 고치지 않고 이 파일만 바꾸면 위젯·1호 미리보기 페이지에 반영됩니다. subscribeUrl에 스티비(Stibee) 구독 페이지나 구글폼 주소를 넣으면 그 주소로 신청이 넘어가고, 비워 두면 champ8@naver.com 메일 신청으로 동작합니다. issueTitle·issueDate는 미리보기로 보여 줄 호(號)를 가리킵니다.",
+  "_안내": "주간 뉴스레터 '남도 브리핑' 설정 파일입니다. 사이트 HTML을 고치지 않고 이 파일만 바꾸면 위젯·1호 미리보기 페이지에 반영됩니다. subscribeUrl에 스티비(Stibee) 구독 페이지나 구글폼 주소를 넣으면 그 주소로 신청이 넘어가고, 비워 두면 champ8@naver.com 메일 신청으로 동작합니다. customAlertUrl은 1호 미리보기의 '유료 맞춤 알림' 박스 버튼 주소로, 크몽 상품이 열리면 그 URL을 넣으면 되고 비워 두면 champ8@naver.com 문의 메일로 연결됩니다. issueTitle·issueDate는 미리보기로 보여 줄 호(號)를 가리킵니다.",
   "title": "남도 브리핑",
   "subtitle": "전남·광주 공공정책 주간 브리핑",
   "cadence": "매주 금요일 오전 7시",
@@ -8,6 +8,7 @@
   "issue": "1호",
   "issueDate": "2026-12-06",
   "subscribeUrl": "",
+  "customAlertUrl": "",
   "fallbackEmail": "champ8@naver.com",
   "updated": "2026-12-06"
 }

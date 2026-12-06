@@ -1,0 +1,132 @@
+{
+  "_안내": "남도 브리핑 지원사업 코너 데이터입니다. 손으로 고치지 말고 reports/grants/latest.json 을 고친 뒤 python collector/grants.py 를 실행하세요.",
+  "updated": "2026-12-06",
+  "basisDate": "2026-12-06",
+  "sample": true,
+  "total": 300,
+  "sources": {
+    "bizinfo": "기업마당",
+    "jntp": "전남테크노파크",
+    "gjtp": "광주테크노파크"
+  },
+  "filters": {
+    "regions": [
+      "전남",
+      "나주",
+      "광양",
+      "광주",
+      "영광"
+    ],
+    "sectors": [
+      "수출",
+      "농업·식품",
+      "제조·환경",
+      "반도체",
+      "소상공인",
+      "에너지",
+      "관광"
+    ]
+  },
+  "items": [
+    {
+      "title": "2026년 전남광주 e-모빌리티 수출활성화 기업지원 기업지원 프로그램 지원대상 모집 재공고",
+      "org": "한국자동차연구원",
+      "source": "bizinfo",
+      "region": "전남",
+      "area": "전남광주 전역",
+      "sector": "수출",
+      "start": "2026-12-01",
+      "due": "2026-12-08",
+      "dueText": "상시",
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128248",
+      "note": "미래모빌리티 유관기업, 수출형 시제품·금형·시험인증"
+    },
+    {
+      "title": "[전남광주] 나주시 2027년 농산물 중형 저온저장고 설치 지원사업 신청 공고",
+      "org": "나주시",
+      "source": "bizinfo",
+      "region": "나주",
+      "area": "나주시",
+      "sector": "농업·식품",
+      "start": "2026-12-03",
+      "due": "2026-12-09",
+      "dueText": "상시",
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128271",
+      "note": "2ha 이상 원예농산물 재배농가·법인, 읍면동 방문 접수"
+    },
+    {
+      "title": "[전남광주] 광양시 2026년 3차 소규모 사업장 사물인터넷 측정기기 설치 지원사업 공고",
+      "org": "광양시 환경과",
+      "source": "bizinfo",
+      "region": "광양",
+      "area": "광양시",
+      "sector": "제조·환경",
+      "start": "2026-12-02",
+      "due": "2026-12-17",
+      "dueText": "상시",
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128243",
+      "note": "대기배출 사업장 IoT 측정기기 부착 지원"
+    },
+    {
+      "title": "2026년 반도체 첨단패키징 실증센터 구축사업 기업지원 수혜기업 4차 모집공고",
+      "org": "광주테크노파크",
+      "source": "gjtp",
+      "region": "광주",
+      "area": "광주",
+      "sector": "반도체",
+      "start": "2026-11-26",
+      "due": "2026-12-31",
+      "dueText": "상시",
+      "url": "https://www.gjtp.or.kr/home/business.cs?act=view&bsnssId=2277",
+      "note": "지원규모 2,500천원·설계부터 사업화까지"
+    },
+    {
+      "title": "[전남광주] 광산구 2026년 임차 소상공인 카드수수료 지원사업 공고",
+      "org": "광산구",
+      "source": "bizinfo",
+      "region": "광주",
+      "area": "광주 광산구",
+      "sector": "소상공인",
+      "start": "2026-03-03",
+      "due": "2026-12-31",
+      "dueText": "상시",
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128272",
+      "note": "연중 접수"
+    },
+    {
+      "title": "「전남광주통합특별시 에너지산업융복합단지 종합지원센터」2026년도 입주기업 상시모집 공고",
+      "org": "광주테크노파크",
+      "source": "gjtp",
+      "region": "광주",
+      "area": "광주",
+      "sector": "에너지",
+      "start": "2026-11-24",
+      "due": "2026-12-31",
+      "dueText": "상시",
+      "url": "https://www.gjtp.or.kr/home/business.cs?act=view&bsnssId=2276",
+      "note": "에너지산업융복합단지 입주기업 모집"
+    },
+    {
+      "title": "2026년 영광 관광 활성화를 위한 단체관광객 유치 인센티브 지원사업 재공고",
+      "org": "영광군",
+      "source": "bizinfo",
+      "region": "영광",
+      "area": "영광군",
+      "sector": "관광",
+      "start": "2026-12-03",
+      "due": "",
+      "dueText": "예산 소진 시까지",
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128245",
+      "note": "여행업 등록 업체, 내국인 10인·외국인 5인 이상 유치"
+    }
+  ],
+  "missed": [
+    {
+      "title": "2026년 지능형 로봇·피지컬 AI 얼라이언스 모집 2차 공고",
+      "org": "전남테크노파크 (공고 A2026-000086)",
+      "period": "2026.11.13 ~ 11.27 마감",
+      "note": "기업마당 미게재 · TP 게시판에만 올라온 유형의 실제 사례",
+      "url": "https://pms.jntp.or.kr/ko/sub0202"
+    }
+  ]
+}
