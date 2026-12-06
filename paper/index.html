@@ -148,14 +148,44 @@ footer p{margin:0}
 .field textarea{min-height:180px;resize:vertical;line-height:1.7}
 .note{font-size:13px;line-height:1.7;color:var(--mute)}
 .pg .msg{min-height:1.6em;font-size:14px;color:var(--accent);font-weight:700;margin-top:10px}
-@media (max-width:640px){.pg h1{font-size:26px}.pg table,.pg th,.pg td{font-size:14px}.pg th{width:34%;white-space:normal}}
+/* 주간 뉴스레터(남도 브리핑) — 문구·발행 주기·구독 폼 주소는 data/newsletter.json에서 관리 */
+.nl-widget{background:#f7fafc;border:1px solid #cfdae6;border-top:3px solid var(--navy);padding:18px 18px 16px}
+.nl-widget .nl-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;color:#fff;background:var(--accent);padding:2px 7px}
+.nl-widget .nl-title{margin:8px 0 6px;font-size:19px;font-weight:900;line-height:1.4;color:var(--navy)}
+.nl-widget .nl-lead{margin:0 0 8px;font-size:13px;font-weight:700;color:var(--accent)}
+.nl-widget .nl-body{margin:0 0 14px;font-size:14px;line-height:1.65;color:var(--sub)}
+.nl-widget .btn{display:block;text-align:center;padding:12px 14px}
+.nl-widget .nl-note{margin:10px 0 0;font-size:12px;line-height:1.6;color:var(--mute)}
+.nl-widget.nl-article{margin-top:6px}
+.nl-info{margin:16px 0 26px}
+.nl-issue{border-top:2px solid var(--navy);border-bottom:1px solid var(--line);padding:20px 0 24px;margin:0 0 30px}
+.nl-issue .nl-meta{display:block;font-size:13px;color:var(--mute);margin:0 0 18px}
+.nl-issue h2{margin:26px 0 10px;font-size:19px;font-weight:900;color:var(--navy);padding-bottom:6px;border-bottom:1px solid var(--line)}
+.nl-issue h2:first-of-type{margin-top:0}
+.nl-head{margin:0 0 10px;font:900 22px/1.45 "Noto Serif KR",serif;letter-spacing:-.4px}
+.nl-issue p{margin:0 0 12px;font-size:16.5px;line-height:1.85;color:var(--ink)}
+.nl-why{background:#fff8e6;border:1px solid #f0dfae;padding:14px 16px;margin:14px 0}
+.nl-why>b{display:block;font-size:13px;color:#8a5a00;margin-bottom:5px}
+.nl-why p{margin:0;font-size:15.5px;line-height:1.75}
+.nl-three{margin:10px 0 0;padding:0;list-style:none}
+.nl-three li{border-bottom:1px solid var(--hair);padding:14px 0}
+.nl-three li:first-child{padding-top:0}
+.nl-three b{display:block;font-size:16.5px;color:var(--ink);margin-bottom:4px}
+.nl-three p{margin:0;font-size:15.5px;line-height:1.8;color:var(--sub)}
+.nl-num{width:100%;border-collapse:collapse;margin:12px 0 0;font-size:15px}
+.nl-num th,.nl-num td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top;line-height:1.6}
+.nl-num th{width:34%;background:var(--soft);color:var(--navy);font-weight:700;white-space:nowrap}
+.nl-check{margin:10px 0 0;padding-left:20px}
+.nl-check li{margin:5px 0;font-size:16px;line-height:1.7}
+.nl-small{font-size:13px!important;line-height:1.75!important;color:var(--mute)!important}
+@media (max-width:640px){.pg h1{font-size:26px}.pg table,.pg th,.pg td{font-size:14px}.pg th{width:34%;white-space:normal}.nl-head{font-size:19px}.nl-issue p,.nl-three p{font-size:15.5px}.nl-num th{white-space:normal;width:38%}.nl-num th,.nl-num td{padding:9px 10px}}
 @media (max-width:760px){.lead-story.pic{display:block}.lead-story.pic .txt{margin-top:16px}}
 @media (max-width:640px){.logo img{height:58px;margin-left:-4px}.search{width:100%}.search input{width:100%}.lead-story h2,.article h1{font-size:27px}.body p{font-size:17px}.slist .th,.slist .th img{width:110px;height:72px}.slist h3{font-size:16px}}
 @media (max-width:420px){.ads-side .ad-slot{min-height:108px;padding:18px 12px}.ads-wide .ad-slot{min-height:92px}.ads-article .ad-slot{min-height:88px}.ad-slot b{font-size:13px}.ad-slot .ad-sub{font-size:11.5px}}
 </style>
 </head>
 <body>
-<div class="top"><div class="wrap"><span id="today"></span><nav><a href="#/p/tip">기사제보</a><a href="#/p/subscribe">구독신청</a></nav></div></div>
+<div class="top"><div class="wrap"><span id="today"></span><nav><a href="#/p/tip">기사제보</a><a href="#/p/newsletter">남도 브리핑</a><a href="#/p/subscribe">구독신청</a></nav></div></div>
 <header class="mast"><div class="wrap">
   <div><h1 class="logo"><a href="#/" aria-label="전남포스트 첫 화면"><img src="logo/jp-h.svg" alt="전남포스트 THE JEONNAM POST" width="447" height="112"></a></h1><div class="tag">전남 22개 시군의 오늘을 씁니다</div></div>
   <form class="search" id="sf" role="search"><label for="q" style="position:absolute;left:-9999px">기사 검색</label><input id="q" type="search" placeholder="기사 검색"><button aria-label="검색"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button></form>
@@ -164,7 +194,7 @@ footer p{margin:0}
 <div class="ticker"><div class="wrap"><b>최신</b><a id="tick" href="#/"></a></div></div>
 <main class="wrap" id="app"><p class="empty">기사를 불러오는 중입니다…</p></main>
 <footer><div class="wrap">
-  <nav><a href="#/p/about">회사소개</a><a href="#/p/tip">기사제보</a><a href="#/p/ad">광고문의</a><a href="#/p/privacy">개인정보처리방침</a><a href="#/p/youth">청소년보호정책</a><a href="#/p/ethics">윤리강령</a></nav>
+  <nav><a href="#/p/about">회사소개</a><a href="#/p/tip">기사제보</a><a href="#/p/newsletter">남도 브리핑</a><a href="#/p/ad">광고문의</a><a href="#/p/privacy">개인정보처리방침</a><a href="#/p/youth">청소년보호정책</a><a href="#/p/ethics">윤리강령</a></nav>
   <img class="fl" src="logo/jp-h-dark.svg" alt="전남포스트" width="447" height="112">
   <p>제호 전남포스트 · 등록번호 등록 예정 · 발행·편집인 김동균 · 청소년보호책임자 김동균<br>주소 전남 목포시 평화로 110, 4층 · 대표전화 <a href="tel:01036356777">010-3635-6777</a> · 이메일 <a href="mailto:champ8@naver.com">champ8@naver.com</a></p>
   <p style="color:#9aa7b4">이 신문의 모든 콘텐츠는 저작권법의 보호를 받으며, 무단 전재·복사·배포를 금합니다.</p>
@@ -177,6 +207,9 @@ const $=s=>document.querySelector(s);
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dot=d=>d.replaceAll('-','.');
 let P=null, ADS={slots:{}};   // ADS: data/ads.json — 없거나 비면 안내 배너로 대체
+// NL: data/newsletter.json — 주간 뉴스레터 '남도 브리핑' 설정. 파일이 없거나 비면 아래 기본값.
+//     subscribeUrl에 스티비·구글폼 주소를 넣으면 그 주소로 신청이 넘어간다.
+let NL={title:'남도 브리핑',subtitle:'전남·광주 공공정책 주간 브리핑',cadence:'매주 금요일 오전 7시',audience:'전남·광주 시군 공무원, 지역 기업·협회 실무자',price:'무료',issue:'1호',issueDate:'2026-12-06',subscribeUrl:'',fallbackEmail:'champ8@naver.com'};
 const by=a=>esc((a&&a.byline)||P.byline||'전남포스트 기자');
 const wd=d=>{const x=new Date(d+'T00:00:00+09:00');return `${x.getFullYear()}년 ${x.getMonth()+1}월 ${x.getDate()}일 ${'일월화수목금토'[x.getDay()]}요일`};
 const L=a=>`#/a/${a.id}`;
@@ -281,7 +314,8 @@ subscribe:{title:'구독신청',html:`
     <p class="msg" id="subMsg" role="status"></p>
   </form>
   <h2>구독 해지</h2>
-  <p>브리핑 메일의 회신으로 ‘구독 해지’라고 보내 주시면 바로 처리합니다. 받은 이메일 주소는 브리핑 발송 목적 외에 쓰지 않습니다.</p>`},
+  <p>브리핑 메일의 회신으로 ‘구독 해지’라고 보내 주시면 바로 처리합니다. 받은 이메일 주소는 브리핑 발송 목적 외에 쓰지 않습니다.</p>
+  <p class="note">공무원·기업 실무자를 위한 주간 정책 브리핑 「남도 브리핑」은 <a href="#/p/newsletter">남도 브리핑 1호 미리보기</a>에서 따로 신청합니다.</p>`},
 
 ad:{title:'광고문의',html:`
   <p class="lead">전남 22개 시군 독자가 매일 찾는 지역 인터넷신문입니다. 배너 광고부터 지역 소상공인·기관 알림까지 상담해 드립니다.</p>
@@ -413,7 +447,7 @@ function home(){
       ${subs.length?`<div class="grid3">${subs.map(a=>`<article class="card">${phw(a)}<span class="kicker">${esc(kick(a))}</span><h3><a href="${L(a)}">${esc(a.title)}</a></h3><p>${esc(a.subtitles[0]||'')}</p></article>`).join('')}</div>`:''}
     </div>
     <aside class="col-side"><section><div class="box-h"><h2>편집국 주요 기사</h2></div>
-      <ol class="list">${side.map((a,i)=>`<li><span class="n">${i+1}</span><a href="${L(a)}">${esc(a.title)}</a></li>`).join('')}</ol></section>${ads('side')}</aside>
+      <ol class="list">${side.map((a,i)=>`<li><span class="n">${i+1}</span><a href="${L(a)}">${esc(a.title)}</a></li>`).join('')}</ol></section>${nlWidget('side')}${ads('side')}</aside>
   </div>
   <div class="grid3">${REGIONS.map(s=>block(s)).join('')}</div>
   ${ads('wide')}
@@ -436,6 +470,7 @@ function article(id){
     <div class="body">${[a.lead,...a.paragraphs,a.quote].filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join('')}</div>
     ${imgs.slice(1).map(u=>`<figure><img src="${esc(u)}" alt="${esc(a.title)} 관련 사진" loading="lazy" onerror="this.parentNode.remove()"></figure>`).join('')}
     ${ads('article')}
+    ${nlWidget('article')}
   </article>
   <aside class="col-side">${rel.length?`<section><div class="box-h"><h2>${esc(a.desk)} 다른 기사</h2></div><ul class="list">${rel.map(item).join('')}</ul></section>`:''}</aside></div>`;
   scrollTo(0,0);
@@ -494,7 +529,112 @@ function bindPage(id){
   }
 }
 
+/* ── 주간 뉴스레터(남도 브리핑) ───────────────────────────────
+   제목·발행 주기·대상·구독 폼 주소는 data/newsletter.json 에서 온다.
+   subscribeUrl 이 비어 있으면 메일 신청(champ8@naver.com)으로만 작동하며,
+   서버에 저장된 것처럼 꾸민 메시지는 내지 않는다. */
+const nlWidget=where=>`<section class="nl-widget nl-${where}" aria-label="주간 ${esc(NL.title)} 무료 구독">
+  <span class="nl-tag">무료 구독</span>
+  <h3 class="nl-title">📬 주간 ${esc(NL.title)}</h3>
+  <p class="nl-lead">${esc(NL.cadence)} 발행 · ${esc(NL.issue||'1호')} 나왔습니다</p>
+  <p class="nl-body">${esc(NL.audience)}를 위한 전남·광주 정책·예산·공모 소식을 5분 분량으로 정리해 보냅니다. ${esc(NL.issue||'1호')} 전문을 먼저 읽어 보세요.</p>
+  <a class="btn" href="#/p/newsletter">1호 미리보기 &amp; 구독하기</a>
+  <p class="nl-note">광고성 메일 없이 브리핑만 보냅니다. 언제든 그만 받으실 수 있습니다.</p>
+</section>`;
+
+function newsletterPage(){
+  const n=NL, url=String(n.subscribeUrl||'').trim();
+  document.title=n.title+' '+(n.issue||'1호')+' 미리보기 - 전남포스트';
+  $('#app').innerHTML=`<section class="pg nl">
+  <span class="kicker">주간 뉴스레터</span>
+  <h1>📬 ${esc(n.title)} ${esc(n.issue||'1호')} 미리보기</h1>
+  <p class="lead">${esc(n.cadence)} 발행. ${esc(n.audience)}를 위한 전남·광주 정책 브리핑입니다. 아래에 ${esc(n.issue||'1호')} 전문을 그대로 실었습니다. 읽어 보고 맞으면 신청해 주세요.</p>
+  <table class="nl-info">
+    <tr><th>제호</th><td>${esc(n.title)}${n.subtitle?' — '+esc(n.subtitle):''}</td></tr>
+    <tr><th>발행 주기</th><td>${esc(n.cadence)}</td></tr>
+    <tr><th>대상</th><td>${esc(n.audience)}</td></tr>
+    <tr><th>구독료</th><td>${esc(n.price||'무료')}</td></tr>
+    <tr><th>실린 호</th><td>${esc(n.issue||'1호')}${n.issueDate?' · '+dot(String(n.issueDate)):''} (샘플)</td></tr>
+  </table>
+
+  <div class="nl-issue">
+    <span class="nl-meta">${esc(n.title)} ${esc(n.issue||'1호')}${n.issueDate?' · '+dot(String(n.issueDate)):''} · ${esc(n.cadence)} 발행</span>
+    <h2>이번 주 헤드라인</h2>
+    <h3 class="nl-head">농어촌 기본소득, 전남 12개 군으로 확대…내년부터 1인당 월 15만 원</h3>
+    <p>전남광주통합특별시가 농림축산식품부의 '2027년 농어촌 기본소득 시범사업' 3차 공모에서 8개 군이 추가 선정되며 전국 광역자치단체 가운데 가장 많은 대상지를 확보했다. 담양·고흥·장흥·강진·함평·영광·완도·진도가 새로 포함됐고, 기존 곡성·신안·구례·보성을 더하면 모두 12개 군이다. 신규 선정 지역 주민에게는 내년부터 1인당 월 15만 원 상당의 지역사랑상품권이 지급된다. 시는 공모에서 빠진 영암·화순·장성·해남 4개 군에는 시와 군이 절반씩 부담하는 자체 사업을 추진한다. 정부 사업과 자체 사업을 합친 내년 시비 부담은 1,429억 원으로 추산된다.</p>
+    <div class="nl-why"><b>왜 중요한가</b><p>인구감소지역 16개 군 가운데 12개가 정부 사업에 들어가면서, 그동안 시 재정을 눌러온 자체 사업 대상이 9개 군에서 4개 군으로 줄었다. 지자체별 신청 일정은 각 군이 따로 공지한다.</p></div>
+
+    <h2>이번 주 3건</h2>
+    <ol class="nl-three">
+      <li><b>1. 남도 K-푸드산업진흥원, 내년 초 윤곽</b><p>전남광주통합특별시가 4일 나주 동신대에서 전문가 토론회를 열고 '남도 K-푸드산업진흥원(가칭)' 설립 방안을 논의했다. 농촌경제연구원·aT·식품산업클러스터진흥원·목포대·전남대 등 20여 명이 참석했다. 시는 전남연구원 용역에 의견을 반영하고, 내년 초 2차 토론회를 거쳐 설립 방향과 명칭을 확정할 계획이다. 식품가공·수출 기업에는 기관 설립 이후 지원 창구가 바뀔 수 있는 대목이다.</p></li>
+      <li><b>2. 목포시 2027년 예산안 1조 733억 원</b><p>목포시가 내년 본예산을 올해보다 466억 원(4.5%) 늘어난 1조 733억 원으로 편성했다. 일반회계 9,816억 원, 특별회계 917억 원이다. 사회복지가 전체의 53.3%인 5,723억 원으로 가장 큰 비중을 차지했고, 증가액 482억 원은 전체 예산 증가액을 웃돈다. 시는 생기활력사업 94억 원, 바로빨리사업 62억 원을 따로 편성했다. 해상풍력·친환경선박·함정 MRO·K-김을 미래 전략산업으로 제시했다.</p></li>
+      <li><b>3. 목포시·시의회, 군공항 이전 연접지역 대책 촉구</b><p>목포시와 목포시의회는 4일 전남광주통합특별시와 무안군의 군공항 이전 공동합의문과 관련해 공동건의문을 채택했다. 전략환경영향평가에 목포시 피해조사를 포함하고, 소음 영향도 작성 기준을 강화하며, 서남권 공동협상체계를 만들자는 내용이다. 신안·함평 등 연접지역도 같은 요구를 하고 있어, 내년 상반기 부지 선정 절차에서 변수로 작용할 전망이다.</p></li>
+    </ol>
+
+    <h2>숫자로 보는 이번 주</h2>
+    <table class="nl-num">
+      <tr><th>12개 군</th><td>농어촌 기본소득 시범사업 대상(기존 4 + 신규 8)</td></tr>
+      <tr><th>월 15만 원</th><td>신규 지역 주민 1인당 지급액(지역사랑상품권)</td></tr>
+      <tr><th>1,429억 원</th><td>내년 전남광주특별시 기본소득 관련 시비 추산</td></tr>
+      <tr><th>1조 733억 원</th><td>목포시 2027년 본예산</td></tr>
+      <tr><th>79.3억 원</th><td>목포시 민선 9기 현안사업 추가 국비</td></tr>
+    </table>
+
+    <h2>기자의 눈: 예산안에서 읽는 2027년 전남</h2>
+    <p>목포시 예산안에서 눈에 띄는 건 복지 증가액이 전체 증가액을 넘어선 구조다. 늘어난 466억 원 가운데 복지가 482억 원이니, 나머지 분야는 사실상 제자리이거나 줄었다. 시가 '생기활동'과 '바로빨리' 같은 이름의 소규모 사업을 따로 만든 것도 이 때문으로 읽힌다. 반면 해상풍력·친환경선박·함정 MRO처럼 국·도비와 민간 투자를 끌어오는 사업은 시 재정 부담을 줄이는 카드로 쓰인다. 내년 전남 지역 기업 입장에서는 '시 예산'보다 '국비 매칭 사업'의 공고 일정을 챙기는 편이 실익이 크다.</p>
+
+    <h2>다음 주 체크리스트</h2>
+    <ul class="nl-check">
+      <li><b>12월 8~17일</b> 해남군 노인일자리 참여자 모집(3,236명)</li>
+      <li><b>12월 10일</b> 신안 사랑의 김장나누기 흑산면 일정 마무리</li>
+      <li><b>12월 중</b> 목포시의회 2027년 예산안 심사</li>
+      <li><b>연내</b> 각 군 농어촌 기본소득 신청 방법 공지</li>
+    </ul>
+    <p class="nl-small">${esc(n.title)}은 전남·광주 지자체 보도자료와 공개 자료를 정리한 주간 브리핑입니다. ${esc(n.issue||'1호')}는 샘플이며, 실제 발행 때는 그 주 내용으로 바뀝니다.</p>
+    <p class="nl-small">광고·제휴 문의: 1구좌 30만 원 / 4회 패키지 100만 원(샘플 기준) · ${MAIL}</p>
+  </div>
+
+  <h2 id="nl-sub">구독 신청</h2>
+  <p>구독은 무료이고, 신청한 이메일로 ${esc(n.cadence)}에 한 통이 갑니다.</p>
+  <form id="nlForm" novalidate>
+    <label class="field"><span>받으실 이메일</span><input name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com"></label>
+    <label class="field"><span>이름 또는 소속 (선택)</span><input name="who" type="text" placeholder="예: ○○군청 정책담당, ○○기업 기획팀"></label>
+    <div class="btns"><button class="btn" type="submit">${url?'구독 신청 페이지로 이동':'메일로 구독 신청'}</button><button class="btn gh" type="button" id="nlCopy">신청 내용 복사</button></div>
+    <p class="msg" id="nlMsg" role="status"></p>
+    <p class="note" id="nlFormNote"></p>
+  </form>
+  <p class="note">구독 해지는 받으신 메일의 회신으로 ‘구독 해지’라고 보내 주시면 바로 처리합니다. 이메일 주소는 브리핑 발송 목적 외에 쓰지 않습니다.</p>
+</section>`;
+  bindNewsletter();
+  scrollTo(0,0);
+}
+
+function bindNewsletter(){
+  const f=$('#nlForm'); if(!f) return;
+  const url=String(NL.subscribeUrl||'').trim();
+  const dest=String(NL.fallbackEmail||MAIL).trim()||MAIL;
+  const v=n=>((f.elements[n]&&f.elements[n].value)||'').trim();
+  const msg=$('#nlMsg'), note=$('#nlFormNote');
+  const draft=()=>{const lines=['남도 브리핑 구독 신청','받으실 이메일: '+(v('email')||'(미입력)')];
+    if(v('who')) lines.push('이름/소속: '+v('who'));
+    lines.push('','주간 남도 브리핑('+NL.cadence+')을 보내 주세요.');
+    return {subject:'[남도 브리핑 구독신청]', body:lines.join('\n')};
+  };
+  if(note) note.textContent=url
+    ?'구독 신청은 아래 신청 페이지(스티비/구글폼)로 넘어가서 마무리됩니다. 이 화면에서는 아무 정보도 저장하지 않습니다.'
+    :'전용 구독 주소를 준비 중이라 지금은 메일로 신청을 받습니다. 버튼을 누르면 입력한 내용이 메일 초안으로 열리고, 보내기를 누르실 때만 '+dest+' 로 전달됩니다. 이 화면에서 저장되는 정보는 없습니다.';
+  f.addEventListener('submit',e=>{
+    e.preventDefault();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'))){msg.textContent='구독받으실 이메일 주소를 확인해 주세요.';return}
+    if(url){msg.textContent='구독 신청 페이지로 이동합니다.';location.href=url;return}
+    const d=draft(); location.href='mailto:'+dest+'?subject='+encodeURIComponent(d.subject)+'&body='+encodeURIComponent(d.body);
+    msg.textContent='메일 앱이 열리면 내용을 확인하고 보내 주세요. 열리지 않으면 ‘신청 내용 복사’로 복사해 '+dest+' 으로 보내 주시면 됩니다.';
+  });
+  const c=$('#nlCopy'); if(c) c.addEventListener('click',()=>{const d=draft();copyText(d.subject+'\n\n'+d.body);msg.textContent='신청 내용을 복사했습니다. '+dest+' 으로 붙여넣어 보내 주세요.';});
+}
+
 function page(id){
+  if(id==='newsletter'){ newsletterPage(); return; }
   const p=PAGES[id];
   if(!p){$('#app').innerHTML='<p class="empty">페이지를 찾을 수 없습니다. <a href="#/">첫 화면으로</a></p>';return}
   document.title=p.title+' - 전남포스트';
@@ -521,12 +661,14 @@ $('#sf').addEventListener('submit',e=>{e.preventDefault();const q=$('#q').value.
 addEventListener('hashchange',route);
 (async()=>{
   const load=(f,bad)=>(async()=>{try{return await (await fetch(f,{cache:'no-store'})).json()}catch(e){return bad}})();
-  const [pd,ad]=await Promise.all([
+  const [pd,ad,nld]=await Promise.all([
     window.PAPER_DATA?Promise.resolve(window.PAPER_DATA):load('data/paper.json',null),
-    load('data/ads.json',{slots:{}})     // 광고 파일이 없거나 깨져도 안내 배너로 동작
+    load('data/ads.json',{slots:{}}),     // 광고 파일이 없거나 깨져도 안내 배너로 동작
+    load('data/newsletter.json',null)     // 뉴스레터 설정이 없으면 기본값으로 동작
   ]);
   if(!pd){$('#app').innerHTML='<p class="empty">기사 데이터를 불러오지 못했습니다.</p>';return}
   P=pd; ADS=(ad&&typeof ad==='object')?ad:{slots:{}};
+  if(nld&&typeof nld==='object') Object.assign(NL,nld);
   $('#today').textContent=wd(new Date(Date.now()+9*3600e3).toISOString().slice(0,10)); // 오늘(한국 시간)
   const t=P.articles[0]; if(t){$('#tick').textContent=t.title;$('#tick').href=L(t)}
   route();
