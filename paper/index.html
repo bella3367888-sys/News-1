@@ -599,7 +599,7 @@ function newsletterPage(){
   <form id="nlForm" novalidate>
     <label class="field"><span>받으실 이메일</span><input name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com"></label>
     <label class="field"><span>이름 또는 소속 (선택)</span><input name="who" type="text" placeholder="예: ○○군청 정책담당, ○○기업 기획팀"></label>
-    <div class="btns"><button class="btn" type="submit">${url?'구독 신청 페이지로 이동':'메일로 구독 신청'}</button><button class="btn gh" type="button" id="nlCopy">신청 내용 복사</button></div>
+    <div class="btns"><button class="btn" type="submit">${url?'구독 신청 페이지로 이동':'메일로 구독 신청'}</button>${url?'':'<button class="btn gh" type="button" id="nlCopy">신청 내용 복사</button>'}</div>
     <p class="msg" id="nlMsg" role="status"></p>
     <p class="note" id="nlFormNote"></p>
   </form>
@@ -625,8 +625,8 @@ function bindNewsletter(){
     :'전용 구독 주소를 준비 중이라 지금은 메일로 신청을 받습니다. 버튼을 누르면 입력한 내용이 메일 초안으로 열리고, 보내기를 누르실 때만 '+dest+' 로 전달됩니다. 이 화면에서 저장되는 정보는 없습니다.';
   f.addEventListener('submit',e=>{
     e.preventDefault();
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'))){msg.textContent='구독받으실 이메일 주소를 확인해 주세요.';return}
     if(url){msg.textContent='구독 신청 페이지로 이동합니다.';location.href=url;return}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'))){msg.textContent='구독받으실 이메일 주소를 확인해 주세요.';return}
     const d=draft(); location.href='mailto:'+dest+'?subject='+encodeURIComponent(d.subject)+'&body='+encodeURIComponent(d.body);
     msg.textContent='메일 앱이 열리면 내용을 확인하고 보내 주세요. 열리지 않으면 ‘신청 내용 복사’로 복사해 '+dest+' 으로 보내 주시면 됩니다.';
   });
